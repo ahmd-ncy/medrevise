@@ -54,7 +54,7 @@ function pageHero(t) {
       (ex
         ? '<div class="pcdn"><b>' + (jr ? jr : "J") + "</b><span>" + (jr ? "jour" + (jr > 1 ? "s" : "") + "<br>avant le concours" : "C’est le jour J,<br>courage !") + "</span></div>" +
           "<p>" + new Date(ex + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + "</p>" +
-          '<div class="pcdb"><i style="width:' + Math.round(p * 100) + '%"></i></div><small>' + Math.round(p * 100) + " % du chemin parcouru · " + started + "/" + S.chap.length + " chapitres commencés</small>"
+          '<div class="pcdb"><i style="width:' + Math.round(p * 100) + '%"></i></div><small>' + Math.round(p * 100) + " % du chemin parcouru · " + started + "/" + S.chap.length + " chapitres commencés</small>" + '<button class="pcdgo" onclick="go(\'conc\')">' + icn("exam") + " Préparer le concours</button>"
         : '<h1>Ton planning</h1><p>Ajoute la date de ton concours pour voir le compte à rebours.</p><button class="b" onclick="profGo(\'reg\')">Régler la date</button>') +
       "</div>" +
       (D ? '<div class="pcdd"><small>Aujourd’hui</small><b>' + D.neu.length + "</b><span>nouveau" + (D.neu.length > 1 ? "x" : "") + "</span><b>" + D.rev.length + "</b><span>rappel" + (D.rev.length > 1 ? "s" : "") + "</span></div>" : "") +

@@ -90,7 +90,7 @@ function homeV2() {
     [...Array(12)].map((_, k) => "<i" + (k < Math.min(12, Math.ceil((qd / Math.max(1, qT)) * 12)) && qd ? ' class="on"' : "") + "></i>").join("") + "</span></button>" +
     '<button class="hx hxe"' + st() + ' onclick="errGo()"' + (nE ? "" : " disabled") + '><span class="hxsp" aria-hidden="true">' + "<i></i>".repeat(6) + '</span><span class="hxk">Carnet d’erreurs</span><b class="hxn" data-n="' + nE + '">' + nE + "</b><small>" + (nE ? "erreur" + (nE > 1 ? "s" : "") + " à corriger" : "Carnet vide, bravo") + "</small></button>" +
     (jr !== null && jr >= 0
-      ? '<button class="hx hxj"' + st() + ' onclick="go(\'plan\')"><span class="hxjt">' + ex.toLocaleDateString("fr-FR", { month: "short", year: "numeric" }).replace(".", "") + '</span><span class="hxjr" aria-hidden="true"><i></i><i></i></span><b class="hxn" data-n="' + jr + '">' + (jr || "J") + "</b><small>" + (jr ? "jour" + (jr > 1 ? "s" : "") + " avant le concours" : "C’est le jour J !") + "</small></button>"
+      ? '<button class="hx hxj"' + st() + ' onclick="go(\'conc\')"><span class="hxjt">' + ex.toLocaleDateString("fr-FR", { month: "short", year: "numeric" }).replace(".", "") + '</span><span class="hxjr" aria-hidden="true"><i></i><i></i></span><b class="hxn" data-n="' + jr + '">' + (jr || "J") + "</b><small>" + (jr ? "jour" + (jr > 1 ? "s" : "") + " avant le concours" : "C’est le jour J !") + "</small></button>"
       : '<button class="hx hxj"' + st() + ' onclick="profGo(\'reg\')"><span class="hxjt">Concours</span><b>?</b><small>Ajoute la date</small></button>');
   const resume = lc
     ? '<button class="hwres hw2"' + st("--k:" + mof(lc).couleur) + " onclick=\"go('cours');R={id:'" + lc.id + "'};render()\"><span class=\"hwbk\">" + icn("book") +

@@ -78,7 +78,7 @@ function gUE() {
         '\';render()"><span class="gic" style="--uc:' +
         esc(m.couleur || "var(--ac)") +
         '">' +
-        ICO(m) +
+        ICOA(m) +
         '</span><span style="flex:1;min-width:0"><b>' +
         esc(m.nom) +
         "</b><small>" +

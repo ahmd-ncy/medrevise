@@ -31,7 +31,7 @@ function render() {
     ],
     pn =
       {
-        prof: "Profil", data: "Données", veille: "Veille d’examen", syn: "Fiche de synthèse", atlas: "Atlas 3D",
+        prof: "Profil", data: "Données", veille: "Veille d’examen", conc: "Concours", syn: "Fiche de synthèse", atlas: "Atlas 3D",
         cards: "Flashcards", qcm: "QCM", err: "Erreurs", add: "Ajouter",
       }[tab] ||
       (TB.find((t) => t[0] === tab) || [])[1] ||
@@ -62,7 +62,7 @@ function render() {
         '" style="--c:' +
         t[2] +
         '" class="' +
-        (tab === t[0] || (isRev && t[0] == "rev") || (tab == "syn" && t[0] == "cours") ? "on" : "") +
+        (tab === t[0] || (isRev && t[0] == "rev") || (tab == "syn" && t[0] == "cours") || (tab == "conc" && t[0] == "plan") ? "on" : "") +
         '"' +
         (tab === t[0] || (isRev && t[0] == "rev") ? ' aria-current="page"' : "") +
         ' onclick="go(\'' +
@@ -96,9 +96,10 @@ function render() {
     qcm: () => (R.run ? (R.k == "vf" ? vfq() : qcm()) : intro("qcm")),
     add,
     atlas: () => (typeof atlasPage == "function" ? atlasPage() : ""),
+    conc: () => (typeof concPage == "function" ? concPage() : ""),
   }[tab]();
   // en-tête propre à chaque page (paquet de cartes, salle d'examen, carnet, compte à rebours)
-  if (typeof pageHero == "function" && !R.run && !R.id && ["cards", "qcm", "err", "plan"].includes(tab)) {
+  if (typeof pageHero == "function" && !R.run && !R.id && !R.done && ["cards", "qcm", "err", "plan"].includes(tab)) {
     const ph = pageHero(tab);
     if (ph) $("app").innerHTML = $("app").innerHTML.replace(/<h2 class="ti"[^>]*>[\s\S]*?<\/h2>/, ph);
   }

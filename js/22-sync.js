@@ -893,7 +893,13 @@ function gate() {
         inp("syc", "Code d’invitation", "text", "off", "XXXX-XXXX", "shield", ' oninput="codeFmt(this)" style="text-transform:uppercase;letter-spacing:.12em;font-weight:700"') +
         '<button class="big gbtn" onclick="syJoin()">Valider le code</button><button class="lnk" style="display:block;margin:6px auto 0" onclick="syOut()">Se déconnecter</button>';
   return (
-    '<div class="gwrap"><div class="gbg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><svg class="ecg" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 120 H380 L410 120 L430 60 L455 175 L480 25 L505 150 L525 120 H760 L785 120 L800 95 L815 120 H1200"/></svg></div><div class="gcol"><div class="glogo">' +
+    '<div class="gwrap gw2"><div class="gshow" aria-hidden="true"><div class="gsh">' +
+    '<div class="gxt gxt1"><small>Flashcards</small><b>15</b><em>cartes à revoir</em><span class="gxtc"><i></i><i></i><i>' + icn("cards") + "</i></span></div>" +
+    '<div class="gxt gxt2"><span>Déc 2027</span><b>377</b><em>jours avant le concours</em></div>' +
+    '<div class="gxt gxt3"><img src="atlas-th/coeur.jpg?v=1" alt=""><em>Atlas 3D · Cœur</em></div>' +
+    '<div class="gxt gxt4"><small>QCM</small><b>16,5<i>/20</i></b><em>examen blanc</em></div>' +
+    '</div><p class="gshl">Cours, QCM, flashcards, atlas 3D et un planning qui organise tes journées jusqu’au concours.</p></div>' +
+    '<div class="gbg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><svg class="ecg" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 120 H380 L410 120 L430 60 L455 175 L480 25 L505 150 L525 120 H760 L785 120 L800 95 L815 120 H1200"/></svg></div><div class="gcol"><div class="glogo">' +
     LOGO +
     '</div><h1 class="gtt">MedRevise</h1><p class="gtag">Ton outil de révision n°1</p><div class="gfeat"><span>Méthode des J</span><span>Flashcards intelligentes</span><span>QCM au barème de Nancy</span></div><div class="gcard">' +
     body +

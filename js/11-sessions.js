@@ -274,6 +274,7 @@ function rate(g) {
   S.fc++;
   S.act[day()] = (S.act[day()] || 0) + 1;
   bump("c");
+  (R.cg = R.cg || []).push({ c: it, g });
   if (g > 1) R.s++;
   else if (!it.rq && R.q.length < 400) R.q.push({ ...it, rq: 1 }); // une carte oubliée revient une fois en fin de séance
   S.lcard = R.q[R.i].id;
@@ -610,27 +611,42 @@ function fin() {
     q = R.k == "qcm",
     s = +((R.s / n) * 20).toFixed(1),
     ex = R.mode == "exam";
+  const sc20 = q ? s : (R.s / n) * 20,
+    dur = Math.max(1, Math.round((Date.now() - (R.t0 || Date.now())) / 1000)),
+    miss = q ? R.ans.filter((x) => !x.g).map((x) => x.q) : (R.cg || []).filter((x) => x.g === 1 && !x.c.rq).map((x) => x.c),
+    col = sc20 >= 15 ? "#30d158" : sc20 >= 10 ? "#0a84ff" : "#ff9f0a",
+    C = 2 * Math.PI * 52,
+    mm = (t) => (t >= 60 ? Math.floor(t / 60) + " min " + String(t % 60).padStart(2, "0") : t + " s");
+  window.MR_MISS = miss;
   let h =
-    '<div class="c res">' +
-    ((q ? s : (R.s / n) * 20) >= 15 ? ill("trophy") : "") +
-    '<div class="ring">' +
-    (q ? s : R.s) +
-    "<small>/" +
-    (q ? 20 : n) +
-    "</small></div><h2>" +
-    ((q ? s : (R.s / n) * 20) >= 15
-      ? "Excellent !"
-      : (q ? s : (R.s / n) * 20) >= 10
-        ? "Bien joué"
-        : "Continue, ça vient") +
-    "</h2><p>" +
-    (q
-      ? pf(+R.s.toFixed(2)) + " point(s) sur " + n
-      : R.s + (R.k == "vf" ? " bonne(s) réponse(s) sur " : " carte(s) sue(s) sur ") + n) +
-    (ex ? " · examen blanc" : "") +
-    "</p>";
+    '<div class="rcp' + (sc20 >= 15 ? " top" : "") + '" style="--rc:' + col + '">' +
+    (sc20 >= 15 ? '<div class="rcpf" aria-hidden="true">' + "<i></i>".repeat(14) + "</div>" : "") +
+    '<div class="rcph"><svg class="rcpr" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C * (1 - Math.min(1, sc20 / 20)) + '" transform="rotate(-90 60 60)" class="rcpa" style="--c0:' + C + '"/></svg>' +
+    '<div class="rcpn"><b>' + (q ? String(s).replace(".", ",") : R.s) + "</b><small>/" + (q ? 20 : n) + "</small></div>" +
+    '<div class="rcpt"><span class="rcpk">' + (q ? (ex ? "Examen blanc" : R.mode == "vf" ? "Vrai ou faux" : "Entraînement") : "Flashcards") + " · " + esc(R.defi ? "Défi du jour" : lab(R.f || "")) + "</span><h2>" +
+    (sc20 >= 15 ? "Excellent !" : sc20 >= 10 ? "Bien joué" : "Continue, ça vient") + "</h2><p>" +
+    (q ? pf(+R.s.toFixed(2)) + " point" + (R.s > 1 ? "s" : "") + " sur " + n : R.s + " carte" + (R.s > 1 ? "s" : "") + " sue" + (R.s > 1 ? "s" : "") + " sur " + n) + "</p></div></div>" +
+    '<div class="rcpg">' +
+    [
+      ["check", "#30d158", q ? R.ans.filter((x) => x.g).length + "/" + n : R.s + "/" + n, "réussi" + (q ? "s" : "es")],
+      ["alert", "#ff453a", miss.length, "à retravailler"],
+      ["clock", "#0a84ff", mm(dur), "de session"],
+      ["flame", "#ff9f0a", flame() + " j", "de série"],
+    ]
+      .map((k) => '<div style="--k:' + k[1] + '">' + icn(k[0]) + "<b>" + k[2] + "</b><small>" + k[3] + "</small></div>")
+      .join("") +
+    "</div>" +
+    (miss.length
+      ? '<div class="rcpm"><h3>À retravailler</h3>' +
+        miss.slice(0, 6).map((x) => '<div style="--sc:' + mof(x).couleur + '"><i></i><span>' + esc(q ? x.enonce : x.recto) + "</span></div>").join("") +
+        (miss.length > 6 ? '<small class="m">et ' + (miss.length - 6) + " autre" + (miss.length - 6 > 1 ? "s" : "") + "</small>" : "") +
+        "</div>"
+      : '<p class="rcpok">' + icn("check") + " Aucune erreur, rien à retravailler.</p>") +
+    '<div class="rcpb">' +
+    (miss.length ? "<button class=\"big\" onclick=\"start('" + (q ? "qcm" : "cards") + "',MR_MISS)\">" + icn("play") + (q ? " Refaire mes erreurs" : " Revoir les cartes oubliées") + "</button>" : "") +
+    "<button class=\"b\" onclick=\"R={f:R.f,n:R.n};render();scrollTo(0,0)\">Nouvelle session</button><button class=\"b\" onclick=\"go('home')\">Accueil</button></div>";
   if (q) {
-    S.hist.push({ d: day(), t: Date.now(), s, n });
+    S.hist.push(Object.assign({ d: day(), t: Date.now(), s, n }, ex ? { ex: 1, f: R.f || "" } : {}));
     S.lq = { lab: R.defi ? "Défi du jour" : lab(R.f), f: R.f || "", s, n };
     if (n >= 3) {
       if (s >= 15) {

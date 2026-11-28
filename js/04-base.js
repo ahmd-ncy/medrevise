@@ -290,6 +290,7 @@ onbeforeunload = (e) => {
   }
 };
 const ICO = (m) => icn(m.ic || OLDI[m.ico] || guessIc(m.nom)),
+  ICOA = (m, c) => '<span class="uea' + (c ? " " + c : "") + '" style="--ua:' + (m.couleur || "#0a84ff") + '">' + ICO(m) + "</span>",
   fmt = (t) => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
 const chips = (a, cur, fn) =>
   '<div class="chips">' +

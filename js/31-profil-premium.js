@@ -165,6 +165,7 @@ function prSettings() {
         "</div>"
       );
     }).join("") +
+    '<div class="prsh">Hors connexion</div><div class="prsg"><button class="prsr" onclick="netSheet()"><span class="prsi" style="background:#30b0c7">' + icn("cloud") + '</span><span class="prst"><b>Disponible sans internet</b><small>Livrets, PDF et atlas enregistrés sur l’appareil</small></span><span class="prsc">›</span></button></div>' +
     "</div>"
   );
 }

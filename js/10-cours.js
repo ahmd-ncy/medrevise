@@ -64,7 +64,7 @@ function lst() {
               "ontoggle=\"OP['" +
               m.id +
               '\']=this.open"><summary class="uh"><span class="pm"></span><span style="flex:1"><span class="un">' + (typeof ueProg == "function" ? ueProg(m.id, cc) : "") + "</span><h3>" +
-              ICO(m) +
+              ICOA(m, "inv") +
               " " +
               esc(m.nom) +
               "</h3><small>" +

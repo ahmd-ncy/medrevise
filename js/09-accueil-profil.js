@@ -369,7 +369,7 @@ function prof() {
                 '<div class="pue" style="--sc:' +
                 m.couleur +
                 '"><span class="pui">' +
-                ICO(m) +
+                ICOA(m) +
                 '</span><span style="flex:1;min-width:0"><b>' +
                 esc(m.nom) +
                 '</b><span class="bar"><i style="width:' +

@@ -160,7 +160,7 @@ function radar() {
         const x = S.ms[m.id];
         return (
           '<div class="ln" style="cursor:default;padding-left:0"><span>' +
-          ICO(m) +
+          ICOA(m) +
           " " +
           esc(m.nom) +
           "</span><i></i><small>" +
@@ -244,7 +244,7 @@ function insight() {
         e = r.length >= 5 ? av(r) * 20 : null;
       return (
         '<div class="ln" style="cursor:default;padding-left:0"><span>' +
-        ICO(m) +
+        ICOA(m) +
         " " +
         esc(m.nom) +
         '</span><i></i><b style="color:' +

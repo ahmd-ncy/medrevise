@@ -126,6 +126,7 @@ function intro2(k) {
   if (!q)
     rows += crow("clock", "Cartes", segc([["1", "À réviser"], ["0", "Toutes"]], R.due === false ? "0" : "1", "sd"),
       R.due === false ? "Toutes les cartes du sujet, nouvelles ou déjà vues." : "À revoir aujourd’hui + " + (S.ncd ?? 20) + " nouvelles par jour.");
+  rows += crow("focus", "Mode focus", tgl(S.sfo !== 0, "sfoS"), "Pendant la session, les barres disparaissent : seulement la question.");
   const note = ex ? "Pas de correction pendant l’épreuve : note /20 et correction à la fin." : vf ? "Chaque proposition est jugée seule. Ces sessions ne comptent pas dans ta courbe de notes." : "";
   return (
     '<h2 class="ti">' + (q ? "QCM" : "Flashcards") + "</h2>" + (R.done || "") +
@@ -214,8 +215,20 @@ if (typeof render == "function") {
   render = function () {
     const r = _mrRender.apply(this, arguments);
     try {
+      mrFocus();
       mrFx();
     } catch (e) {}
     return r;
   };
+}
+
+const sfoS = (x) => {
+  S.sfo = +x;
+  save();
+  render();
+};
+// mode focus : pendant une session, l'interface s'efface autour de la question
+function mrFocus() {
+  const on = !!(R && R.run) && S.sfo !== 0;
+  document.body.classList.toggle("sess", on);
 }

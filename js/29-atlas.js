@@ -3854,7 +3854,7 @@ function atlasView(L, buf, model, focusName) {
         nm = x[2],
         p = m.get(nm.toLowerCase());
       if (!p || p === self || (self && p.meta.fiche && p.meta.fiche === self.meta.fiche)) continue;
-      out += esc(t.slice(last, st)) + '<button class="atlk" data-i="' + V.parts.indexOf(p) + '">' + esc(nm) + "</button>";
+      out += esc(t.slice(last, st)) + '<span class="atlk" role="button" tabindex="0" data-i="' + V.parts.indexOf(p) + '">' + esc(nm) + "</span>";
       last = st + nm.length;
     }
     return out + esc(t.slice(last));
@@ -3965,7 +3965,7 @@ function atlasView(L, buf, model, focusName) {
     };
     if ($("atfc")) $("atfc").onclick = () => atlasCardsForm(f);
     if ($("atcmp")) $("atcmp").onclick = () => ((V.cmp = true), panel());
-    pan.querySelectorAll(".atlk").forEach((b) => (b.onclick = () => focusPart(V.parts[+b.dataset.i])));
+    pan.querySelectorAll(".atlk").forEach((b) => ((b.onclick = () => focusPart(V.parts[+b.dataset.i])), (b.onkeydown = (e) => e.key == "Enter" && focusPart(V.parts[+b.dataset.i]))));
     $("atsnap").onclick = snapCards;
     let nt = 0;
     $("atnt").oninput = (e) => {
