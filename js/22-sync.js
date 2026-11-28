@@ -29,6 +29,31 @@ const hs = (s) => {
   for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
   return (h >>> 0).toString(36) + "." + s.length;
 };
+// dernière version de « base » partagée avec le compte : sert à savoir quelles réglages ont changé ici
+function syBaseSave(t) {
+  try {
+    localStorage.setItem("mr_sybase", t);
+  } catch (e) {}
+}
+function syMergeBase(locT, remT) {
+  let old = {};
+  try {
+    old = JSON.parse(localStorage.getItem("mr_sybase") || "{}");
+  } catch (e) {}
+  const L = JSON.parse(locT || "{}"),
+    Rm = JSON.parse(remT || "{}"),
+    out = { ...Rm };
+  for (const k of new Set([...Object.keys(L), ...Object.keys(old)])) {
+    const lv = JSON.stringify(L[k]),
+      ov = JSON.stringify(old[k]);
+    if (lv !== ov) {
+      // changé sur cet appareil depuis la dernière synchronisation : on garde la valeur d'ici
+      if (k in L) out[k] = L[k];
+      else delete out[k];
+    }
+  }
+  return JSON.stringify(out);
+}
 function syChunks() {
   const o = {},
     base = { ...S },
@@ -46,11 +71,25 @@ function syChunks() {
     }
   });
   o.stats = JSON.stringify(st);
+  // photo et bannière à part, avec leur date : la plus récente gagne d'un appareil à l'autre
+  const img = { imgT: base.imgT || 0 };
+  ["ban", "photo"].forEach((k) => {
+    if (k in base) img[k] = base[k];
+    delete base[k];
+  });
+  delete base.imgT;
+  o.img = JSON.stringify(img);
   o.base = JSON.stringify(base);
   return o;
 }
 function syAssemble(map) {
   const s = { ...JSON.parse(map.base || "{}"), ...JSON.parse(map.stats || "{}") };
+  if (map.img) {
+    const im = JSON.parse(map.img);
+    delete s.ban;
+    delete s.photo;
+    Object.assign(s, im);
+  }
   SYK.forEach((k) => {
     s[k] = [];
     for (const key in map) if (key.startsWith(k + ":")) s[k] = s[k].concat(JSON.parse(map[key]));
@@ -168,7 +207,7 @@ async function syncNow() {
     // 2) récupérer ce qui a changé sur un autre appareil (pas pendant une séance de révision)
     if (mode != "push" && !R.run) {
       const need = Object.keys(rm).filter(
-          (k) => mode == "pull" || (rm[k] !== m.remote[k] && (!(k in loc) || !dirty(k))),
+          (k) => mode == "pull" || (rm[k] !== m.remote[k] && (!(k in loc) || !dirty(k) || k == "base" || k == "img")),
         ),
         gone = mode == "pull" ? [] : Object.keys(m.remote).filter((k) => !(k in rm) && k in loc && !dirty(k));
       if (need.length || gone.length || mode == "pull") {
@@ -180,9 +219,23 @@ async function syncNow() {
             .in("cle", need.slice(i, i + 40));
           if (e2) throw e2;
           data.forEach((r) => {
-            map[r.cle] = r.data;
+            let v = r.data,
+              keep = false;
+            // modifié des deux côtés : fusion clé par clé (base) ou la plus récente (images)
+            if (mode != "pull" && r.cle in loc && dirty(r.cle)) {
+              if (r.cle == "img") {
+                const a = JSON.parse(loc.img || "{}"),
+                  b = JSON.parse(v || "{}");
+                if ((a.imgT || 0) > (b.imgT || 0)) (v = loc.img), (keep = true);
+              } else if (r.cle == "base") {
+                v = syMergeBase(loc.base, v);
+                keep = true;
+              }
+            }
+            map[r.cle] = v;
             m.remote[r.cle] = r.maj;
-            m.sent[r.cle] = hs(r.data);
+            m.sent[r.cle] = keep ? "~" : hs(r.data);
+            if (r.cle == "base" && !keep) syBaseSave(r.data);
           });
         }
         gone.forEach((k) => {
@@ -195,7 +248,7 @@ async function syncNow() {
           m.remote = { ...rm };
         }
         if (map.base) {
-          const ui = ["pal", "mode", "bg", "bgd", "fx", "font", "rad", "tsz", "mono", "acc", "anim", "theme"].reduce((o, k) => ((o[k] = S[k]), o), {});
+          const ui = ["pal", "mode", "bg", "bgd", "fx", "font", "rad", "tsz", "mono", "acc", "anim", "theme", "th", "accx", "zel"].reduce((o, k) => ((o[k] = S[k]), o), {});
           S = syAssemble(map);
           if (mode == "pull") Object.keys(ui).forEach((k) => ui[k] !== undefined && S[k] === undefined && (S[k] = ui[k]));
           BOOT = JSON.stringify(S);
@@ -222,7 +275,7 @@ async function syncNow() {
       const { data, error: e3 } = await SY.sb.from("etat").upsert(batch).select("cle,maj");
       if (e3) throw e3;
       data.forEach((r) => (m.remote[r.cle] = r.maj));
-      batch.forEach((r) => (m.sent[r.cle] = hs(r.data)));
+      batch.forEach((r) => ((m.sent[r.cle] = hs(r.data)), r.cle == "base" && syBaseSave(r.data)));
       syMetaSave();
     }
     if (del.length) {

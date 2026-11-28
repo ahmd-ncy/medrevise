@@ -40,6 +40,12 @@ function load() {
     Object.assign(S, { mode: "auto", pal: "foret", bg: "v", bgd: "v", fx: "none", font: "nunito", rad: "n", mono: 0, theme: "nature", look: "premium" });
     S.lookV = 5;
   }
+  // système d'apparence unique, thème bleu par défaut (une fois)
+  if (S.lookV < 6) {
+    Object.assign(S, { th: "bleu", mode: "auto", font: "inter", look: "premium" });
+    delete S.accx;
+    S.lookV = 6;
+  }
   S.jm = S.jm || {};
   S.pal = { sauge: "foret", sable: "aurore", papier: "aurore" }[S.pal] || S.pal;
   S.cs = S.cs || {};

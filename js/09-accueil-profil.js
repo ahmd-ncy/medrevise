@@ -191,6 +191,7 @@ function setPhoto(inp) {
       cv.width = cv.height = 256;
       cv.getContext("2d").drawImage(i, (i.width - k) / 2, (i.height - k) / 2, k, k, 0, 0, 256, 256);
       S.photo = cv.toDataURL("image/jpeg", 0.82);
+      S.imgT = Date.now();
       save();
       render();
     };
@@ -215,6 +216,7 @@ const banOk = (b) => typeof b == "string" && (!!BANS[b] || (/^data:image\/jpeg;b
   banCss = (b) =>
     !banOk(b) ? "" : BANS[b] ? "background:" + BANS[b][1] : "background:center/cover no-repeat url(" + b + ")";
 function setBan(v) {
+  S.imgT = Date.now();
   if (v === null) delete S.ban;
   else if (typeof v == "string") S.ban = v;
   else {
@@ -240,6 +242,7 @@ function setBan(v) {
           u = cv.toDataURL("image/jpeg", q);
         while (u.length > 400000 && q > 0.35) u = cv.toDataURL("image/jpeg", (q -= 0.1));
         S.ban = u;
+        S.imgT = Date.now();
         R.banp = 0;
         save();
         render();
