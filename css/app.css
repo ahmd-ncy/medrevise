@@ -7023,3 +7023,17 @@ button.pbns { cursor: pointer; }
 }
 .pbngo .pbns2 { display: none; }
 @media (max-width: 760px) { .pbngo .pbnl { display: none; } .pbngo .pbns2 { display: inline; } }
+/* voyant hors connexion dans la bannière Cours : petite pastille translucide */
+html.ap2.ap2 .pbn .offbar { display: inline-flex !important; align-items: center; gap: 10px; width: auto; max-width: 100%; margin: 14px 0 0; padding: 7px 8px 7px 12px !important; border: 0 !important; border-radius: 999px !important; background: rgba(255, 255, 255, .32) !important; color: var(--tx) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4) !important; backdrop-filter: none !important; }
+.pbn .offbar.ok { padding-right: 14px; }
+.pbn .offbar > span { flex-direction: row; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pbn .offbar .ic { width: 16px; height: 16px; color: var(--tx); flex: none; }
+.pbn .offbar b { font-size: 13px; color: var(--tx) !important; }
+.pbn .offbar small { font-size: 12.5px; color: var(--tx2); opacity: .9; }
+.pbn .offbar small::before { content: "· "; }
+.pbn .offbar .b { padding: 6px 12px !important; border-radius: 999px !important; background: var(--bt) !important; color: var(--btx) !important; border: 0 !important; font-size: 12.5px !important; }
+@media (max-width: 760px) { .pbn .offbar small { display: none; } }
+.pbngo .pbnl, .pbngo .pbns2 { margin-left: -4px; }
+html.ap2.ap2 .pbn .offbar > span { flex-wrap: nowrap !important; display: flex !important; }
+html.ap2.ap2 .pbn .offbar b { white-space: nowrap; }
+html.ap2.ap2 .pbn .offbar .b { background: var(--bt) !important; color: var(--btx) !important; white-space: nowrap; }
