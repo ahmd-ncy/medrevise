@@ -416,7 +416,7 @@ function prof() {
     tl = [
       [st.n, "QCM répondus"],
       [S.hist.length, "sessions"],
-      [st.moy, "moyenne /20"],
+      [String(st.moy).replace(".", ","), "moyenne /20"],
       [S.fc, "cartes révisées"],
       [icn("flame") + " " + flame(), "jours d’affilée"],
       [S.days.length, "journées bouclées"],
@@ -463,7 +463,7 @@ function prof() {
     body = '<div id="sybox">' + syBox() + "</div>";
 
   } else if (sec[0] == "progres")
-    body =
+    body = typeof progPage == "function" ? progPage() :
       (typeof progHead == "function" ? progHead() : "") +
       '<h3>Chiffres clés</h3><div class="g">' +
       tl.map((t) => '<div class="k"><b>' + t[0] + "</b><small>" + t[1] + "</small></div>").join("") +
