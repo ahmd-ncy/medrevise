@@ -82,7 +82,13 @@ function render() {
             (tab == r[0] || (tab == "veille" && r[0] == "err") ? "on" : "") + '" onclick="go(\'' + r[0] + "')\">" + icn(r[2]) + "<span>" + r[1] + "</span></button>",
         ).join("") +
         "</div>"
-      : "");
+      : (tab == "plan" || tab == "conc") && !R.run
+        ? '<div class="subtabs" role="tablist" aria-label="Planning">' +
+          [["plan", "Mon planning", "cal"], ["conc", "Concours", "exam"]]
+            .map((r) => '<button role="tab" aria-selected="' + (tab == r[0]) + '" class="' + (tab == r[0] ? "on" : "") + '" onclick="go(\'' + r[0] + "')\">" + icn(r[2]) + "<span>" + r[1] + "</span></button>")
+            .join("") +
+          "</div>"
+        : "");
   $("app").innerHTML = {
     home,
     plan,

@@ -2,9 +2,9 @@
 // Chaque page a sa propre adresse (medrevise.fr/cours, /planning, /profil/reglages, /admin/invitations…) :
 // on peut la mettre en favori, la partager, et les boutons Précédent / Suivant du navigateur fonctionnent.
 // GitHub Pages ne connaît que index.html : 404.html (copie de index.html) sert toutes les autres adresses.
-const RT_TAB = { home: "", cours: "cours", cards: "cartes", qcm: "qcm", err: "erreurs", plan: "planning", add: "ajouter", prof: "profil", atlas: "atlas" },
+const RT_TAB = { home: "", cours: "cours", cards: "cartes", qcm: "qcm", err: "erreurs", plan: "planning", add: "ajouter", prof: "profil", atlas: "atlas", conc: "concours" },
   RT_SEC = { moi: "mon-profil", compte: "compte", progres: "progression", cal: "calendrier", reg: "reglages", app: "apparence", don: "donnees", aide: "aide" },
-  RT_NOM = { home: "Accueil", cours: "Cours", cards: "Flashcards", qcm: "QCM", err: "Erreurs", plan: "Planning", add: "Ajouter", prof: "Profil", atlas: "Atlas 3D" },
+  RT_NOM = { home: "Accueil", cours: "Cours", cards: "Flashcards", qcm: "QCM", err: "Erreurs", plan: "Planning", add: "Ajouter", prof: "Profil", atlas: "Atlas 3D", conc: "Concours" },
   RT_INV = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [v, k]));
 let RT_LAST = null;
 // Adresse correspondant à l'écran affiché

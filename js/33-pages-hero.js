@@ -25,7 +25,7 @@ function pageHero(t) {
       ];
     return (
       '<div class="qex"><div class="qexh"><div><span class="qexk">Épreuve de QCM</span><h1>' + (S.qcm.length ? pl(S.qcm.length, "question", "questions") + " à ta disposition" : "Aucun QCM pour l’instant") + "</h1>" +
-      "<p>" + (qd ? pl(qd, "question à revoir", "questions à revoir") + " aujourd’hui · " : "") + "moyenne " + st.moy + "/20 sur " + st.n + " réponses</p></div>" +
+      "<p>" + (qd ? pl(qd, "question à revoir", "questions à revoir") + " aujourd’hui · " : "") + "moyenne " + String(st.moy).replace(".", ",") + "/20 sur " + st.n + " réponse" + (st.n > 1 ? "s" : "") + "</p></div>" +
       '<div class="qexs" title="Ta moyenne"><b>' + String(st.moy).replace(".", ",") + "</b><small>/20</small></div></div>" +
       '<div class="qexm">' +
       MO.map((x) => '<button class="' + (m == x[0] ? "on" : "") + '" onclick="cm(\'' + x[0] + "')\">" + icn(x[1]) + "<b>" + x[2] + "</b><small>" + x[3] + "</small></button>").join("") +

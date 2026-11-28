@@ -164,7 +164,7 @@ const PSEC = [
   ["compte", "Compte et synchronisation", "cloud", () => (SY.user ? SYL[SY.st] + (SY.role == "admin" ? " · invitations" : "") : "Non connecté")],
   ["progres", "Ma progression", "chart", () => {
     const st = stats();
-    return st.n + " QCM répondus · moyenne " + st.moy + "/20";
+    return st.n + " QCM répondu" + (st.n > 1 ? "s" : "") + " · moyenne " + String(st.moy).replace(".", ",") + "/20";
   }],
   ["cal", "Calendrier et notes", "cal", () => S.days.length + " journée" + (S.days.length > 1 ? "s" : "") + " bouclée" + (S.days.length > 1 ? "s" : "") + ", notes par UE"],
   ["reg", "Réglages", "gear", () => "Concours, objectifs, barème, cartes par jour"],
