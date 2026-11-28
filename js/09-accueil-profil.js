@@ -214,7 +214,7 @@ const BANS = {
 };
 const banOk = (b) => typeof b == "string" && (!!BANS[b] || (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b) && b.length <= 420000)),
   banCss = (b) =>
-    !banOk(b) ? "" : BANS[b] ? "background:" + BANS[b][1] : "background:center/cover no-repeat url(" + b + ")";
+    !banOk(b) ? (BANS.t0 ? "background:" + BANS.t0[1] : "") : BANS[b] ? "background:" + BANS[b][1] : "background:center/cover no-repeat url(" + b + ")";
 function setBan(v) {
   S.imgT = Date.now();
   if (v === null) delete S.ban;
@@ -222,6 +222,7 @@ function setBan(v) {
   else {
     const f = v.files[0];
     if (!f) return;
+    if (typeof banCrop == "function") return banCrop(f);
     const fr = new FileReader();
     fr.onload = () => {
       const i = new Image();
@@ -257,6 +258,7 @@ function setBan(v) {
   render();
 }
 const banPick = () =>
+  typeof banPick2 == "function" ? banPick2() :
   '<div class="banp"><div class="banl">' +
   Object.entries(BANS)
     .map(([k, v]) => '<button class="bano' + (S.ban === k ? " on" : "") + '" style="' + banCss(k) + '" title="' + v[0] + '" aria-label="' + v[0] + '" onclick="setBan(\'' + k + "')\"></button>")
