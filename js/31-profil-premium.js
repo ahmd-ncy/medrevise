@@ -98,7 +98,7 @@ function prRecords() {
     ];
   return (
     '<div class="prc"><div class="prh"><b>Records</b></div><div class="prrec">' +
-    R.map((r) => '<div><span class="pric" style="--k:' + r[3] + '">' + icn(r[0]) + "</span><b>" + r[1] + "</b><small>" + r[2] + "</small></div>").join("") +
+    R.map((r) => '<div style="--k:' + r[3] + '"><span class="pric">' + icn(r[0]) + "</span><b>" + r[1] + "</b><small>" + r[2] + "</small></div>").join("") +
     "</div></div>"
   );
 }
