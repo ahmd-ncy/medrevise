@@ -123,7 +123,7 @@ function applyLook() {
   h.classList.toggle("lg", lg);
   st.setProperty("--cardo", st.getPropertyValue("--card"));
   if (lg) {
-    st.setProperty("--card", dark ? "rgba(52, 54, 64, 0.46)" : "rgba(255, 255, 255, 0.58)");
+    st.setProperty("--card", dark ? "rgba(255, 255, 255, 0.065)" : "rgba(255, 255, 255, 0.5)");
     st.setProperty("--bd", dark ? "rgba(255, 255, 255, 0.10)" : "rgba(255, 255, 255, 0.7)");
   }
   h.dataset.rad = S.rad || "n";

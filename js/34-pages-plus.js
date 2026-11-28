@@ -180,3 +180,42 @@ async function atlasDay() {
     '<small>' + icn("star") + " Structure du jour</small><b>" + esc(t) + "</b><span>Atlas " + esc(m.titre) + "</span>" +
     '<button class="b" onclick="atlasGo(\'' + id + "'," + JSON.stringify(t).replace(/"/g, "&quot;") + ')">La voir en 3D →</button>';
 }
+
+// ---------- petits détails animés après chaque affichage : chiffres qui défilent, apparition en cascade ----------
+const mrCalm = () => S.anim === 0 || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+let mrLastTab = null;
+function mrFx() {
+  if (mrCalm()) return;
+  const fresh = tab !== mrLastTab;
+  mrLastTab = tab;
+  if (!fresh) return;
+  document.querySelectorAll(".hxn[data-n], .prkpi b, .libn b, .athn b").forEach((el) => {
+    const txt = el.textContent,
+      m = txt.match(/^(\D*)(\d[\d\s ]*)(.*)$/);
+    if (!m) return;
+    const end = +m[2].replace(/\D/g, "");
+    if (!end || end > 99999) return;
+    const t0 = performance.now(),
+      D = 700 + Math.min(500, end * 4);
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / D),
+        e = 1 - Math.pow(1 - k, 3);
+      el.textContent = m[1] + Math.round(end * e).toLocaleString("fr-FR") + m[3];
+      if (k < 1 && el.isConnected) requestAnimationFrame(step);
+      else el.textContent = txt;
+    };
+    requestAnimationFrame(step);
+  });
+  const a = $("app");
+  if (a) [...a.children].slice(0, 10).forEach((c, i) => (c.style.setProperty("--si", i), c.classList.add("mrsi")));
+}
+if (typeof render == "function") {
+  const _mrRender = render;
+  render = function () {
+    const r = _mrRender.apply(this, arguments);
+    try {
+      mrFx();
+    } catch (e) {}
+    return r;
+  };
+}

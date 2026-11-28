@@ -95,10 +95,26 @@ function go(t) {
       go(t);
     });
   clearInterval(IV);
-  tab = t;
-  R = t === "add" ? { add: "qcm" } : {};
-  render();
-  scrollTo(0, 0);
+  const ORD = ["home", "cours", "cards", "qcm", "err", "rev", "atlas", "plan", "add", "prof", "data"],
+    from = ORD.indexOf(tab),
+    to = ORD.indexOf(t),
+    run = () => {
+      tab = t;
+      R = t === "add" ? { add: "qcm" } : {};
+      render();
+      scrollTo(0, 0);
+    },
+    calm = S.anim === 0 || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  // transition de page : le contenu glisse dans le sens de l'onglet choisi, la capsule de l'onglet se déplace
+  if (document.startViewTransition && !calm && t !== tab) {
+    document.documentElement.dataset.vt = to >= from ? "fwd" : "back";
+    try {
+      const vt = document.startViewTransition(run);
+      vt.finished.finally(() => delete document.documentElement.dataset.vt);
+      return;
+    } catch (e) {}
+  }
+  run();
   const a = $("app");
   a.classList.remove("in");
   void a.offsetWidth;

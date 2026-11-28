@@ -79,16 +79,22 @@ function homeV2() {
       : '<div class="hwm hw2 done"' + st() + '><span class="hwmk">Révision du jour</span><b>Tout est à jour ✓</b><small>Rien à revoir pour l’instant. Profites-en pour avancer un chapitre.</small></div>';
   const small = (n, l, ic, fn, k) =>
     '<button class="hws"' + st("--k:" + k) + ' onclick="' + fn + '"' + (n ? "" : " disabled") + '><span class="hwsi">' + icn(ic) + "</span><b>" + n + "</b><small>" + l + "</small></button>";
+  // quatre tuiles, chacune avec son propre dessin
+  const nC = ct.all.length,
+    qT = S.qcm.length,
+    nE = S.err.length,
+    ex = S.exam ? new Date(S.exam + "T12:00") : null;
   const tiles =
-    small(ct.all.length, "carte" + (ct.all.length > 1 ? "s" : "") + " du jour", "cards", "go('cards');R.f='';R.due=true;render()", "#ff9f0a") +
-    small(qd, "QCM à revoir", "check", "qs('due')", "#bf5af2") +
-    small(S.err.length, "erreur" + (S.err.length > 1 ? "s" : "") + " à corriger", "errors", "errGo()", "#ff375f") +
+    '<button class="hx hxc"' + st() + " onclick=\"go('cards');R.f='';R.due=true;render()\"" + (nC ? "" : " disabled") + '><span class="hxk">Flashcards</span><b class="hxn" data-n="' + nC + '">' + nC + "</b><small>" + (nC ? "carte" + (nC > 1 ? "s" : "") + " à revoir · ≈ " + Math.max(1, Math.round(nC * 0.25)) + " min" : "Tout est révisé") + '</small><span class="hxcs" aria-hidden="true"><i></i><i></i><i>' + icn("cards") + "</i></span></button>" +
+    '<button class="hx hxq"' + st() + ' onclick="qs(\'due\')"' + (qd ? "" : " disabled") + '><span class="hxk">QCM à revoir</span><b class="hxn" data-n="' + qd + '">' + qd + "</b><small>sur " + qT + " question" + (qT > 1 ? "s" : "") + '</small><span class="hxqg" aria-hidden="true">' +
+    [...Array(12)].map((_, k) => "<i" + (k < Math.min(12, Math.ceil((qd / Math.max(1, qT)) * 12)) && qd ? ' class="on"' : "") + "></i>").join("") + "</span></button>" +
+    '<button class="hx hxe"' + st() + ' onclick="errGo()"' + (nE ? "" : " disabled") + '><span class="hxsp" aria-hidden="true">' + "<i></i>".repeat(6) + '</span><span class="hxk">Carnet d’erreurs</span><b class="hxn" data-n="' + nE + '">' + nE + "</b><small>" + (nE ? "erreur" + (nE > 1 ? "s" : "") + " à corriger" : "Carnet vide, bravo") + "</small></button>" +
     (jr !== null && jr >= 0
-      ? '<button class="hws hwj"' + st("--k:#0a84ff") + ' onclick="profGo(\'reg\')"><span class="hwsi">' + icn("cal") + "</span><b>" + (jr > 0 ? "J-" + jr : "Jour J") + "</b><small>avant le concours</small></button>"
-      : '<button class="hws"' + st("--k:#0a84ff") + ' onclick="profGo(\'reg\')"><span class="hwsi">' + icn("cal") + "</span><b>Concours</b><small>Ajoute la date</small></button>");
+      ? '<button class="hx hxj"' + st() + ' onclick="go(\'plan\')"><span class="hxjt">' + ex.toLocaleDateString("fr-FR", { month: "short", year: "numeric" }).replace(".", "") + '</span><span class="hxjr" aria-hidden="true"><i></i><i></i></span><b class="hxn" data-n="' + jr + '">' + (jr || "J") + "</b><small>" + (jr ? "jour" + (jr > 1 ? "s" : "") + " avant le concours" : "C’est le jour J !") + "</small></button>"
+      : '<button class="hx hxj"' + st() + ' onclick="profGo(\'reg\')"><span class="hxjt">Concours</span><b>?</b><small>Ajoute la date</small></button>');
   const resume = lc
     ? '<button class="hwres hw2"' + st("--k:" + mof(lc).couleur) + " onclick=\"go('cours');R={id:'" + lc.id + "'};render()\"><span class=\"hwbk\">" + icn("book") +
-      "</span><span class=\"hwrt\"><span class=\"hwmk\">Reprendre</span><b>" + esc(lc.titre) + "</b><small>" + esc(mof(lc).nom || "") + "</small></span><span class=\"hwgo\">" + icn("chev") + "</span></button>"
+      "</span><span class=\"hwrt\"><span class=\"hwmk\">Reprendre la lecture</span><b>" + esc(lc.titre) + "</b><small>" + esc(mof(lc).nom || "") + (CH(lc.ch) ? " · " + esc(CH(lc.ch).titre) : "") + "</small></span><span class=\"hwgo\">" + icn("play") + "</span></button>"
     : "";
   return (
     '<div class="hw">' + top + acc +

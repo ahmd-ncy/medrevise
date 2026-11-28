@@ -425,7 +425,10 @@ const atlasLSset = (k, v) => {
     localStorage.setItem(k, JSON.stringify(v));
   } catch (e) {}
 };
+// vignettes nettes rendues à l'avance (vue de face, 440 px), puis celles prises sur l'appareil
+const ATL_TH = new Set(["abdomen","alveole","bassin-f","bassin","bouche","cellule","coeur","corps","dent","encephale","endocrine","epaule","foie","genou","larynx","lymphe","main","membre-inf","membre-sup","mitochondrie","nephron","neurone","nez","oeil","oreille","peau","poumons","rachis","rein","sarcomere","sein","tete-cou","thorax","villosite"]);
 function atlasThumb(id) {
+  if (ATL_TH.has(id)) return '<img src="atlas-th/' + id + '.jpg?v=1" alt="" loading="lazy" decoding="async">';
   const t = atlasLS("mr_atlas_th3", {})[id] || atlasLS("mr_atlas_th2", {})[id];
   return t ? '<img src="' + t + '" alt="" loading="lazy">' : atlasIco(id);
 }
@@ -440,7 +443,7 @@ function atlasThumbSave(id, canvas) {
       H = canvas.height,
       sz = Math.min(W, H) * 0.86;
     // vignette nette : 320 px (assez pour l'affichage en grand de l'accueil de l'atlas)
-    const S2 = Math.min(320, Math.round(sz));
+    const S2 = Math.min(window.MR_THSZ || 320, Math.round(sz));
     c.width = c.height = S2;
     const cx = c.getContext("2d");
     cx.imageSmoothingQuality = "high";
@@ -2082,6 +2085,7 @@ function atlasView(L, buf, model, focusName) {
   // ---------- caméra : perspective ou orthographique, vues, zoom, historique ----------
   const VIEWS = { front: [0, 0, 1], back: [0, 0, -1], side: [1, 0, 0], left: [1, 0, 0], right: [-1, 0, 0], q34: [0.8, 0.35, 0.9], persp: [0.55, 1, 0.75], top: [0, 1, 0.0001], bottom: [0, -1, 0.0001] };
   // vignette de l'atlas : toujours vue de face, cadrée de la même façon, sans toucher à la vue de l'utilisateur
+  V.thumbShot = () => thumbShot();
   function thumbShot() {
     if (V.cam !== camP) return;
     const vis = V.parts.filter((p) => visible(p));
