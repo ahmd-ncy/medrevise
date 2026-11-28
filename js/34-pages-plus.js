@@ -178,7 +178,7 @@ async function atlasDay() {
     m = ATL.models.find((x) => x.id == id);
   box.innerHTML =
     '<small>' + icn("star") + " Structure du jour</small><b>" + esc(t) + "</b><span>Atlas " + esc(m.titre) + "</span>" +
-    '<button class="b" onclick="atlasGo(\'' + id + "'," + JSON.stringify(t).replace(/"/g, "&quot;") + ')">La voir en 3D →</button>';
+    '<button class="athgo" onclick="atlasGo(\'' + id + "'," + JSON.stringify(t).replace(/"/g, "&quot;") + ')">' + icn("atlas") + ' Voir en 3D</button>';
 }
 
 // ---------- petits détails animés après chaque affichage : chiffres qui défilent, apparition en cascade ----------

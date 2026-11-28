@@ -155,38 +155,36 @@ function errs() {
     helpBtn("err") +
     "</h2>" +
     '<div class="tls">' +
-    '<button class="tl" style="--sc:var(--c5)" onclick="jump(\'s_car\')"><b>' +
+    '<button class="tl" style="--sc:#ff375f" onclick="jump(\'s_car\')"><span class="tli">' + icn("errors") + "</span><b>" +
     qe.length +
     "</b><small>QCM à corriger</small></button>" +
-    '<button class="tl" style="--sc:var(--wn)" ' +
+    '<button class="tl" style="--sc:#ff9f0a" ' +
     (fs.length ? "" : "disabled ") +
-    "onclick=\"R.ef='fs';render();setTimeout(()=>jump('s_car'),50)\"><b>" +
+    "onclick=\"R.ef='fs';render();setTimeout(()=>jump('s_car'),50)\"><span class=\"tli\">" + icn("alert") + "</span><b>" +
     fs.length +
     "</b><small>faux sûrs</small></button>" +
-    '<button class="tl" style="--sc:var(--c3)" onclick="$(\'s_cd\').open=true;jump(\'s_cd\')"><b>' +
+    '<button class="tl" style="--sc:#bf5af2" onclick="$(\'s_cd\').open=true;jump(\'s_cd\')"><span class="tli">' + icn("cards") + "</span><b>" +
     dc.length +
     "</b><small>cartes difficiles</small></button></div>" +
     '<div class="r2" style="margin-bottom:6px"><button class="big" ' +
     (qe.length ? "" : "disabled ") +
-    'onclick="errGo()">Corriger mes erreurs</button><button class="big" style="background:var(--fg);color:var(--bg)" onclick="go(\'veille\')">Veille d’examen</button></div>' +
+    'onclick="errGo()">' + icn("play") + ' Corriger mes erreurs</button><button class="big bvei" onclick="go(\'veille\')">' + icn("clock") + ' Veille d’examen</button></div>' +
     sec("s_car", "Carnet d’erreurs", qe.length, carnet, 1) +
     sec(
       "s_cd",
       "Cartes difficiles",
       dc.length,
       dc.length
-        ? dc
+        ? '<div class="dcg">' +
+          dc
             .slice(0, 30)
-            .map(
-              (c) =>
-                '<div class="ln" style="cursor:default;padding-left:0"><span>' +
-                esc(c.recto) +
-                "</span><i></i><small>" +
-                c.lap +
-                "× oubliée</small></div>",
-            )
+            .map((c) => {
+              const m = mof(c);
+              return '<div class="dcc" style="--sc:' + m.couleur + '"><small>' + esc(m.nom) + "</small><b>" + esc(c.recto) + '</b><em>Oubliée ' + c.lap + " fois</em></div>";
+            })
             .join("") +
-          '<button class="big" style="margin-top:10px" onclick="go(\'cards\');start(\'cards\',S.cards.filter(c=>c.lap&&!fsAcq(c)))">Réviser ces cartes</button>'
+          "</div>" +
+          '<button class="big" style="margin-top:12px" onclick="go(\'cards\');start(\'cards\',S.cards.filter(c=>c.lap&&!fsAcq(c)))">' + icn("play") + " Réviser ces cartes</button>"
         : '<p class="m">Aucune carte difficile : les cartes oubliées plusieurs fois et pas encore acquises apparaîtront ici.</p>',
       0,
       "var(--c3)",

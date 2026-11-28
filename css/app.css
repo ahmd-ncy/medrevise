@@ -6042,3 +6042,41 @@ html[data-look="premium"].bgp, html[data-look="premium"].pdark.bgp { background-
 @keyframes mrinb { from { opacity: 0; transform: translateX(-24px); } }
 ::view-transition-old(mrpage) { animation-duration: 0.16s !important; }
 ::view-transition-new(mrpage) { animation-duration: 0.3s !important; }
+/* ===== Atlas : bouton « Voir en 3D » bien visible ===== */
+.athgo { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; border: 0; cursor: pointer; padding: 10px 16px; border-radius: 99px; font: 700 14px var(--sf, Inter, sans-serif); color: #04121b; background: linear-gradient(180deg, #8fe6f5, #4cc8e0); box-shadow: 0 6px 16px rgba(76, 200, 224, 0.35), inset 0 1px 0 rgba(255,255,255,.6); }
+.athgo .ic { width: 17px; height: 17px; color: #04121b; }
+.athgo:hover { filter: brightness(1.08); }
+/* ===== Erreurs : tuiles dessinées, cartes difficiles en mini-fiches ===== */
+html[data-look="premium"] .tls .tl { position: relative; overflow: hidden; text-align: left; min-height: 104px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; border: 0 !important; background: radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.22), transparent 55%), linear-gradient(150deg, color-mix(in srgb, var(--sc) 86%, #fff), color-mix(in srgb, var(--sc) 76%, #000)) !important; box-shadow: 0 8px 20px color-mix(in srgb, var(--sc) 28%, transparent) !important; }
+html[data-look="premium"] .tls .tl b { color: #fff !important; font-size: 34px; position: relative; }
+html[data-look="premium"] .tls .tl small { color: rgba(255,255,255,.88) !important; position: relative; }
+html[data-look="premium"] .tls .tl:disabled { opacity: 1; filter: saturate(0.55) brightness(0.9); }
+.tli { position: absolute; right: -10px; top: -8px; opacity: 0.25; transform: rotate(12deg); }
+.tli .ic { width: 70px; height: 70px; color: #fff; stroke-width: 1.4; }
+html[data-look="premium"] .big.bvei.bvei.bvei.bvei.bvei.bvei { background: linear-gradient(150deg, #5e5ce6, #3634a3) !important; color: #fff !important; }
+.big .ic { width: 16px; height: 16px; vertical-align: -2px; margin-right: 4px; }
+.dcg { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.dcc { position: relative; padding: 12px 14px 12px 18px; border-radius: 14px; background: #fbfaf6; color: #1d1d1f; box-shadow: 0 4px 12px rgba(0,0,0,.12); display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+.dcc::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--sc); }
+.dcc small { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sc); filter: brightness(0.9); }
+.dcc b { font-size: 14.5px; line-height: 1.3; }
+.dcc em { align-self: flex-start; font-style: normal; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(255, 159, 10, 0.16); color: #c26a00; }
+
+/* ===== Fluidité maximale : aucun flou en direct, pas de masques, ombres légères, animations infinies coupées ===== */
+html[data-look="premium"] *, html[data-look="premium"] *::before, html[data-look="premium"] *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.lg :is(.c, .prc, .prkpi > div, .k, .hwr, .hwres, .tl, .stl, .cgrp, .libtd button, .atgc, .atbodyw, .wd, .fshow, .cgo, .rs, .prsg, .atrec button, .qex)::before { -webkit-mask: none !important; mask: none !important; padding: 0 !important; background: none !important; content: none !important; }
+html.lg :is(.c, .prc, .hwr, .hws, .hwres, .stl:not(.on), .cgrp, .atgc, .fshow)::after { content: none !important; }
+html.lg :is(.c, .prc, .k, .hwr, .hwres, .tl, .cgrp, .atgc, .atbodyw, .wd, .fshow, .sl, .rs, .offbar, .prsg, .atrec button, .qex) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.18) !important; border: 1px solid rgba(255, 255, 255, 0.08) !important; }
+html.lg:not(.pdark) :is(.c, .prc, .k, .hwr, .hwres, .tl, .cgrp, .atgc, .atbodyw, .wd, .fshow, .sl, .rs, .offbar, .prsg, .atrec button, .qex) { box-shadow: inset 0 1px 0 #fff, 0 3px 12px rgba(31, 38, 64, 0.08) !important; border: 1px solid rgba(255, 255, 255, 0.9) !important; }
+html[data-look="premium"] header:not(.atop) { background: color-mix(in srgb, var(--bg) 96%, transparent) !important; }
+@media (max-width: 760px) { html[data-look="premium"] .tabs { background: color-mix(in srgb, var(--bg) 97%, transparent) !important; } }
+@media (min-width: 761px) { html.lg .tabs { background: color-mix(in srgb, var(--fg) 8%, var(--bg)) !important; } }
+html[data-look="premium"] .cgo { background: var(--cardo, var(--card)) !important; }
+html[data-look="premium"] :is(.hxcs i, .fdkc, .athr > i, .hwfl, .hwfl em) { animation: none !important; }
+html.lg.bgp body::before { content: none !important; }
+html[data-look="premium"].bgp, html[data-look="premium"].pdark.bgp { background-attachment: scroll !important; }
+.atgg > *, .libsh > *, .dcg > * { content-visibility: auto; contain-intrinsic-size: 220px 240px; }
+::view-transition-old(mrpage) { animation: mrfo 0.12s linear both !important; }
+::view-transition-new(mrpage) { animation: mrfi 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both !important; }
+@keyframes mrfo { to { opacity: 0; } }
+@keyframes mrfi { from { opacity: 0; transform: translateY(8px); } }
