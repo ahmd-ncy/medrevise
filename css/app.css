@@ -6703,3 +6703,32 @@ html.ap2 .srh input { flex: 1; background: transparent !important; border: 0 !im
 .srmore { display: block; margin: 2px 10px 4px; border: 0; background: none; color: var(--pa); font: 700 13px var(--sf, Inter, sans-serif); cursor: pointer; padding: 4px 0; }
 .srtip { margin: 18px 10px 4px; font-size: 12.5px; color: var(--mut); }
 @media (max-width: 760px) { .srov { padding: 0; align-items: stretch; } .srb { max-height: none; height: 100%; border-radius: 0; padding-top: env(safe-area-inset-top); } .srk { display: none; } }
+/* ===== Lecture audio ===== */
+.ttsgo { display: inline-flex; align-items: center; gap: 6px; }
+.ttsgo svg { width: 17px; height: 17px; }
+.rd .ttson { background: color-mix(in srgb, var(--pa) 9%, transparent); border-radius: 10px; box-shadow: -10px 0 0 color-mix(in srgb, var(--pa) 9%, transparent), 10px 0 0 color-mix(in srgb, var(--pa) 9%, transparent); transition: background .25s; }
+.rd tr.ttson td, .rd tr.ttson th { background: color-mix(in srgb, var(--pa) 16%, transparent); }
+.split > div > img.ttson { outline: 3px solid var(--pa); outline-offset: 4px; border-radius: 12px; }
+::highlight(tts) { background-color: color-mix(in srgb, var(--pa) 32%, transparent); color: inherit; }
+body.ttsl .rd p, body.ttsl .rd li { cursor: pointer; }
+.ttsb { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(108px + env(safe-area-inset-bottom)); z-index: 60; width: min(680px, calc(100% - 24px)); display: flex; align-items: center; gap: 6px; padding: 8px 10px 8px 8px; border-radius: 22px; background: var(--card); border: 1px solid var(--bd); box-shadow: 0 18px 50px rgba(0,0,0,.35); overflow: hidden; animation: mrfi .2s both; }
+@media (min-width: 761px) { .ttsb { bottom: 22px; } }
+.ttsp { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--pa); transition: width .4s; }
+.ttsbt { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: none; color: var(--fg); display: grid; place-items: center; cursor: pointer; }
+.ttsbt svg { width: 18px; height: 18px; fill: currentColor; }
+.ttsbt.ttsv svg, .ttsbt.ttsx svg { fill: none; }
+.ttspl { width: 46px; height: 46px; background: var(--pa); color: #fff; }
+.ttspl svg { width: 20px; height: 20px; }
+.ttsbt:hover:not(.ttspl) { background: var(--card2); }
+.ttsi { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 0 4px; }
+.ttsi small { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--pa); }
+.ttsi b { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ttsr { flex: none; min-width: 52px; height: 34px; border-radius: 17px; border: 1px solid var(--bd); background: var(--card2); color: var(--fg); font: 800 13px var(--sf, Inter, sans-serif); cursor: pointer; }
+@media (max-width: 520px) { .ttsb .ttsv { display: none; } .ttsbt { width: 36px; height: 36px; } .ttsi b { font-size: 12.5px; } }
+.ttsvl { display: flex; flex-direction: column; gap: 6px; max-height: 50vh; overflow-y: auto; margin-top: 10px; }
+.ttsvl button { display: flex; align-items: center; gap: 10px; text-align: left; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--bd); background: var(--card2); color: var(--fg); font: inherit; cursor: pointer; }
+.ttsvl button b { flex: 1; font-size: 14.5px; } .ttsvl button small { color: var(--mut); font-size: 12px; }
+.ttsvl button.on { border-color: var(--pa); background: color-mix(in srgb, var(--pa) 12%, var(--card2)); }
+.ttsvl .ic { width: 18px; height: 18px; color: var(--pa); }
+.ttsshb > p { margin: 10px 0 0; font-size: 13px; color: var(--mut); }
+.hsr { flex: none; align-self: center; }

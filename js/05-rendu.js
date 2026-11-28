@@ -121,6 +121,7 @@ function render() {
   // atlas 3D : noms de structures cliquables dans les livrets et les corrections de QCM
   if (typeof atlasCourseLinks == "function" && tab === "cours" && R.id) atlasCourseLinks();
   if (typeof gloLinkify == "function" && tab === "cours" && R.id) setTimeout(gloLinkify, 30);
+  if (typeof ttsMount == "function") tab === "cours" && R.id ? setTimeout(ttsMount, 60) : TTS.on && ttsStop();
   if (typeof atlasLinkify == "function" && tab === "qcm" && R.run) document.querySelectorAll("#app .bn p").forEach((e) => atlasLinkify(e));
   if ($("oci")) ocLoad();
   if (typeof atlasSync == "function") atlasSync();
