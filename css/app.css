@@ -4903,7 +4903,7 @@ html[data-look="premium"].pdark {
   --pfill: rgba(120, 120, 128, 0.24);
   --pfill2: rgba(120, 120, 128, 0.32);
   --psep: rgba(84, 84, 88, 0.55);
-  --pglass: rgba(22, 22, 24, 0.72);
+  --pglass: rgba(30, 31, 36, 0.74);
   --pshadow: none;
 }
 html[data-look="premium"] body {
