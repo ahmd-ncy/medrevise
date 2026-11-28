@@ -6345,3 +6345,14 @@ html[data-look="premium"] .cg .cd.on, html[data-look="premium"] .cg .cd[aria-pre
 .chso b { font-size: 15.5px; }
 .chso small { font-size: 12.5px; color: var(--mut, #888); }
 .chso > .ic { width: 18px; height: 18px; color: var(--mut, #888); transform: rotate(-90deg); }
+/* ===== Thèmes sur la base Premium : couleurs et effets propres à chaque thème ===== */
+html[data-look="premium"].bgp:not([data-pal="premium"]) body::before { background: radial-gradient(60% 50% at 12% 0%, color-mix(in srgb, var(--c1) 22%, transparent), transparent 70%), radial-gradient(50% 45% at 92% 6%, color-mix(in srgb, var(--c4) 18%, transparent), transparent 70%), radial-gradient(70% 50% at 50% 105%, color-mix(in srgb, var(--c2) 14%, transparent), transparent 70%), var(--bg) !important; }
+html[data-look="premium"]:not(.bgp) body::before { content: "" !important; position: fixed; inset: 0; z-index: -1; pointer-events: none; transform: translateZ(0); background: radial-gradient(60% 50% at 12% 0%, color-mix(in srgb, var(--c1) 16%, transparent), transparent 70%), radial-gradient(50% 45% at 92% 6%, color-mix(in srgb, var(--c4) 12%, transparent), transparent 70%), var(--bg) !important; }
+html[data-look="premium"]:not(.bgp) { background: var(--bg) !important; }
+html[data-look="premium"][data-fx="glow"] :is(.hx, .stl, .k.k, .cxe, .fdk, .lib, .ath, .cxp, .pcd) { box-shadow: 0 0 0 1px color-mix(in srgb, var(--pa) 40%, transparent), 0 0 26px color-mix(in srgb, var(--pa) 40%, transparent) !important; }
+html[data-look="premium"][data-fx="glow"] .tabs button.on { box-shadow: 0 0 18px color-mix(in srgb, var(--pa) 55%, transparent) !important; }
+html[data-look="premium"][data-fx="aurora"] body::before { background: radial-gradient(50% 40% at 20% 10%, color-mix(in srgb, var(--c1) 35%, transparent), transparent 70%), radial-gradient(45% 40% at 80% 20%, color-mix(in srgb, var(--c4) 30%, transparent), transparent 70%), radial-gradient(60% 45% at 50% 100%, color-mix(in srgb, var(--c2) 28%, transparent), transparent 70%), var(--bg) !important; }
+html[data-look="premium"][data-pal="contraste"] :is(.hx, .stl, .k.k, .cxe) { box-shadow: 0 0 0 2px var(--fg) !important; }
+html[data-look="premium"]:not([data-pal="premium"]) .hwm { background: radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--c4) 70%, transparent), transparent 60%), linear-gradient(135deg, var(--pa), color-mix(in srgb, var(--pa) 60%, var(--c4))) !important; box-shadow: 0 14px 34px color-mix(in srgb, var(--pa) 35%, transparent) !important; }
+html[data-look="premium"]:not([data-pal="premium"]) .hwplay { color: var(--pa) !important; }
+html[data-look="premium"]:not([data-pal="premium"]) .cfgh b, html[data-look="premium"]:not([data-pal="premium"]) .subtabs button.on { background: var(--pa) !important; }

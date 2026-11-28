@@ -86,15 +86,15 @@ const FONTS = {
 // Thèmes prêts à l'emploi : un clic règle tout d'un coup.
 const THEMES = [
   ["premium", "Premium", { mode: "auto", pal: "premium", bg: "p", bgd: "p", fx: "none", font: "inter", rad: "r", mono: 0, look: "premium" }],
-  ["signature", "Signature", { mode: "dark", pal: "signature", bg: "w", bgd: "p", fx: "aurora", font: "inter", rad: "r", mono: 0, look: "" }],
-  ["classique", "Classique", { mode: "auto", pal: "ocean", bg: "w", bgd: "p", fx: "none", font: "inter", rad: "n", mono: 0, look: "" }],
-  ["minuit", "Minuit", { mode: "dark", pal: "ocean", bg: "w", bgd: "b", fx: "none", font: "inter", rad: "n", mono: 0, look: "" }],
-  ["neon", "Néon", { mode: "dark", pal: "lavande", bg: "w", bgd: "n", fx: "glow", font: "inter", rad: "r", mono: 0, look: "" }],
-  ["pastel", "Pastel", { mode: "light", pal: "rose", bg: "l", bgd: "p", fx: "none", font: "nunito", rad: "r", mono: 0, look: "" }],
-  ["nature", "Nature", { mode: "auto", pal: "foret", bg: "v", bgd: "v", fx: "none", font: "nunito", rad: "n", mono: 0, look: "" }],
-  ["papier", "Papier", { mode: "light", pal: "sable", bg: "c", bgd: "m", fx: "none", font: "serif", rad: "s", mono: 0, look: "" }],
-  ["verre", "Verre", { mode: "auto", pal: "ocean", bg: "b", bgd: "b", fx: "glass", font: "inter", rad: "r", mono: 0, look: "" }],
-  ["contraste", "Contraste élevé", { mode: "light", pal: "contraste", bg: "p", bgd: "p", fx: "none", font: "lisible", rad: "n", mono: 0, look: "" }],
+  ["signature", "Signature", { mode: "dark", pal: "signature", bg: "w", bgd: "p", fx: "aurora", font: "inter", rad: "r", mono: 0, look: "premium" }],
+  ["classique", "Classique", { mode: "auto", pal: "ocean", bg: "w", bgd: "p", fx: "none", font: "inter", rad: "n", mono: 0, look: "premium" }],
+  ["minuit", "Minuit", { mode: "dark", pal: "ocean", bg: "w", bgd: "b", fx: "none", font: "inter", rad: "n", mono: 0, look: "premium" }],
+  ["neon", "Néon", { mode: "dark", pal: "lavande", bg: "w", bgd: "n", fx: "glow", font: "inter", rad: "r", mono: 0, look: "premium" }],
+  ["pastel", "Pastel", { mode: "light", pal: "rose", bg: "l", bgd: "p", fx: "none", font: "nunito", rad: "r", mono: 0, look: "premium" }],
+  ["nature", "Nature", { mode: "auto", pal: "foret", bg: "v", bgd: "v", fx: "none", font: "nunito", rad: "n", mono: 0, look: "premium" }],
+  ["papier", "Papier", { mode: "light", pal: "sable", bg: "c", bgd: "m", fx: "none", font: "serif", rad: "s", mono: 0, look: "premium" }],
+  ["verre", "Verre", { mode: "auto", pal: "ocean", bg: "b", bgd: "b", fx: "glass", font: "inter", rad: "r", mono: 0, look: "premium" }],
+  ["contraste", "Contraste élevé", { mode: "light", pal: "contraste", bg: "p", bgd: "p", fx: "none", font: "lisible", rad: "n", mono: 0, look: "premium" }],
 ];
 function applyLook() {
   const h = document.documentElement,
@@ -108,8 +108,10 @@ function applyLook() {
   ["--bg", "--card", "--fg", "--mut", "--bd"].forEach((v, i) => st.setProperty(v, b[i]));
   P.c.forEach((c, i) => st.setProperty("--c" + (i + 1), S.mono && S.acc ? S.acc : c));
   h.dataset.fx = S.fx || "none";
-  if (S.look) h.dataset.look = S.look;
-  else h.removeAttribute("data-look");
+  // la présentation Premium est la base de tous les thèmes : le thème choisi change les couleurs et les effets
+  S.look = "premium";
+  h.dataset.look = "premium";
+  h.dataset.pal = S.pal || "premium";
   h.classList.toggle("pdark", dark);
   const g = (dark ? BGD : BGS).find((x) => x[0] == (dark ? S.bgd || "p" : S.bg || "w"));
   if (g && g[2] && S.pal !== "contraste") {
@@ -119,7 +121,10 @@ function applyLook() {
   }
   h.classList.toggle("bgp", !(g && g[2]) && S.pal !== "contraste");
   // verre liquide (thème Premium) : surfaces translucides et floutées, reflets sur les bords
-  const lg = S.look == "premium" && S.glass !== 0;
+  const lg = S.glass !== 0 && (S.pal == "premium" || S.fx == "glass");
+  // couleur d'accent : celle de la palette (bleu système pour Premium)
+  if (S.pal == "premium") st.removeProperty("--pa");
+  else st.setProperty("--pa", S.mono && S.acc ? S.acc : P.c[0]);
   h.classList.toggle("lg", lg);
   st.setProperty("--cardo", st.getPropertyValue("--card"));
   if (lg) {
