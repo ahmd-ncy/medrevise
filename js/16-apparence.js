@@ -117,6 +117,7 @@ function applyLook() {
     st.setProperty("--card", g[3]);
     st.setProperty("--bd", g[4]);
   }
+  h.classList.toggle("bgp", !(g && g[2]) && S.pal !== "contraste");
   h.dataset.rad = S.rad || "n";
   h.dataset.anim = S.anim === 0 ? "off" : "on";
   h.style.setProperty("--zoom", (S.tsz || 100) / 100);

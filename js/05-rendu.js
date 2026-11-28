@@ -26,7 +26,7 @@ function render() {
       ["home", "Accueil", "var(--c1)", "home"],
       ["cours", "Cours", "var(--c2)", "book"],
       ["rev", "Réviser", "var(--c4)", "cards"],
-      ...(typeof atlasOk == "function" && atlasOk() ? [["atlas", "Atlas", "var(--c3)", "bone"]] : []),
+      ...(typeof atlasOk == "function" && atlasOk() ? [["atlas", "Atlas", "var(--c3)", "atlas"]] : []),
       ["plan", "Planning", "var(--c2)", "cal"],
     ],
     pn =

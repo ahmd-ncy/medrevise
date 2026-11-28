@@ -287,9 +287,12 @@ function rate(g) {
 }
 const flip = () => {
   R.v = !R.v;
+  const first = !R.seen;
   R.seen = 1;
   document.querySelector(".flip").classList.toggle("on", R.v);
   document.querySelectorAll(".r4 .big").forEach((b) => (b.disabled = false));
+  const sh = document.querySelector(".fshow");
+  if (first && sh && R.q && R.q[R.i]) sh.outerHTML = rateBtns(R.q[R.i], "");
 };
 function card() {
   const c = R.q[R.i],
@@ -297,25 +300,20 @@ function card() {
     h = "<small>" + ICO(m) + " " + esc(m.nom + " › " + CH(c.ch).titre) + "</small>",
     d = R.seen ? "" : "disabled ";
   if (c.oc) return ocCard(c, m, d);
+  const ue = esc(m.nom),
+    chp = esc(CH(c.ch).titre);
   return (
     sbar() +
-    '<div class="flip' +
-    (R.v ? " on" : "") +
-    '" style="--sc:' +
-    m.couleur +
-    '" role="button" tabindex="0" aria-label="Retourner la carte" onclick="flip()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();flip()}"><div class="fi"><div class="fc">' +
-    h +
-    '<div><div class="fq">' +
-    esc(c.recto) +
-    "</div>" +
-    im(c.img) +
-    '</div><small>Question · touche pour retourner</small></div><div class="fc back">' +
-    h +
-    '<div class="fq">' +
-    esc(c.verso) +
-    '</div><small>Réponse · touche pour revoir la question</small></div></div></div>' +
-    rateBtns(c, d) +
-    (srcBtn(c) ? '<div class="r">' + srcBtn(c) + "</div>" : "")
+    '<div class="flip fl2' + (R.v ? " on" : "") + '" style="--sc:' + m.couleur + '" role="button" tabindex="0" aria-label="Retourner la carte" onclick="flip()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();flip()}"><div class="fi">' +
+    '<div class="fc fcq"><div class="xfh"><span class="xft">' + icn("cards") + " Question</span><span class=\"xfs\">" + ICO(m) + " " + ue + "</span></div>" +
+    '<div class="xfb"><div class="fq">' + esc(c.recto) + "</div>" + im(c.img) + "</div>" +
+    '<div class="xff"><small>' + chp + '</small><span class="xfh2">' + icn("flip") + " Touche pour voir la réponse</span></div></div>" +
+    '<div class="fc back fca"><div class="xfh"><span class="xft">' + icn("bulb") + " Réponse</span><span class=\"xfs\">" + ICO(m) + " " + ue + "</span></div>" +
+    '<div class="xfb"><p class="xfr">' + esc(c.recto) + '</p><div class="fq">' + esc(c.verso) + "</div></div>" +
+    '<div class="xff"><small>' + chp + '</small><span class="xfh2">Comment c’était ?</span></div></div>' +
+    "</div></div>" +
+    (R.seen ? rateBtns(c, "") : '<button class="fshow" onclick="flip()">' + icn("eye") + " Afficher la réponse <kbd>Espace</kbd></button>") +
+    (srcBtn(c) ? '<div class="r fsrc">' + srcBtn(c) + "</div>" : "")
   );
 }
 function qcm() {
@@ -688,27 +686,14 @@ function fin() {
 function rateBtns(c, d) {
   const cd = S.cards.find((x) => x.id === c.id) || c;
   return (
-    '<div class="r4">' +
+    '<div class="r4 r4p">' +
     [
-      [1, "À revoir", "ko2"],
-      [2, "Difficile", "wn2"],
-      [3, "Bien", "ok2"],
-      [4, "Facile", "ez2"],
+      [1, "À revoir", "ko2", "1"],
+      [2, "Difficile", "wn2", "2"],
+      [3, "Bien", "ok2", "3"],
+      [4, "Facile", "ez2", "4"],
     ]
-      .map(
-        ([g, l, cl]) =>
-          '<button class="big ' +
-          cl +
-          '" ' +
-          d +
-          'onclick="rate(' +
-          g +
-          ')">' +
-          l +
-          "<small>" +
-          ivLab(fsNext(cd.fs, g).iv) +
-          "</small></button>",
-      )
+      .map(([g, l, cl, k]) => '<button class="big ' + cl + '" ' + d + 'onclick="rate(' + g + ')"><small>' + ivLab(fsNext(cd.fs, g).iv) + "</small>" + l + "<kbd>" + k + "</kbd></button>")
       .join("") +
     "</div>"
   );
