@@ -3,7 +3,7 @@ const tile = (x) => {
   return (
     '<button class="mt ' +
     cl +
-    '" onclick="qs(\'c:' +
+    '" onclick="chSheet(\'' +
     x.c.id +
     "')\"><b>" +
     esc(x.c.titre) +

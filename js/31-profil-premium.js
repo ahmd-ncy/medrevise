@@ -251,7 +251,7 @@ function progHead() {
             (x) =>
               '<div class="prwr"><span class="prwd" style="background:' + (M(x.c.mid).couleur || "var(--ac)") + '"></span><span class="prwt"><b>' + esc(x.c.titre) + "</b><small>" + esc(M(x.c.mid).nom) + " · " +
               x.t.n + ' questions</small><span class="prwb"><i style="width:' + Math.round(x.p * 100) + "%;background:" + (x.p < 0.5 ? "#ff453a" : x.p < 0.7 ? "#ff9f0a" : "#30d158") + '"></i></span></span><b class="prwp">' +
-              Math.round(x.p * 100) + ' %</b><button class="b p" onclick="qs(\'c:' + x.c.id + "')\">Réviser</button></div>",
+              Math.round(x.p * 100) + ' %</b><button class="b p" onclick="chSheet(\'' + x.c.id + "')\">Réviser</button></div>",
           )
           .join("") +
         "</div>"
