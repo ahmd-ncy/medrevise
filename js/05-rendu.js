@@ -44,11 +44,11 @@ function render() {
     '</small></span></button>' +
     '<span class="hact">' +
     (typeof syBadge == "function" ? syBadge() : "") +
-    '<span class="fch" title="Jours d’affilée">' +
+    '<button class="fch" title="Jours d’affilée" onclick="helpShow(\'obj\')">' +
     icn("flame") +
     " " +
     flame() +
-    '</span><button class="hadd' + (tab == "add" ? " on" : "") + '" onclick="go(\'add\')" aria-label="Ajouter du contenu" title="Ajouter du contenu">' + icn("plus") +
+    '</button><button class="hadd' + (tab == "add" ? " on" : "") + '" onclick="go(\'add\')" aria-label="Ajouter du contenu" title="Ajouter du contenu">' + icn("plus") +
     "<span>Ajouter</span></button>" +
     '<button class="av' +
     (tab == "prof" || tab == "data" ? " on" : "") +
@@ -133,7 +133,7 @@ function resetDlg() {
 }
 function resetAll(demo) {
   const kp = {};
-  ["pal", "mode", "bg", "bgd", "fx", "name", "lname", "fil", "fac", "bio", "photo", "font", "rad", "tsz", "mono", "acc", "anim", "theme", "look", "lookV", "tuto", "gel"].forEach((k) => {
+  ["pal", "mode", "bg", "bgd", "fx", "name", "lname", "fil", "fac", "bio", "photo", "font", "rad", "tsz", "mono", "acc", "anim", "theme", "look", "lookV", "glass", "tuto", "gel"].forEach((k) => {
     if (S[k] !== undefined) kp[k] = S[k];
   });
   S = seed();

@@ -118,6 +118,14 @@ function applyLook() {
     st.setProperty("--bd", g[4]);
   }
   h.classList.toggle("bgp", !(g && g[2]) && S.pal !== "contraste");
+  // verre liquide (thème Premium) : surfaces translucides et floutées, reflets sur les bords
+  const lg = S.look == "premium" && S.glass !== 0;
+  h.classList.toggle("lg", lg);
+  st.setProperty("--cardo", st.getPropertyValue("--card"));
+  if (lg) {
+    st.setProperty("--card", dark ? "rgba(52, 54, 64, 0.46)" : "rgba(255, 255, 255, 0.58)");
+    st.setProperty("--bd", dark ? "rgba(255, 255, 255, 0.10)" : "rgba(255, 255, 255, 0.7)");
+  }
   h.dataset.rad = S.rad || "n";
   h.dataset.anim = S.anim === 0 ? "off" : "on";
   h.style.setProperty("--zoom", (S.tsz || 100) / 100);

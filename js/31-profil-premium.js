@@ -181,21 +181,23 @@ function profHome() {
     [S.fil, S.fac ? "Fac de " + S.fac : "", jr !== null && jr >= 0 ? "J-" + jr + " avant le concours" : ""].filter(Boolean).map((x) => "<span>" + esc(x) + "</span>").join("") +
     (S.gel && S.gel.has ? '<span class="gelp">❄ gel dispo</span>' : "") + "</div>" +
     (S.bio ? '<p class="pcq">« ' + esc(S.bio) + " »</p>" : "") +
+    prLevelCard() +
     '<div class="r" style="justify-content:center"><button class="b" onclick="R.ps=\'moi\';render()">' + icn("edit") + " Modifier le profil</button>" +
     '<button class="b" onclick="R.ps=\'reglages\';render();scrollTo(0,0)">' + icn("gear") + " Réglages</button></div></div>" +
     (R.banp ? banPick() : "") + "</div>" +
     '<div class="prkpi">' +
     [
-      [flame(), "jour" + (flame() > 1 ? "s" : "") + " d’affilée", "#ff9f0a"],
-      [st.n, "QCM répondus", "#bf5af2"],
-      [st.moy, "moyenne /20", "#0a84ff"],
-      [S.fc || 0, "cartes révisées", "#30d158"],
-      [fmtH(tm), "de travail", "#30b0c7"],
+      [flame(), "jour" + (flame() > 1 ? "s" : "") + " d’affilée", "#ff9f0a", "flame"],
+      [st.n, "QCM répondus", "#bf5af2", "exam"],
+      [String(st.moy).replace(".", ","), "moyenne /20", "#0a84ff", "target"],
+      [S.fc || 0, "cartes révisées", "#30d158", "cards"],
+      [fmtH(tm), "de travail", "#30b0c7", "clock"],
     ]
-      .map((k) => '<div style="--k:' + k[2] + '"><b>' + k[0] + "</b><small>" + k[1] + "</small></div>")
+      .map((k) => '<div style="--k:' + k[2] + '"><span class="prki">' + icn(k[3]) + "</span><b>" + k[0] + "</b><small>" + k[1] + "</small></div>")
       .join("") +
     "</div>" +
-    prRings() +
+    '<div class="prgrid2">' + prRings() + prWeek() + "</div>" +
+    prMastery() +
     '<div class="prgrid">' + prHeat() + prRecords() + "</div>" +
     prBadges() +
     '<h3 class="prt">Réglages</h3>' +
@@ -253,5 +255,58 @@ function progHead() {
           .join("") +
         "</div>"
       : "")
+  );
+}
+
+// ---------- niveau, maîtrise par UE, semaine : ce qui donne du relief au profil ----------
+const PR_RANKS = ["Bizut", "Carabin", "Externe", "Interne", "Chef de clinique", "Professeur", "Doyen"];
+function prLevel() {
+  const st = stats(),
+    tm = Object.values(S.tm || {}).reduce((a, b) => a + b, 0),
+    xp = Math.round(st.n * 3 + (S.fc || 0) * 2 + tm / 60 + flame() * 15 + prBestStreak() * 5),
+    need = (L) => Math.round(60 * Math.pow(L, 1.6));
+  let L = 1;
+  while (xp >= need(L)) L++;
+  const a = L > 1 ? need(L - 1) : 0,
+    b = need(L);
+  return { L, xp, p: Math.min(1, (xp - a) / Math.max(1, b - a)), left: b - xp, rank: PR_RANKS[Math.min(PR_RANKS.length - 1, Math.floor((L - 1) / 3))] };
+}
+function prLevelCard() {
+  const v = prLevel();
+  return (
+    '<div class="prlv"><div class="prlvb"><b>' + v.L + '</b><small>niveau</small></div><div class="prlvt"><span>' + esc(v.rank) + "</span>" +
+    '<div class="prlvbar"><i style="width:' + Math.round(v.p * 100) + '%"></i></div><small>' + v.xp.toLocaleString("fr-FR") + " points · encore " + v.left.toLocaleString("fr-FR") + " pour le niveau " + (v.L + 1) + "</small></div></div>"
+  );
+}
+function prMastery() {
+  if (!S.mat.length) return "";
+  return (
+    '<div class="prc prms"><h3>Maîtrise par UE</h3>' +
+    S.mat
+      .map((m) => {
+        const x = S.ms[m.id] || { ok: 0, n: 0 },
+          pc = x.n ? Math.round((x.ok / x.n) * 100) : null,
+          cc = S.chap.filter((c) => c.mid === m.id),
+          stt = cc.filter((c) => S.jm && S.jm[c.id]).length;
+        return (
+          '<div class="prmr" style="--sc:' + m.couleur + '"><span class="prmi">' + ICO(m) + '</span><div><div class="prmh"><b>' + esc(m.nom) + "</b><em>" + (pc === null ? "pas encore de QCM" : pc + " % de réussite") + "</em></div>" +
+          '<div class="prmb"><i style="width:' + (pc || 0) + '%"></i></div><small>' + stt + "/" + cc.length + " chapitres commencés · " + x.n + " réponses</small></div></div>"
+        );
+      })
+      .join("") +
+    "</div>"
+  );
+}
+function prWeek() {
+  const ds = prDays(7),
+    v = ds.map((d) => (S.tm || {})[d] || 0),
+    mx = Math.max(1800, ...v),
+    tot = v.reduce((a, b) => a + b, 0);
+  return (
+    '<div class="prc prwk"><h3>Ta semaine <small>' + fmtH(tot) + "</small></h3><div class=\"prwkg\">" +
+    ds
+      .map((d, i) => '<div class="' + (i == 6 ? "on" : "") + '"><span><i style="height:' + Math.max(v[i] ? 6 : 0, Math.round((v[i] / mx) * 100)) + '%"></i></span><small>' + new Date(d + "T12:00").toLocaleDateString("fr-FR", { weekday: "narrow" }) + "</small></div>")
+      .join("") +
+    "</div></div>"
   );
 }

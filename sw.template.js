@@ -40,6 +40,9 @@ self.addEventListener("fetch", (e) => {
         }),
       ),
     );
+  } else if (u.origin === location.origin && u.pathname == "/atlas-tailles.json") {
+    // tailles attendues des atlas : toujours la dernière version publiée
+    e.respondWith(fetch(req, { cache: "no-store" }).catch(() => caches.match(req, { ignoreSearch: true })));
   } else if (u.origin === location.origin) {
     e.respondWith(
       (async () => {

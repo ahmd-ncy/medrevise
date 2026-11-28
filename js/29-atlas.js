@@ -146,7 +146,7 @@ async function atlasFilesLoad() {
   // tailles des dernières versions fabriquées : on voit tout de suite ce qui reste à envoyer
   if (SY.role == "admin" && !ATL.expect)
     try {
-      ATL.expect = await (await fetch("atlas-tailles.json?v=" + (typeof APPV != "undefined" ? APPV : Date.now()), { cache: "no-store" })).json();
+      ATL.expect = await (await fetch("atlas-tailles.json?t=" + Date.now(), { cache: "no-store" })).json();
     } catch (e) {
       ATL.expect = {};
     }
@@ -201,10 +201,17 @@ async function atlasUploadFolder(files) {
   });
   if (!Object.keys(best).length) return toast("Aucun fichier .glb dans ce dossier. Choisis « 1 - Atlas 3D à envoyer dans l’app » sur ton Bureau.");
   if (!todo.length) {
+    // tailles attendues peut-être anciennes : on les relit avant de conclure
+    try {
+      ATL.expect = await (await fetch("atlas-tailles.json?t=" + Date.now(), { cache: "no-store" })).json();
+    } catch (e) {}
+    const upd = $("atupd");
+    if (upd) upd.outerHTML = atlasUpdBar();
     const pend = atlasPending();
     return toast(
       pend.length
-        ? "Les fichiers de ce dossier sont les mêmes que ceux déjà en ligne : les nouvelles versions n’y sont pas encore. Demande à Claude de les copier sur ton Bureau, puis recommence."
+        ? "Les fichiers de ce dossier sont les mêmes que ceux déjà en ligne : les nouvelles versions n’y sont pas encore. Demande à Claude de les copier sur ton Bureau, puis recommence. Détail : " +
+          pend.slice(0, 3).map((n) => n + " (dossier " + ((best[n] || {}).size || "absent") + " o · attendu " + ATL.expect[n] + " o)").join(", ")
         : "Tout est déjà à jour ✔",
     );
   }
@@ -419,25 +426,30 @@ const atlasLSset = (k, v) => {
   } catch (e) {}
 };
 function atlasThumb(id) {
-  const t = atlasLS("mr_atlas_th2", {})[id];
+  const t = atlasLS("mr_atlas_th3", {})[id] || atlasLS("mr_atlas_th2", {})[id];
   return t ? '<img src="' + t + '" alt="" loading="lazy">' : atlasIco(id);
 }
 // vignette prise dans le visualiseur (une fois par semaine au plus)
 function atlasThumbSave(id, canvas) {
   try {
-    const all = atlasLS("mr_atlas_th2", {}),
-      age = atlasLS("mr_atlas_tht2", {});
+    const all = atlasLS("mr_atlas_th3", {}),
+      age = atlasLS("mr_atlas_tht3", {});
     if (all[id] && Date.now() - (age[id] || 0) < 7 * 864e5) return;
     const c = document.createElement("canvas"),
       W = canvas.width,
       H = canvas.height,
       sz = Math.min(W, H) * 0.86;
-    c.width = c.height = 120;
-    c.getContext("2d").drawImage(canvas, (W - sz) / 2, (H - sz) / 2, sz, sz, 0, 0, 120, 120);
-    all[id] = c.toDataURL("image/jpeg", 0.72);
+    // vignette nette : 320 px (assez pour l'affichage en grand de l'accueil de l'atlas)
+    const S2 = Math.min(320, Math.round(sz));
+    c.width = c.height = S2;
+    const cx = c.getContext("2d");
+    cx.imageSmoothingQuality = "high";
+    cx.drawImage(canvas, (W - sz) / 2, (H - sz) / 2, sz, sz, 0, 0, S2, S2);
+    all[id] = c.toDataURL("image/jpeg", 0.86);
     age[id] = Date.now();
-    atlasLSset("mr_atlas_th2", all);
-    atlasLSset("mr_atlas_tht2", age);
+    atlasLSset("mr_atlas_th3", all);
+    atlasLSset("mr_atlas_tht3", age);
+
   } catch (e) {}
 }
 function atlasRecent(id) {
@@ -2092,8 +2104,20 @@ function atlasView(L, buf, model, focusName) {
     camP.position.set(c.x, c.y, c.z + d);
     camP.lookAt(c);
     camP.updateMatrixWorld();
+    const vw = camP.view && camP.view.enabled,
+      asp = camP.aspect;
+    if (vw) {
+      camP.view.enabled = false;
+      camP.aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+      camP.updateProjectionMatrix();
+    }
     renderer.render(scene, camP);
     atlasThumbSave(V.id, canvas);
+    if (vw) {
+      camP.view.enabled = true;
+      camP.aspect = asp;
+      camP.updateProjectionMatrix();
+    }
     V.sels = sels;
     materials();
     camP.position.copy(pos);
