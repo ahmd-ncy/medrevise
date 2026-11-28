@@ -138,11 +138,7 @@ function gloPage() {
   });
   const chip = (k, t) => '<button class="' + (f == k ? "on" : "") + '" onclick="R.gf=\'' + k + "';R.gn=0;render()\">" + t + "</button>";
   return (
-    '<div class="glh"><div class="glht"><span class="glhk">' + icn("book") + " Mon glossaire</span><h1>Glossaire</h1><p>" + nCours.toLocaleString("fr-FR") + " termes de tes cours et flashcards" + (typeof ATL == "object" && ATL.noms ? ", et les structures de tes atlas" : "") + ".</p>" +
-    '<div class="glhs">' + icn("search") + '<input id="glq" type="search" placeholder="Chercher un terme…" value="' + esc(R.gq || "") + '" oninput="R.gq=this.value;clearTimeout(window.GLT);window.GLT=setTimeout(()=>{render();const i=$(\'glq\');i.focus();i.setSelectionRange(i.value.length,i.value.length)},180)" autocomplete="off"></div>' +
-    '<div class="glha"><button onclick="gloQuiz()">' + icn("cards") + ' Quiz des définitions</button><button onclick="gloEdit()">' + icn("plus") + " Ajouter un terme</button></div></div>" +
-    (w ? '<button class="glwd" onclick="gloSheet(\'' + esc(w.n).replace(/'/g, "\\'") + '\')"><small>' + icn("star") + " Mot du jour</small><b>" + esc(w.t) + "</b><span>" + esc(w.d.slice(0, 110)) + (w.d.length > 110 ? "…" : "") + "</span></button>" : "") +
-    "</div>" +
+    (typeof gloHero == "function" ? gloHero(all, nCours, w) : "") +
     '<div class="glf">' + chip("tout", "Tous") + chip("fav", "★ Favoris") + chip("dur", "Difficiles") + chip("abr", "Abréviations") + chip("3d", "Anatomie 3D") + S.mat.map((m) => chip("m:" + m.id, esc(m.nom))).join("") + "</div>" +
     '<div class="glw">' +
     (shown.length

@@ -6980,3 +6980,46 @@ html.ap2 .athim { border-radius: 50%; }
   html.ap2 header .logo > span:last-child { font-size: 19px !important; }
 }
 @media (max-width: 360px) { html.ap2 header .logo > span:last-child small { display: none; } }
+/* ===== Bannières Cours (bleu) et Glossaire (vert), même famille que les flashcards ===== */
+.pbn { --g0: #bfe3ff; --g1: #7cc6ff; --g2: #3d9dff; --g3: #0a72f0; --tx: #04213f; --tx2: #0c3a66; --bt: #04213f; --btx: #a8d8ff; --sh: rgba(10, 114, 240, .3); --kc: #0a5bc4;
+  display: flex; align-items: center; gap: 24px; padding: 26px 28px; margin: 6px 0 18px; border-radius: 26px; overflow: hidden; position: relative; color: var(--tx);
+  background: radial-gradient(120% 120% at 100% 0%, var(--g0) 0%, transparent 60%), linear-gradient(135deg, var(--g1), var(--g2) 60%, var(--g3)); box-shadow: 0 14px 34px var(--sh); }
+.pbn.pbg { --g0: #d2f8dd; --g1: #7fe6a0; --g2: #3fd16f; --g3: #1fae52; --tx: #05301a; --tx2: #0d4a2a; --bt: #05301a; --btx: #aaf2c2; --sh: rgba(31, 174, 82, .3); --kc: #138a3f; }
+.pbnt { flex: 1; min-width: 0; position: relative; z-index: 1; }
+.pbnk { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; opacity: .75; }
+html.ap2 .pbn h1 { font-size: 30px; font-weight: 800; letter-spacing: -.03em; margin: 6px 0 6px; line-height: 1.1; color: var(--tx) !important; }
+.pbn p { margin: 0 0 14px; font-size: 15px; color: var(--tx2); }
+.pbnb { display: flex; flex-wrap: wrap; gap: 8px; }
+.pbngo, .pbn2 { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 12px 20px; font: 700 15px var(--sf, Inter, sans-serif); cursor: pointer; max-width: 100%; }
+.pbngo { background: var(--bt); color: var(--btx); box-shadow: 0 6px 16px color-mix(in srgb, var(--bt) 35%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pbn2 { background: rgba(255, 255, 255, .35); color: var(--tx); }
+.pbngo .ic, .pbn2 .ic { width: 16px; height: 16px; flex: none; }
+.pbn #offbar, .pbn .offb { margin-top: 12px; }
+.pbns { position: relative; width: 150px; height: 180px; flex: none; border: 0; padding: 0; background: none; font: inherit; color: inherit; }
+button.pbns { cursor: pointer; }
+.pbns i, .pbnc { position: absolute; inset: 0; border-radius: 18px; background: #fff; box-shadow: 0 10px 24px color-mix(in srgb, var(--g3) 30%, transparent); }
+.pbns i:nth-child(1) { transform: rotate(-10deg) translate(-14px, 6px); background: color-mix(in srgb, var(--g0) 70%, #fff); }
+.pbns i:nth-child(2) { transform: rotate(6deg) translate(10px, 2px); background: color-mix(in srgb, var(--g0) 25%, #fff); }
+.pbnc { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px; text-align: center; color: var(--tx); }
+.pbnc small { text-transform: uppercase; letter-spacing: .08em; font-size: 10.5px; font-weight: 700; color: var(--kc); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pbnc b { font-size: 46px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.pbnc em { font-style: normal; font-size: 12px; color: var(--tx2); opacity: .8; }
+/* livret : tranche colorée de l'UE sur la carte de devant */
+.pbc .pbnc { border-left: 10px solid var(--sc, var(--g2)); border-radius: 12px 18px 18px 12px; }
+.pbc .pbns i { border-radius: 12px 18px 18px 12px; }
+/* mot du jour : carte de dictionnaire */
+.pbnw .pbnc b { font: 700 22px/1.15 ui-serif, "New York", Georgia, serif; letter-spacing: -.01em; word-break: break-word; }
+.pbnw .pbnc em { font-size: 11.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pbnw:hover .pbnc { transform: translateY(-3px); transition: transform .2s; }
+.pbsr { margin: 0 0 14px !important; }
+@media (max-width: 760px) {
+  .pbn { padding: 20px; gap: 14px; }
+  html.ap2 .pbn h1 { font-size: 24px; }
+  .pbns { width: 96px; height: 124px; }
+  .pbnc b { font-size: 32px; }
+  .pbnw .pbnc b { font-size: 15px; }
+  .pbnw .pbnc em { display: none; }
+  .pbngo, .pbn2 { padding: 11px 16px; font-size: 14px; }
+}
+.pbngo .pbns2 { display: none; }
+@media (max-width: 760px) { .pbngo .pbnl { display: none; } .pbngo .pbns2 { display: inline; } }
