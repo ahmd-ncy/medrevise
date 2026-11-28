@@ -6926,3 +6926,30 @@ details.ue > .uh:hover .uecv, .uecv:focus-visible { opacity: 1; }
 .ill .ic { color: var(--pa); }
 @media (prefers-reduced-motion: reduce) { #zglow, .fxsp { display: none !important; } .fxov * { animation: none !important; } }
 html[data-anim="off"] :is(.fxfl, .fxfi, .fxflw i, .fxshine, .fxmed, .fxlvc) { animation: none !important; }
+/* ===== Pages secondaires ===== */
+.sph { position: relative; overflow: hidden; display: flex; align-items: center; gap: 18px; margin: 4px 0 18px; padding: 22px 24px; border-radius: 26px; color: #fff;
+  background: radial-gradient(60% 120% at 100% 0%, color-mix(in srgb, var(--k) 55%, transparent), transparent 65%), linear-gradient(135deg, color-mix(in srgb, var(--k) 70%, #050814), color-mix(in srgb, var(--k) 35%, #050814)); border: 1px solid color-mix(in srgb, var(--k) 40%, transparent); box-shadow: 0 14px 34px color-mix(in srgb, var(--k) 22%, transparent); }
+.sphi { flex: none; width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; background: rgba(255, 255, 255, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
+.sphi .ic { width: 30px; height: 30px; color: #fff; }
+.sph > div { position: relative; z-index: 1; min-width: 0; }
+.sph small { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; opacity: .8; }
+.sph h1 { margin: 2px 0 4px; font-size: 30px; line-height: 1.1; letter-spacing: -.02em; color: #fff; }
+.sph p { margin: 0; font-size: 14px; opacity: .85; max-width: 520px; }
+.sphz { position: absolute; right: -18px; top: 50%; width: 170px; height: 170px; transform: translateY(-50%); color: rgba(243, 212, 139, .35); }
+@media (max-width: 600px) { .sph { padding: 18px; gap: 14px; } .sph h1 { font-size: 24px; } .sphi { width: 48px; height: 48px; border-radius: 15px; } .sphz { width: 120px; height: 120px; } }
+.b.spback { display: inline-flex; align-items: center; gap: 6px; border-radius: 99px !important; padding: 8px 14px !important; font-weight: 700 !important; }
+.r.spadd { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px !important; margin: 0 0 16px !important; }
+.r.spadd .b { display: flex !important; flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px !important; min-height: 92px; border-radius: 18px !important; text-align: left; font-size: 14px !important; font-weight: 700 !important; background: var(--card) !important; color: var(--fg) !important; border: 1px solid var(--bd) !important; box-shadow: none !important; }
+.r.spadd .b > span { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--k); }
+.r.spadd .b > span .ic { width: 19px; height: 19px; color: #fff; }
+.r.spadd .b.p { border-color: var(--k) !important; background: color-mix(in srgb, var(--k) 14%, var(--card)) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--k) 30%, transparent) !important; }
+@media (max-width: 600px) { .r.spadd { grid-template-columns: repeat(3, 1fr); } .r.spadd .b { min-height: 80px; padding: 11px !important; font-size: 12.5px !important; } }
+html.ap2 #app > .c > b:first-child, html.ap2 #app .c.rg > b:first-child { display: flex; align-items: center; gap: 10px; font-size: 17px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--bd); }
+html.ap2 #app > .c > b:first-child::before, html.ap2 #app .c.rg > b:first-child::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: linear-gradient(var(--pa), color-mix(in srgb, var(--pa) 40%, #d9b25f)); flex: none; }
+html.ap2 #app > .c, html.ap2 #app .c.rg { border-radius: 22px !important; padding: 18px !important; }
+html.ap2 #app > h3 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); margin: 22px 4px 8px; }
+/* accessibilité : focus clavier visible partout */
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--pa) 75%, #fff) !important; outline-offset: 2px !important; border-radius: 10px; }
+.tabs button:focus-visible, .b:focus-visible { outline-offset: 3px !important; }
+.skipl { position: fixed; left: 12px; top: -60px; z-index: 300; padding: 10px 16px; border-radius: 12px; background: var(--pa); color: #fff; font-weight: 700; text-decoration: none; transition: top .2s; }
+.skipl:focus { top: 12px; }
