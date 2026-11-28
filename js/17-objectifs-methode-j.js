@@ -440,49 +440,27 @@ function jNew(ch) {
 // Ligne d'une tâche du planning (rappel ou nouveau chapitre).
 function jRow(c, sub, kind, done, ro) {
   const lv = S.courses.find((x) => x.ch === c.id),
-    m = M(c.mid);
+    m = M(c.mid),
+    pf = kind == "rev" && !done && !ro ? jProof(c.id) : null,
+    pc = pf ? (pf.kind == "q" ? Math.min(100, (pf.ans / Math.max(1, pf.need)) * 100) : pf.kind == "r" ? Math.min(100, ((((dd().rt || {})[c.id] || 0) / 60) / (S.jrl ?? 10)) * 100) : 0) : done ? 100 : 0,
+    jl = kind == "neu" ? "J0" : ((sub.match(/J\d+/) || [""])[0] || "J"),
+    late = (sub.match(/report[ée] de (\d+) j/) || [])[1],
+    sb = sub.replace(/\s*·\s*report[ée] de \d+ j/, "").replace(/^./, (x) => x.toUpperCase());
   return (
-    '<div class="jr' +
-    (done ? " dn" : "") +
-    (ro ? " ro" : "") +
-    '" style="--sc:' +
-    m.couleur +
-    '">' +
-    (ro ? "" : '<span class="ck">' + (done ? "✓" : "") + "</span>") +
-    '<div style="flex:1;min-width:150px"><b>' +
-    esc(c.titre) +
-    "</b><br><small>" +
-    esc(m.nom) +
-    " · " +
-    sub +
-    "</small>" +
-    (kind == "rev" && !done && !ro
-      ? (() => {
-          const pf = jProof(c.id);
-          return (
-            '<div class="jpf"><span class="bar"><i style="width:' +
-            (pf.kind == "q" ? Math.min(100, (pf.ans / Math.max(1, pf.need)) * 100) : pf.kind == "r" ? Math.min(100, ((((dd().rt || {})[c.id] || 0) / 60) / (S.jrl ?? 10)) * 100) : 0) +
-            '%"></i></span><small>' +
-            pf.txt +
-            "</small></div>"
-          );
-        })()
-      : "") +
+    '<div class="jr2' + (done ? " dn" : "") + (ro ? " ro" : "") + '" style="--sc:' + m.couleur + ";--p:" + pc + '%">' +
+    '<span class="jr2k" title="' + (pf ? esc(pf.txt) : "") + '"><i>' + (done ? "✓" : jl) + "</i></span>" +
+    '<div class="jr2t"><small><span class="jr2u">' + esc(m.nom) + "</span>" + esc(sb) + (late ? ' <em class="jr2l">en retard de ' + late + " j</em>" : "") + "</small><b>" + esc(c.titre) + "</b>" +
+    (pf ? '<span class="jr2p">' + esc(pf.txt) + "</span>" : "") +
     "</div>" +
     (done || ro
       ? ""
-      : '<div class="r" style="margin:0">' +
+      : '<div class="jr2a">' +
         (kind == "neu"
-          ? '<button class="b p" onclick="jNew(\'' + c.id + "')\">" + (lv ? "Commencer" : "Marquer commencé") + "</button>"
-          : (() => {
-              const pf = jProof(c.id);
-              return (
-                (lv ? "<button class=\"b\" onclick=\"go('cours');R={id:'" + lv.id + "'};render()\">Livret</button>" : "") +
-                (pf.kind == "m"
-                  ? '<button class="b p" onclick="jManual(\'' + c.id + "')\">✓ Marquer fait</button>"
-                  : '<button class="b p" onclick="jGo(\'' + c.id + "')\">Faire le rappel</button>")
-              );
-            })()) +
+          ? '<button class="jr2go" onclick="jNew(\'' + c.id + "')\">" + icn("play") + (lv ? " Commencer" : " Marquer commencé") + "</button>"
+          : (lv ? "<button class=\"jr2b\" title=\"Ouvrir le livret\" aria-label=\"Ouvrir le livret\" onclick=\"go('cours');R={id:'" + lv.id + "'};render()\">" + icn("book") + "</button>" : "") +
+            (pf.kind == "m"
+              ? '<button class="jr2go" onclick="jManual(\'' + c.id + "')\">✓ Marquer fait</button>"
+              : '<button class="jr2go" onclick="jGo(\'' + c.id + "')\">" + icn("play") + " Faire le rappel</button>")) +
         "</div>") +
     "</div>"
   );
@@ -520,35 +498,20 @@ function jToday() {
   );
 }
 // Bandeau des 7 prochains jours (accueil).
+function wkDay(d, i, cap, on, click) {
+  const dt = new Date(d.d + "T12:00"),
+    n = d.rev.length + d.neu.length,
+    pc = Math.min(100, (d.min / Math.max(1, cap)) * 100);
+  return (
+    '<button class="wd' + (on ? " on" : "") + (i == 0 ? " td" : "") + (d.min > cap ? " over" : "") + (n ? "" : " off") + '" onclick="' + click + '" aria-label="' + esc(dlab(d.d)) + " : " + d.rev.length + " rappels, " + d.neu.length + ' nouveaux chapitres"><small>' +
+    (i ? dt.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "") : "Auj.") + " " + dt.getDate() +
+    "</small><b>" + (n || "—") + "</b><em>" + (n ? (n > 1 ? "chapitres" : "chapitre") : "libre") + '</em><span class="wg"><i style="width:' + pc + '%"></i></span><small class="wmn">' + (n ? fmtM(d.min) : "") + "</small></button>"
+  );
+}
 function jWeek() {
   const p = jPlan(7),
-    mx = Math.max(p.cap, ...p.days.map((d) => d.min));
-  return (
-    '<div class="wk7">' +
-    p.days
-      .map(
-        (D, i) =>
-          '<button class="wd' +
-          (i ? "" : " on") +
-          '" onclick="go(\'plan\');R.pd=' +
-          i +
-          ';render()" aria-label="' +
-          esc(dlab(D.d)) +
-          " : " +
-          D.rev.length +
-          " rappels, " +
-          D.neu.length +
-          ' nouveaux chapitres"><small>' +
-          (i ? new Date(D.d + "T12:00").toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "") : "auj.") +
-          '</small><span class="wb"><i style="height:' +
-          Math.min(100, (D.min / mx) * 100) +
-          '%"></i></span><b>' +
-          (D.rev.length + D.neu.length || "–") +
-          "</b></button>",
-      )
-      .join("") +
-    "</div>"
-  );
+    P = PL();
+  return '<div class="wk7 wkl wk8">' + p.days.map((D, i) => wkDay(D, i, P.cap, false, "go('plan');R.pd=" + i + ";render()")).join("") + "</div>";
 }
 // Page Planning : un résumé, puis quatre onglets (jours, en cours, à commencer, hors programme).
 const PV = (v) => {
@@ -690,33 +653,7 @@ function plan() {
       (wk + 1) * 7 +
       ')" aria-label="Semaine suivante">›</button></div><p class="wkh">Touche un jour pour voir son programme. Le chiffre = chapitres à travailler, la jauge = temps prévu sur tes ' + fmtM(P.cap) + ' par jour.</p><div class="wk7 wkl wk8">' +
       days
-        .map((d, j) => {
-          const i = wk * 7 + j,
-            dt = new Date(d.d + "T12:00"),
-            n = d.rev.length + d.neu.length,
-            pc = Math.min(100, (d.min / Math.max(1, P.cap)) * 100);
-          return (
-            '<button class="wd' +
-            (i == pd ? " on" : "") +
-            (i == 0 ? " td" : "") +
-            (d.min > P.cap ? " over" : "") +
-            (n ? "" : " off") +
-            '" onclick="PDay(' +
-            i +
-            ')"><small>' +
-            (i ? dt.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "") : "Auj.") +
-            " " + dt.getDate() +
-            "</small><b>" +
-            (n || "—") +
-            "</b><em>" +
-            (n ? (n > 1 ? "chapitres" : "chapitre") : "libre") +
-            '</em><span class="wg"><i style="width:' +
-            pc +
-            '%"></i></span><small class="wmn">' +
-            (n ? fmtM(d.min) : "") +
-            "</small></button>"
-          );
-        })
+        .map((d, j) => wkDay(d, wk * 7 + j, P.cap, wk * 7 + j == pd, "PDay(" + (wk * 7 + j) + ")"))
         .join("") +
       "</div>" +
       '<div class="c"><div class="r" style="margin:0 0 6px;align-items:center"><b class="cap" style="flex:1">' +

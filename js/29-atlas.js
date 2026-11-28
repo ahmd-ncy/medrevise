@@ -485,14 +485,15 @@ function atlasTabs() {
   return '<div id="attabs" class="attabs" role="tablist">' + ATL_TABS.map(([t, n]) => '<button role="tab"' + (t == k ? ' class="on" aria-selected="true"' : "") + ' onclick="atlasTab(\'' + t + "')\">" + n + "</button>").join("") + "</div>";
 }
 // silhouette cliquable : chaque zone filtre les atlas qui la montrent
+// proportions du canon à 8 têtes : menton 1, mamelons 2, nombril 3, entrejambe 4, genoux 6, pieds 8
 const ATL_FIG = {
-  tete: "M100 14C114 14 124 26 124 43C124 58 116 72 100 74C84 72 76 58 76 43C76 26 86 14 100 14Z",
-  cou: "M89 70C90 79 89 86 85 92L115 92C111 86 110 79 111 70C106 75 94 75 89 70Z",
-  thorax: "M85 92C71 94 59 97 51 104C45 110 44 120 46 132C49 150 53 166 58 182L142 182C147 166 151 150 154 132C156 120 155 110 149 104C141 97 129 94 115 92Z",
-  abdomen: "M58 182C59 194 60 202 60 210C59 218 56 224 55 230L145 230C144 224 141 218 140 210C140 202 141 194 142 182Z",
-  bassin: "M55 230C53 242 53 254 57 266C67 276 80 281 92 283L100 277L108 283C120 281 133 276 143 266C147 254 147 242 145 230Z",
-  msup: "M50 105C41 110 37 120 36 134C35 160 32 186 30 208C28 226 26 243 24 257C22 268 20 279 23 287C26 294 33 294 35 286C37 278 37 268 39 258C43 240 47 222 49 205C51 186 51 165 49 147Z",
-  minf: "M57 268C67 277 80 282 92 284L96 292C96 330 94 368 92 398C91 416 90 430 90 442C90 450 86 455 78 455L70 455C63 454 63 449 69 445C73 439 73 427 71 409C67 379 63 340 59 302Z",
+  tete: "M100 12C112 12 120 21 120 35C120 44 118 52 114 58C110 64 105 67 100 67C95 67 90 64 86 58C82 52 80 44 80 35C80 21 88 12 100 12Z",
+  cou: "M91 60C92 68 91 74 88 78C80 82 72 85 66 88L134 88C128 85 120 82 112 78C109 74 108 68 109 60C106 64 94 64 91 60Z",
+  thorax: "M66 88L134 88C138 96 139 106 138 114C137 132 135 152 132 170L68 170C65 152 63 132 62 114C61 106 62 96 66 88Z",
+  abdomen: "M68 170L132 170C133 182 133 194 136 204L138 212L62 212L64 204C67 194 67 182 68 170Z",
+  bassin: "M62 212L138 212C141 218 143 226 142 234C134 238 116 240 106 244L100 248L94 244C84 240 66 238 58 234C57 226 59 218 62 212Z",
+  msup: "M66 88C58 88 50 91 46 98C42 106 42 118 42 130C41 146 39 160 38 176C36 194 33 212 31 232C29 244 27 256 28 266C29 276 31 284 36 285C40 285 42 278 42 270C43 260 42 248 42 236C44 216 47 198 50 182C53 166 56 140 60 118C61 106 63 96 66 88Z",
+  minf: "M99 248C99 262 98 286 95 312C93 326 91 336 91 348C92 372 94 396 91 426C90 438 92 446 93 452L73 452C67 452 67 447 72 444C77 440 78 434 77 426C74 404 66 384 66 362C66 346 68 338 67 326C63 302 55 268 58 234C66 238 84 240 94 244Z",
 };
 const atlasMirror = (d) => {
   let i = 0;
@@ -506,13 +507,13 @@ function atlasBody() {
     '<div class="atbodyw"><svg id="atbody" viewBox="0 0 200 462" aria-label="Choisir une zone du corps">' +
     '<defs><linearGradient id="atfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5372"/><stop offset="1" stop-color="#1c2a3b"/></linearGradient>' +
     '<radialGradient id="atfh" cx="0.5" cy="0.35" r="0.7"><stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>' +
-    '<ellipse cx="100" cy="458" rx="52" ry="4" fill="#000" opacity="0.35"/>' +
+    '<ellipse cx="100" cy="455" rx="40" ry="4" fill="#000" opacity="0.3"/>' +
     Z("tete", ATL_FIG.tete) + Z("cou", ATL_FIG.cou) + Z("thorax", ATL_FIG.thorax) + Z("abdomen", ATL_FIG.abdomen) + Z("bassin", ATL_FIG.bassin) + paired("msup") + paired("minf") +
     // repères dessinés (non cliquables) : clavicules, sternum, côtes, nombril, genoux
-    '<g class="atfd"><path d="M72 104C82 100 92 101 99 106M128 104C118 100 108 101 101 106"/><path d="M100 106V158"/>' +
-    '<path d="M64 132C76 140 90 142 98 140M136 132C124 140 110 142 102 140M66 150C78 157 90 159 98 157M134 150C122 157 110 159 102 157"/>' +
-    '<circle cx="100" cy="212" r="1.8"/><path d="M78 196C86 198 94 198 100 197C106 198 114 198 122 196"/>' +
-    '<path d="M79 372C82 366 88 366 90 372M121 372C118 366 112 366 110 372"/><path d="M90 66C95 69 105 69 110 66"/></g>' +
+    '<g class="atfd"><path d="M70 92C80 90 92 92 99 96M130 92C120 90 108 92 101 96"/><path d="M100 96V150"/>' +
+    '<path d="M66 128C76 136 90 138 98 134M134 128C124 136 110 138 102 134"/><path d="M70 166C82 160 92 156 100 156C108 156 118 160 130 166"/>' +
+    '<circle cx="100" cy="192" r="1.8"/><path d="M66 222C76 230 88 236 98 242M134 222C124 230 112 236 102 242"/>' +
+    '<path d="M74 336C77 330 84 330 86 336M126 336C123 330 116 330 114 336"/></g>' +
     '</svg><small id="atbzn">Touche une zone</small></div>'
   );
 }
@@ -829,15 +830,18 @@ async function atlasOpen(id, focusName, overlay) {
     dock("disp", "Affichage") +
     dock("ex", "Écarter") +
     dock("cut", "Coupe") +
+    '<i class="atsep"></i>' +
     dock("lay", "Couches", ' data-x="1"') +
     dock("tr", "Transparence", ' data-x="1"') +
     dock("mes", "Mesurer", ' data-y="1"') +
     dock("med", "Médiastin", ' data-x="1" hidden') +
     dock("anim", "Animations", ' data-x="1" hidden') +
+    '<i class="atsep"></i>' +
     dock("tour", "Parcours", ' data-x="1"') +
     dock("vues", "Vues", ' data-x="1"') +
     dock("lab", "Étiquettes", ' data-y="1" class="on"') +
     dock("pres", "Présentation", ' data-y="1"') +
+    '<i class="atsep"></i>' +
     dock("schema", "Schéma", ' data-x="1"') +
     dock("dessin", "Dessiner", ' data-x="1"') +
     dock("quiz", "Quiz") +
@@ -6612,11 +6616,28 @@ function atlasView(L, buf, model, focusName) {
     const w = canvas.clientWidth || 1,
       h = canvas.clientHeight || 1;
     renderer.setSize(w, h, false);
+    // le modèle se centre dans la partie libre : sous la barre du haut (et au-dessus des outils en bas sur téléphone)
+    let a = 0;
+    try {
+      const cr = canvas.getBoundingClientRect(),
+        dl = $("atl"),
+        tp = dl && dl.querySelector(".atop"),
+        dk = $("atdock"),
+        land = matchMedia("(max-height: 500px)").matches;
+      if (tp && !land && !dl.classList.contains("pres")) {
+        const t = tp.getBoundingClientRect().bottom - cr.top,
+          db = dk ? dk.getBoundingClientRect() : null,
+          b = db && db.top > cr.top + h * 0.6 && db.width > w * 0.5 ? cr.bottom - db.top : 0;
+        a = Math.max(-h * 0.3, Math.min(h * 0.3, Math.round(t - b)));
+      }
+    } catch (e) {}
+    const H2 = h + Math.abs(a);
     camP.aspect = w / h;
-    camO.left = -w / h;
-    camO.right = w / h;
+    camO.left = -w / H2;
+    camO.right = w / H2;
     camO.top = 1;
     camO.bottom = -1;
+    for (const c of [camP, camO]) a ? c.setViewOffset(w, H2, 0, a < 0 ? -a : 0, w, h) : c.clearViewOffset();
     for (const c of [camP, camO]) c.updateProjectionMatrix();
     if (composer) fxBuild();
     need();
@@ -6626,6 +6647,8 @@ function atlasView(L, buf, model, focusName) {
   if (window.ResizeObserver) {
     V.ro = new ResizeObserver(() => resize());
     V.ro.observe(canvas);
+    const tp0 = document.querySelector("#atl .atop");
+    if (tp0) V.ro.observe(tp0);
   }
   resize();
   let last = performance.now();
