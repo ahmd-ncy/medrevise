@@ -6459,3 +6459,30 @@ html[data-look="premium"]:not(.pdark) body::after { opacity: 0.1; }
 
 .pgh small, .pgh em { color: inherit !important; }
 .pgx > b { display: block; line-height: 1.1; }
+/* ===== En-têtes accordés au thème (Planning, Atlas, Concours) ===== */
+html[data-look="premium"] .pcd { background: radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--pa) 55%, transparent), transparent 60%), radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.6), transparent), linear-gradient(140deg, color-mix(in srgb, var(--pa) 30%, #050a08), color-mix(in srgb, var(--pa) 60%, #0b1410)) !important; box-shadow: 0 16px 40px color-mix(in srgb, var(--pa) 25%, transparent) !important; }
+html[data-look="premium"] .pcdd { background: rgba(255,255,255,.1) !important; border: 1px solid rgba(255,255,255,.14); }
+html[data-look="premium"] .pcdb i { background: linear-gradient(90deg, color-mix(in srgb, var(--pa) 40%, #fff), #fff) !important; }
+html[data-look="premium"] .pcdgo { color: color-mix(in srgb, var(--pa) 70%, #000) !important; }
+html[data-look="premium"] .pcdgo .ic { color: inherit !important; }
+html[data-look="premium"] .ath { background: radial-gradient(70% 90% at 85% 30%, color-mix(in srgb, var(--pa) 40%, transparent), transparent 60%), linear-gradient(color-mix(in srgb, var(--pa) 12%, transparent) 1px, transparent 1px) 0 0/24px 24px, linear-gradient(90deg, color-mix(in srgb, var(--pa) 12%, transparent) 1px, transparent 1px) 0 0/24px 24px, linear-gradient(150deg, color-mix(in srgb, var(--pa) 35%, #06100c), color-mix(in srgb, var(--pa) 12%, #030806)) !important; box-shadow: 0 16px 40px color-mix(in srgb, var(--pa) 22%, transparent) !important; }
+html[data-look="premium"] .ath :is(.athk, .athv small) { color: color-mix(in srgb, var(--pa) 45%, #fff) !important; }
+html[data-look="premium"] .athr > i { border-color: color-mix(in srgb, var(--pa) 50%, transparent) !important; }
+html[data-look="premium"] .athim { background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--pa) 35%, #0a1a14), #040a08) !important; box-shadow: 0 0 40px color-mix(in srgb, var(--pa) 40%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--pa) 50%, transparent) !important; }
+html[data-look="premium"] .athgo { background: linear-gradient(180deg, color-mix(in srgb, var(--pa) 45%, #fff), color-mix(in srgb, var(--pa) 80%, #fff)) !important; box-shadow: 0 6px 16px color-mix(in srgb, var(--pa) 35%, transparent) !important; }
+html[data-look="premium"] .athn span, html[data-look="premium"] .ath p, html[data-look="premium"] .athd span { color: color-mix(in srgb, var(--pa) 20%, #d8e4de) !important; }
+html[data-look="premium"] .atbodyw { background: var(--cardo, var(--card)) !important; }
+html[data-look="premium"].pdark #atbody path[data-z] { fill: color-mix(in srgb, var(--pa) 25%, #1a2420) !important; stroke: color-mix(in srgb, var(--pa) 45%, #6a7a72) !important; }
+html[data-look="premium"] #atbody path[data-z].on, html[data-look="premium"] #atbody path[data-z]:hover { fill: var(--pa) !important; }
+html[data-look="premium"] .atgc .atgi { background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--pa) 30%, #10201a), #050c09) !important; }
+html[data-look="premium"] .cxp { background: radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--pa) 50%, transparent), transparent 60%), linear-gradient(140deg, color-mix(in srgb, var(--pa) 25%, #06100c), color-mix(in srgb, var(--pa) 55%, #0a1410)) !important; box-shadow: 0 16px 40px color-mix(in srgb, var(--pa) 25%, transparent) !important; }
+html[data-look="premium"] .cxk { color: color-mix(in srgb, var(--pa) 40%, #fff) !important; }
+/* ===== Notation des flashcards : boutons pleins et lisibles ===== */
+.r4p .big { color: #fff !important; text-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.r4p .ko2 { background: linear-gradient(180deg, #ff6b62, #e5372d) !important; box-shadow: 0 6px 16px rgba(229,55,45,.3) !important; }
+.r4p .wn2 { background: linear-gradient(180deg, #ffb340, #f08c00) !important; box-shadow: 0 6px 16px rgba(240,140,0,.3) !important; }
+.r4p .ok2 { background: linear-gradient(180deg, #4cd97b, #22a94f) !important; box-shadow: 0 6px 16px rgba(34,169,79,.3) !important; }
+.r4p .ez2 { background: linear-gradient(180deg, #3d9bff, #0a6dff) !important; box-shadow: 0 6px 16px rgba(10,109,255,.3) !important; }
+.pdark .r4p .ok2, .pdark .r4p .wn2 { color: #fff !important; }
+.r4p .big small { color: rgba(255,255,255,.9) !important; opacity: 1 !important; font-weight: 700 !important; }
+.r4p .big kbd { background: rgba(255,255,255,.25) !important; color: #fff !important; opacity: 1 !important; }
