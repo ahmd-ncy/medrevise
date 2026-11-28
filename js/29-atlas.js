@@ -428,7 +428,7 @@ const atlasLSset = (k, v) => {
 // vignettes nettes rendues à l'avance (vue de face, 440 px), puis celles prises sur l'appareil
 const ATL_TH = new Set(["abdomen","alveole","bassin-f","bassin","bouche","cellule","coeur","corps","dent","encephale","endocrine","epaule","foie","genou","larynx","lymphe","main","membre-inf","membre-sup","mitochondrie","nephron","neurone","nez","oeil","oreille","peau","poumons","rachis","rein","sarcomere","sein","tete-cou","thorax","villosite"]);
 function atlasThumb(id) {
-  if (ATL_TH.has(id)) return '<img src="atlas-th/' + id + '.jpg?v=1" alt="" loading="lazy" decoding="async">';
+  if (ATL_TH.has(id)) return '<img src="atlas-th/' + id + '.webp?v=2" alt="" loading="lazy" decoding="async">';
   const t = atlasLS("mr_atlas_th3", {})[id] || atlasLS("mr_atlas_th2", {})[id];
   return t ? '<img src="' + t + '" alt="" loading="lazy">' : atlasIco(id);
 }
@@ -986,14 +986,20 @@ function atlasView(L, buf, model, focusName) {
   const bgPaint = () => {
     const g = bgCv.getContext("2d"),
       gr = g.createRadialGradient(256, 230, 20, 256, 256, 380);
+    // le fond suit le thème de l'app (accent et teinte du fond), en clair comme en sombre
+    const cs = getComputedStyle(document.documentElement),
+      acc = new T.Color((cs.getPropertyValue("--pa") || "").trim() || V.acc || "#5fd4c8"),
+      bgc = new T.Color((cs.getPropertyValue("--bg") || "").trim() || "#0b1020"),
+      hx = (c) => "#" + c.getHexString();
     if (V.light) {
       gr.addColorStop(0, "#ffffff");
-      gr.addColorStop(0.6, "#e9edf2");
-      gr.addColorStop(1, "#c7cfd9");
+      gr.addColorStop(0.6, hx(new T.Color("#eaedf2").lerp(acc, 0.06)));
+      gr.addColorStop(1, hx(new T.Color("#c3ccd8").lerp(acc, 0.12)));
     } else {
-      gr.addColorStop(0, "#" + new T.Color("#26354a").lerp(new T.Color(V.acc || "#5fd4c8"), 0.14).getHexString());
-      gr.addColorStop(0.55, "#141c28");
-      gr.addColorStop(1, "#07090e");
+      const base = bgc.getHSL({}).l > 0.5 ? new T.Color("#0d1424") : bgc;
+      gr.addColorStop(0, hx(base.clone().lerp(new T.Color("#ffffff"), 0.1).lerp(acc, 0.2)));
+      gr.addColorStop(0.55, hx(base.clone().lerp(acc, 0.05)));
+      gr.addColorStop(1, hx(base.clone().multiplyScalar(0.55)));
     }
     g.fillStyle = gr;
     g.fillRect(0, 0, 512, 512);
@@ -1065,14 +1071,17 @@ function atlasView(L, buf, model, focusName) {
   });
   try {
     const pr = JSON.parse(localStorage.getItem("mr_atlas_aff") || "{}");
-    ["real", "relief", "outline", "focus", "xray", "ortho", "studio", "light"].forEach((k) => typeof pr[k] == "boolean" && (V[k] = pr[k]));
+    ["real", "relief", "outline", "focus", "xray", "ortho", "studio"].forEach((k) => typeof pr[k] == "boolean" && (V[k] = pr[k]));
+    // fond clair : suit le mode de l'app, sauf si on l'a choisi à la main dans le visualiseur
+    V.ltSet = typeof pr.lt == "boolean";
+    V.light = V.ltSet ? pr.lt : typeof isDark == "function" ? !isDark() : false;
     if (pr.ao2 === true) V.ao = true; // ombres de contact : seulement si on les a réactivées depuis la correction
     if (["auto", "high", "eco"].includes(pr.q)) V.qMode = pr.q;
   } catch (e) {}
   bgPaint();
   const prefSave = () => {
     try {
-      localStorage.setItem("mr_atlas_aff", JSON.stringify({ real: V.real, relief: V.relief, studio: V.studio, light: V.light, ao2: V.ao, outline: V.outline, focus: V.focus, xray: V.xray, ortho: V.ortho, q: V.qMode }));
+      localStorage.setItem("mr_atlas_aff", JSON.stringify({ real: V.real, relief: V.relief, studio: V.studio, lt: V.ltSet ? V.light : undefined, ao2: V.ao, outline: V.outline, focus: V.focus, xray: V.xray, ortho: V.ortho, q: V.qMode }));
     } catch (e) {}
   };
   // rendu à la demande : on ne redessine que quand quelque chose bouge
@@ -3106,7 +3115,7 @@ function atlasView(L, buf, model, focusName) {
       const on = (id, fn) => ($(id).onchange = (e) => (fn(e.target.checked), prefSave()));
       on("atsrel", (v) => ((V.relief = v), matsAsync()));
       on("atsstu", (v) => ((V.studio = v), matsAsync()));
-      on("atslig", (v) => ((V.light = v), bgPaint(), need()));
+      on("atslig", (v) => ((V.light = v), (V.ltSet = true), bgPaint(), need()));
       if ($("atsclin")) $("atsclin").onchange = (e) => clinToggle(e.target.checked);
       on("atsao", (v) => ((V.ao = v), fxBuild()));
       on("atsout", (v) => ((V.outline = v), fxBuild()));

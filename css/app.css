@@ -6953,3 +6953,8 @@ html.ap2 #app > h3 { font-size: 13px; font-weight: 800; text-transform: uppercas
 .tabs button:focus-visible, .b:focus-visible { outline-offset: 3px !important; }
 .skipl { position: fixed; left: 12px; top: -60px; z-index: 300; padding: 10px 16px; border-radius: 12px; background: var(--pa); color: #fff; font-weight: 700; text-decoration: none; transition: top .2s; }
 .skipl:focus { top: 12px; }
+/* vignettes d'atlas détourées : le fond suit le thème */
+html.ap2 :is(.atgc .atgi, .atrec button > span, .athim, #atmlist .atmth) { background: radial-gradient(70% 70% at 50% 42%, color-mix(in srgb, var(--pa) 26%, var(--card2)), color-mix(in srgb, var(--pa) 6%, var(--card)) 80%) !important; }
+html.ap2:not(.pdark) :is(.atgc .atgi, .atrec button > span, .athim, #atmlist .atmth) { background: radial-gradient(70% 70% at 50% 42%, #fff, color-mix(in srgb, var(--pa) 12%, #eef1f5) 85%) !important; }
+html.ap2.ap2 .atgc .atgi img, html.ap2 .atrec button img, html.ap2 .athim img, html.ap2 #atmlist .atmth img { object-fit: contain !important; padding: 1% !important; box-sizing: border-box; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .25)); }
+html.ap2 .athim { border-radius: 50%; }
