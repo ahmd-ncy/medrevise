@@ -6958,3 +6958,25 @@ html.ap2 :is(.atgc .atgi, .atrec button > span, .athim, #atmlist .atmth) { backg
 html.ap2:not(.pdark) :is(.atgc .atgi, .atrec button > span, .athim, #atmlist .atmth) { background: radial-gradient(70% 70% at 50% 42%, #fff, color-mix(in srgb, var(--pa) 12%, #eef1f5) 85%) !important; }
 html.ap2.ap2 .atgc .atgi img, html.ap2 .atrec button img, html.ap2 .athim img, html.ap2 #atmlist .atmth img { object-fit: contain !important; padding: 1% !important; box-sizing: border-box; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .25)); }
 html.ap2 .athim { border-radius: 50%; }
+/* bien démarrer */
+.obc { margin: 0 0 16px; padding: 16px; border-radius: 24px; background: var(--card); border: 1px solid color-mix(in srgb, var(--pa) 30%, var(--bd)); box-shadow: 0 10px 28px rgba(0,0,0,.18); }
+.obch { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.obch > div { flex: 1; } .obch small { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--pa); } .obch b { display: block; font-size: 17px; }
+.obr { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--pa) calc(var(--p) * 1%), color-mix(in srgb, var(--fg) 10%, transparent) 0); }
+.obr i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--card); font: 800 12px var(--sf, Inter, sans-serif); font-style: normal; }
+.obs { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 6px; border: 0; border-top: 1px solid var(--bd); background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
+.obs > span { flex: none; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: color-mix(in srgb, var(--pa) 14%, transparent); }
+.obs > span .ic { width: 18px; height: 18px; color: var(--pa); }
+.obs > div { flex: 1; display: flex; flex-direction: column; } .obs b { font-size: 14.5px; } .obs small { font-size: 12.5px; color: var(--mut); }
+.obs > .ic { width: 16px; height: 16px; color: var(--mut); transform: rotate(-90deg); }
+.obs.ok > span { background: #30d158; } .obs.ok > span .ic { color: #fff; } .obs.ok b { text-decoration: line-through; color: var(--mut); }
+/* en-tête mobile : tout tient sur les petits écrans */
+@media (max-width: 430px) {
+  html.ap2 header .hact { gap: 6px !important; }
+  html.ap2 header :is(.hsr, .fch, .hadd, .av, .syb) { height: 36px !important; min-width: 36px !important; }
+  html.ap2 header .hsr { width: 36px !important; }
+  html.ap2 header .syb { display: none !important; }
+  html.ap2 header .logo .lm { width: 38px; height: 38px; }
+  html.ap2 header .logo > span:last-child { font-size: 19px !important; }
+}
+@media (max-width: 360px) { html.ap2 header .logo > span:last-child small { display: none; } }

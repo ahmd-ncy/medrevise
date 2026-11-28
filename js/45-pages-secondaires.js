@@ -69,3 +69,38 @@ if (!document.querySelector(".skipl")) {
   };
   document.body.prepend(a);
 }
+// ---- bien démarrer : liste d'étapes pour un nouveau membre, sur l'accueil ----
+function obSteps() {
+  return [
+    ["cal", "Fixe la date de ton concours", "Pour le compte à rebours et le planning", !!S.exam, "go('prof');R.ps='reg';render();scrollTo(0,0)"],
+    ["star", "Crée ta première UE", "Anatomie, Biochimie… avec sa couleur", S.mat.length > 0, "go('add');R={add:'mat'};render()"],
+    ["file", "Ajoute un chapitre", "Le planning de la méthode des J part de là", S.chap.length > 0, "go('add');R={add:'chap'};render()"],
+    ["book", "Ajoute un livret ou importe un dossier", "Ton cours, tes QCM et tes flashcards", S.courses.length + S.qcm.length + S.cards.length > 0, "go('add');R={add:'dossier'};render()"],
+    ["spark", "Choisis ton thème", "Couleurs, motif, barre de navigation", !!S.th && S.th != "bleu" || !!S.accx || !!S.obth, "S.obth=1;go('prof');R.ps='app';render();scrollTo(0,0)"],
+  ];
+}
+function obCard() {
+  if (S.obx) return "";
+  const st = obSteps(),
+    done = st.filter((s) => s[3]).length;
+  if (done == st.length) return "";
+  return (
+    '<div class="obc"><div class="obch"><div><small>Bien démarrer</small><b>' + (done ? done + " étape" + (done > 1 ? "s" : "") + " sur " + st.length : "Prépare ton espace en 5 étapes") + '</b></div><span class="obr" style="--p:' + Math.round((done / st.length) * 100) + '"><i>' + done + "/" + st.length + '</i></span><button class="netx" onclick="S.obx=1;save();render()" aria-label="Masquer">✕</button></div>' +
+    st.map((s, i) => '<button class="obs' + (s[3] ? " ok" : "") + '" onclick="' + s[4] + '"><span>' + (s[3] ? icn("check") : icn(s[0])) + "</span><div><b>" + s[1] + "</b><small>" + s[2] + "</small></div>" + (s[3] ? "" : icn("chev")) + "</button>").join("") +
+    "</div>"
+  );
+}
+if (typeof render == "function") {
+  const _rob = render;
+  render = function () {
+    const r = _rob.apply(this, arguments);
+    try {
+      if (tab == "home" && !R.run && !document.querySelector(".obc")) {
+        const h = obCard(),
+          top = document.querySelector("#app .hwtop");
+        if (h && top) top.insertAdjacentHTML("afterend", h);
+      }
+    } catch (e) {}
+    return r;
+  };
+}
