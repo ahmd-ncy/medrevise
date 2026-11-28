@@ -106,7 +106,7 @@ function go(t) {
       go(t);
     });
   clearInterval(IV);
-  const ORD = ["home", "cours", "cards", "qcm", "err", "rev", "atlas", "plan", "add", "prof", "data"],
+  const ORD = ["home", "cours", "glo", "cards", "qcm", "err", "rev", "atlas", "plan", "add", "prof", "data"],
     from = ORD.indexOf(tab),
     to = ORD.indexOf(t),
     run = () => {

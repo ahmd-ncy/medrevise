@@ -31,7 +31,7 @@ function render() {
     ],
     pn =
       {
-        prof: "Profil", data: "Données", veille: "Veille d’examen", conc: "Concours", syn: "Fiche de synthèse", atlas: "Atlas 3D",
+        prof: "Profil", data: "Données", veille: "Veille d’examen", conc: "Concours", glo: "Glossaire", syn: "Fiche de synthèse", atlas: "Atlas 3D",
         cards: "Flashcards", qcm: "QCM", err: "Erreurs", add: "Ajouter",
       }[tab] ||
       (TB.find((t) => t[0] === tab) || [])[1] ||
@@ -42,7 +42,7 @@ function render() {
     "</span><span>MedRevise<small>" +
     esc(pn) +
     '</small></span></button>' +
-    '<span class="hact">' +
+    '<span class="hact"><button class="hsr" onclick="srOpen()" aria-label="Rechercher" title="Rechercher (Ctrl + K)">' + icn("search") + '<span>Rechercher</span><kbd>Ctrl K</kbd></button>' +
     (typeof syBadge == "function" ? syBadge() : "") +
     '<button class="fch" title="Jours d’affilée" onclick="helpShow(\'obj\')">' +
     icn("flame") +
@@ -62,7 +62,7 @@ function render() {
         '" style="--c:' +
         t[2] +
         '" class="' +
-        (tab === t[0] || (isRev && t[0] == "rev") || (tab == "syn" && t[0] == "cours") || (tab == "conc" && t[0] == "plan") ? "on" : "") +
+        (tab === t[0] || (isRev && t[0] == "rev") || (tab == "syn" && t[0] == "cours") || (tab == "glo" && t[0] == "cours") || (tab == "conc" && t[0] == "plan") ? "on" : "") +
         '"' +
         (tab === t[0] || (isRev && t[0] == "rev") ? ' aria-current="page"' : "") +
         ' onclick="go(\'' +
@@ -82,6 +82,12 @@ function render() {
             (tab == r[0] || (tab == "veille" && r[0] == "err") ? "on" : "") + '" onclick="go(\'' + r[0] + "')\">" + icn(r[2]) + "<span>" + r[1] + "</span></button>",
         ).join("") +
         "</div>"
+      : (tab == "cours" || tab == "glo") && !R.run && !R.id
+        ? '<div class="subtabs" role="tablist" aria-label="Cours">' +
+          [["cours", "Livrets", "book"], ["glo", "Glossaire", "file"]]
+            .map((r) => '<button role="tab" aria-selected="' + (tab == r[0]) + '" class="' + (tab == r[0] ? "on" : "") + '" onclick="go(\'' + r[0] + "')\">" + icn(r[2]) + "<span>" + r[1] + "</span></button>")
+            .join("") +
+          "</div>"
       : (tab == "plan" || tab == "conc") && !R.run
         ? '<div class="subtabs" role="tablist" aria-label="Planning">' +
           [["plan", "Mon planning", "cal"], ["conc", "Concours", "exam"]]
@@ -103,6 +109,7 @@ function render() {
     add,
     atlas: () => (typeof atlasPage == "function" ? atlasPage() : ""),
     conc: () => (typeof concPage == "function" ? concPage() : ""),
+    glo: () => (typeof gloPage == "function" ? gloPage() : ""),
   }[tab]();
   // en-tête propre à chaque page (paquet de cartes, salle d'examen, carnet, compte à rebours)
   if (typeof pageHero == "function" && !R.run && !R.id && !R.done && ["cards", "qcm", "err", "plan"].includes(tab)) {
@@ -113,6 +120,7 @@ function render() {
   if (tab === "cours" && R.id) pdfInit();
   // atlas 3D : noms de structures cliquables dans les livrets et les corrections de QCM
   if (typeof atlasCourseLinks == "function" && tab === "cours" && R.id) atlasCourseLinks();
+  if (typeof gloLinkify == "function" && tab === "cours" && R.id) setTimeout(gloLinkify, 30);
   if (typeof atlasLinkify == "function" && tab === "qcm" && R.run) document.querySelectorAll("#app .bn p").forEach((e) => atlasLinkify(e));
   if ($("oci")) ocLoad();
   if (typeof atlasSync == "function") atlasSync();
