@@ -499,7 +499,7 @@ function prof() {
   else if (sec[0] == "don")
     body =
       data().replace(/^<h2>[^<]*<\/h2>/, "") +
-      '<h3>Ma progression</h3><div class="c"><p class="m" style="margin-top:0">Repars de zéro sur tes résultats (QCM, flashcards, erreurs, flamme, statistiques, planning) en gardant tous tes cours, QCM et cartes.</p><button class="big" style="background:#ff9f0a" onclick="progResetDlg()">Remettre ma progression à zéro</button></div>' +
+      '<h3>Ma progression</h3><div class="c"><p class="m" style="margin-top:0">Repars de zéro sur tes résultats (QCM, flashcards, erreurs, flamme, statistiques, badges, niveau, planning) en gardant tous tes cours, QCM et cartes.</p><button class="big" style="background:#ff9f0a" onclick="progResetDlg()">Remettre ma progression et ma flamme à zéro</button></div>' +
       '<h3>Recommencer à zéro</h3><div class="c"><p class="m" style="margin-top:0">Efface tout ton contenu pour repartir d’une application vide, ou avec le contenu de démonstration.</p><button class="big ko2" onclick="resetDlg()">Réinitialiser l’application</button></div>';
   else if (sec[0] == "admin") body = SY.role == "admin" ? admin() : "";
   else if (sec[0] == "aide")

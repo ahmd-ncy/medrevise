@@ -230,6 +230,10 @@ async function syncNow() {
               } else if (r.cle == "base") {
                 v = syMergeBase(loc.base, v);
                 keep = true;
+              } else if (S.prz && Date.parse(r.maj) < S.prz && (r.cle == "stats" || /^(qcm|cards):/.test(r.cle))) {
+                // progression remise à zéro ici après la dernière modification de l'autre appareil : on garde la version d'ici
+                v = loc[r.cle];
+                keep = true;
               }
             }
             map[r.cle] = v;
