@@ -85,13 +85,13 @@ const FONTS = {
 };
 // Thèmes prêts à l'emploi : un clic règle tout d'un coup.
 const THEMES = [
+  ["nature", "Nature", { mode: "auto", pal: "foret", bg: "v", bgd: "v", fx: "none", font: "nunito", rad: "n", mono: 0, look: "premium" }],
   ["premium", "Premium", { mode: "auto", pal: "premium", bg: "p", bgd: "p", fx: "none", font: "inter", rad: "r", mono: 0, look: "premium" }],
   ["signature", "Signature", { mode: "dark", pal: "signature", bg: "w", bgd: "p", fx: "aurora", font: "inter", rad: "r", mono: 0, look: "premium" }],
   ["classique", "Classique", { mode: "auto", pal: "ocean", bg: "w", bgd: "p", fx: "none", font: "inter", rad: "n", mono: 0, look: "premium" }],
   ["minuit", "Minuit", { mode: "dark", pal: "ocean", bg: "w", bgd: "b", fx: "none", font: "inter", rad: "n", mono: 0, look: "premium" }],
   ["neon", "Néon", { mode: "dark", pal: "lavande", bg: "w", bgd: "n", fx: "glow", font: "inter", rad: "r", mono: 0, look: "premium" }],
   ["pastel", "Pastel", { mode: "light", pal: "rose", bg: "l", bgd: "p", fx: "none", font: "nunito", rad: "r", mono: 0, look: "premium" }],
-  ["nature", "Nature", { mode: "auto", pal: "foret", bg: "v", bgd: "v", fx: "none", font: "nunito", rad: "n", mono: 0, look: "premium" }],
   ["papier", "Papier", { mode: "light", pal: "sable", bg: "c", bgd: "m", fx: "none", font: "serif", rad: "s", mono: 0, look: "premium" }],
   ["verre", "Verre", { mode: "auto", pal: "ocean", bg: "b", bgd: "b", fx: "glass", font: "inter", rad: "r", mono: 0, look: "premium" }],
   ["contraste", "Contraste élevé", { mode: "light", pal: "contraste", bg: "p", bgd: "p", fx: "none", font: "lisible", rad: "n", mono: 0, look: "premium" }],

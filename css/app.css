@@ -5784,12 +5784,12 @@ html[data-look="premium"] .tabs button.on .ic .bk { opacity: 0.9; }
 }
 /* ===== Fond du thème Premium : lumière douce et diffuse ===== */
 html[data-look="premium"].bgp {
-  background: url("../icons/motif-l.png") 0 0/153px 265px, radial-gradient(60% 50% at 12% 0%, rgba(10, 132, 255, 0.10), transparent 70%), radial-gradient(50% 45% at 92% 6%, rgba(191, 90, 242, 0.09), transparent 70%), radial-gradient(70% 50% at 50% 105%, rgba(48, 176, 199, 0.07), transparent 70%), var(--bg);
+  background: radial-gradient(60% 50% at 12% 0%, rgba(10, 132, 255, 0.10), transparent 70%), radial-gradient(50% 45% at 92% 6%, rgba(191, 90, 242, 0.09), transparent 70%), radial-gradient(70% 50% at 50% 105%, rgba(48, 176, 199, 0.07), transparent 70%), var(--bg);
   background-attachment: fixed;
   min-height: 100%;
 }
 html[data-look="premium"].pdark.bgp {
-  background: url("../icons/motif-d.png") 0 0/153px 265px, radial-gradient(60% 50% at 10% -5%, rgba(10, 132, 255, 0.16), transparent 70%), radial-gradient(50% 45% at 95% 5%, rgba(191, 90, 242, 0.13), transparent 70%), radial-gradient(70% 55% at 50% 110%, rgba(48, 176, 199, 0.09), transparent 70%), linear-gradient(180deg, #1b1c21, #141519);
+  background: radial-gradient(60% 50% at 10% -5%, rgba(10, 132, 255, 0.16), transparent 70%), radial-gradient(50% 45% at 95% 5%, rgba(191, 90, 242, 0.13), transparent 70%), radial-gradient(70% 55% at 50% 110%, rgba(48, 176, 199, 0.09), transparent 70%), linear-gradient(180deg, #1b1c21, #141519);
   background-attachment: fixed;
 }
 html[data-look="premium"].bgp body { background: transparent !important; }
@@ -6083,8 +6083,8 @@ html[data-look="premium"].bgp, html[data-look="premium"].pdark.bgp { background-
 /* fond sur un calque fixe à part : il n'est jamais redessiné quand la page change ou défile */
 html[data-look="premium"].bgp, html[data-look="premium"].pdark.bgp { background: var(--bg) !important; }
 html[data-look="premium"].bgp body::before { content: "" !important; position: fixed; inset: 0; z-index: -1; pointer-events: none; will-change: transform; transform: translateZ(0); animation: none !important; filter: none !important; opacity: 1 !important;
-  background: url("../icons/motif-l.png") 0 0/153px 265px, radial-gradient(60% 50% at 12% 0%, rgba(10, 132, 255, 0.10), transparent 70%), radial-gradient(50% 45% at 92% 6%, rgba(191, 90, 242, 0.09), transparent 70%), radial-gradient(70% 50% at 50% 105%, rgba(48, 176, 199, 0.07), transparent 70%), var(--bg) !important; }
-html[data-look="premium"].pdark.bgp body::before { background: url("../icons/motif-d.png") 0 0/153px 265px, radial-gradient(60% 50% at 10% -5%, rgba(10, 132, 255, 0.16), transparent 70%), radial-gradient(50% 45% at 95% 5%, rgba(191, 90, 242, 0.13), transparent 70%), radial-gradient(70% 55% at 50% 110%, rgba(48, 176, 199, 0.09), transparent 70%), linear-gradient(180deg, #1b1c21, #141519) !important; }
+  background: radial-gradient(60% 50% at 12% 0%, rgba(10, 132, 255, 0.10), transparent 70%), radial-gradient(50% 45% at 92% 6%, rgba(191, 90, 242, 0.09), transparent 70%), radial-gradient(70% 50% at 50% 105%, rgba(48, 176, 199, 0.07), transparent 70%), var(--bg) !important; }
+html[data-look="premium"].pdark.bgp body::before { background: radial-gradient(60% 50% at 10% -5%, rgba(10, 132, 255, 0.16), transparent 70%), radial-gradient(50% 45% at 95% 5%, rgba(191, 90, 242, 0.13), transparent 70%), radial-gradient(70% 55% at 50% 110%, rgba(48, 176, 199, 0.09), transparent 70%), linear-gradient(180deg, #1b1c21, #141519) !important; }
 #app.in { animation: mrfi 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .tabs button.on { view-transition-name: none; }
 #app { view-transition-name: none; }
@@ -6226,7 +6226,7 @@ h3.libh { font-size: 19px !important; font-weight: 800 !important; letter-spacin
 html.offl .syb::after { content: ""; position: absolute; right: 2px; top: 2px; width: 9px; height: 9px; border-radius: 50%; background: #ff9f0a; border: 2px solid var(--bg); }
 /* ===== Écran de connexion Premium ===== */
 .gw2 { background: #0d1024; }
-.gw2 .gbg { background: url("../icons/motif-d.png") 0 0/153px 265px, radial-gradient(60% 50% at 15% 10%, rgba(10,132,255,.35), transparent 70%), radial-gradient(50% 45% at 90% 15%, rgba(191,90,242,.3), transparent 70%), radial-gradient(60% 50% at 60% 100%, rgba(48,209,160,.18), transparent 70%), linear-gradient(180deg, #14173a, #0b0d22); }
+.gw2 .gbg { background: radial-gradient(60% 50% at 15% 10%, rgba(10,132,255,.35), transparent 70%), radial-gradient(50% 45% at 90% 15%, rgba(191,90,242,.3), transparent 70%), radial-gradient(60% 50% at 60% 100%, rgba(48,209,160,.18), transparent 70%), linear-gradient(180deg, #14173a, #0b0d22); }
 .gw2 .gbg i { display: none; }
 .gw2 .ecg { opacity: 0.35; }
 .gw2 .gcard { background: rgba(255,255,255,0.07) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border: 1px solid rgba(255,255,255,0.14) !important; border-radius: 26px !important; padding: 22px !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 24px 60px rgba(0,0,0,.45) !important; }

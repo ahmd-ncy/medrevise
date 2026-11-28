@@ -35,6 +35,11 @@ function load() {
     if (S.look == "premium") Object.assign(S, { bg: "p", bgd: "p" });
     S.lookV = 4;
   }
+  // thème « Nature » (vert sapin) par défaut, une fois ; les autres thèmes restent au choix dans Profil → Apparence
+  if (S.lookV < 5) {
+    Object.assign(S, { mode: "auto", pal: "foret", bg: "v", bgd: "v", fx: "none", font: "nunito", rad: "n", mono: 0, theme: "nature", look: "premium" });
+    S.lookV = 5;
+  }
   S.jm = S.jm || {};
   S.pal = { sauge: "foret", sable: "aurore", papier: "aurore" }[S.pal] || S.pal;
   S.cs = S.cs || {};
