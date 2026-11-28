@@ -1,14 +1,14 @@
 // Service worker de MedRevise (généré par build.py à partir de sw.template.js : ne pas modifier sw.js à la main).
 // Garde une copie de l'application pour qu'elle s'ouvre hors connexion.
 // Fichiers de l'app : réseau d'abord (toujours la dernière version en ligne), copie locale si hors connexion.
-const VERSION = "medrevise-0be1c4e";
+const VERSION = "medrevise-34a748d";
 const VENDOR = "medrevise-vendor-1";
 const FILES = [
   "./",
   "index.html",
   "manifest.webmanifest",
-  "css/app.0be1c4e.min.css",
-  "app.0be1c4e.min.js",
+  "css/app.34a748d.min.css",
+  "app.34a748d.min.js",
   "vendor/supabase.js",
   "fonts/inter-latin-500-normal.woff2",
   "fonts/inter-latin-600-normal.woff2",
@@ -21,7 +21,8 @@ const FILES = [
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
   "icons/motif-d.png",
-  "icons/motif-l.png"
+  "icons/motif-l.png",
+  "icons/zellige.png"
 ];
 self.addEventListener("install", (e) => {
   e.waitUntil(

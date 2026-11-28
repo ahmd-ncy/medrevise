@@ -6356,3 +6356,18 @@ html[data-look="premium"][data-pal="contraste"] :is(.hx, .stl, .k.k, .cxe) { box
 html[data-look="premium"]:not([data-pal="premium"]) .hwm { background: radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--c4) 70%, transparent), transparent 60%), linear-gradient(135deg, var(--pa), color-mix(in srgb, var(--pa) 60%, var(--c4))) !important; box-shadow: 0 14px 34px color-mix(in srgb, var(--pa) 35%, transparent) !important; }
 html[data-look="premium"]:not([data-pal="premium"]) .hwplay { color: var(--pa) !important; }
 html[data-look="premium"]:not([data-pal="premium"]) .cfgh b, html[data-look="premium"]:not([data-pal="premium"]) .subtabs button.on { background: var(--pa) !important; }
+/* ===== Fond zellige andalou (étoiles à huit branches entrelacées), teinté par le thème ===== */
+html[data-look="premium"] { background: var(--bg) !important; }
+html[data-look="premium"] body::before { content: "" !important; position: fixed; inset: 0; z-index: -2 !important; pointer-events: none; transform: translateZ(0); opacity: 1 !important;
+  background: radial-gradient(60% 50% at 10% -5%, color-mix(in srgb, var(--c1) 20%, transparent), transparent 70%), radial-gradient(50% 45% at 95% 5%, color-mix(in srgb, var(--c4) 16%, transparent), transparent 70%), radial-gradient(70% 55% at 50% 110%, color-mix(in srgb, var(--c2) 12%, transparent), transparent 70%), var(--bg) !important; }
+html[data-look="premium"] body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; transform: translateZ(0);
+  background-color: color-mix(in srgb, var(--pa, #0a84ff) 55%, var(--fg));
+  -webkit-mask: url("../icons/zellige.png") 0 0 / 180px 180px repeat; mask: url("../icons/zellige.png") 0 0 / 180px 180px repeat;
+  opacity: 0.085; }
+html[data-look="premium"].pdark body::after { opacity: 0.07; background-color: color-mix(in srgb, var(--pa, #0a84ff) 45%, #fff); }
+html[data-look="premium"][data-pal="contraste"] body::after { opacity: 0.04; }
+html[data-look="premium"] body.sess::after { opacity: 0.03; }
+html[data-look="premium"] body::after { opacity: 0.13; }
+html[data-look="premium"].pdark body::after { opacity: 0.1; }
+html[data-look="premium"] body { background: transparent !important; }
+html[data-look="premium"]:not(.pdark) body::after { opacity: 0.1; }
