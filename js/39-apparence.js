@@ -73,6 +73,7 @@ function applyLook() {
   h.dataset.look = "premium";
   h.dataset.pal = t[0];
   h.dataset.fx = "none";
+  h.dataset.nav = S.navs || "capsule";
   h.dataset.rad = "r";
   h.dataset.anim = S.anim === 0 ? "off" : "on";
   h.classList.toggle("pdark", dark);
@@ -132,6 +133,11 @@ function appearance() {
     row("edit", "#ff375f", "Police", "", seg("font", THM_FONTS, S.font || "inter")) +
     row("file", "#30d158", "Taille du texte", "", seg("tsz", [[90, "S"], [100, "M"], [112, "L"], [125, "XL"]], S.tsz || 100)) +
     row("play", "#bf5af2", "Animations", "Transitions, chiffres qui défilent, confettis.", tgl(S.anim !== 0, "apAnim")) +
+    "</div>" +
+    '<h3 class="libh">Barre de navigation sur ordinateur</h3><div class="apnav">' +
+    [["capsule", "Capsule", "Flotte en haut, l’onglet actif prend la couleur du thème"], ["rail", "Rail", "Colonne à gauche, toujours visible"], ["dock", "Dock", "En bas de l’écran, comme sur un Mac"]]
+      .map((x) => '<button class="apnv' + ((S.navs || "capsule") == x[0] ? " on" : "") + '" onclick="apSet(\'navs\',\'' + x[0] + '\')"><i class="apnv-' + x[0] + '"><em></em><u><s></s><s></s><s></s><s></s></u></i><b>' + x[1] + "</b><small>" + x[2] + "</small></button>")
+      .join("") +
     "</div>" +
     '<p class="m" style="font-size:12.5px;margin:10px 4px 0">Les couleurs de contenu ne changent pas d’un thème à l’autre : flashcards en orange, QCM en violet, erreurs en rouge, et chaque UE garde sa couleur.</p>'
   );
