@@ -248,7 +248,7 @@ async function syncNow() {
           m.remote = { ...rm };
         }
         if (map.base) {
-          const ui = ["pal", "mode", "bg", "bgd", "fx", "font", "rad", "tsz", "mono", "acc", "anim", "theme", "th", "accx", "zel", "navs"].reduce((o, k) => ((o[k] = S[k]), o), {});
+          const ui = ["pal", "mode", "bg", "bgd", "fx", "font", "rad", "tsz", "mono", "acc", "anim", "theme", "th", "accx", "zel", "navs", "dfont", "tod", "zglow", "appic", "uecov"].reduce((o, k) => ((o[k] = S[k]), o), {});
           S = syAssemble(map);
           if (mode == "pull") Object.keys(ui).forEach((k) => ui[k] !== undefined && S[k] === undefined && (S[k] = ui[k]));
           BOOT = JSON.stringify(S);

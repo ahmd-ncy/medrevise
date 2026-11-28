@@ -1,20 +1,27 @@
 // Service worker de MedRevise (généré par build.py à partir de sw.template.js : ne pas modifier sw.js à la main).
 // Garde une copie de l'application pour qu'elle s'ouvre hors connexion.
 // Fichiers de l'app : réseau d'abord (toujours la dernière version en ligne), copie locale si hors connexion.
-const VERSION = "medrevise-ec29a78";
+const VERSION = "medrevise-575f28d";
 const VENDOR = "medrevise-vendor-1";
 const FILES = [
   "./",
   "index.html",
   "manifest.webmanifest",
-  "css/app.ec29a78.min.css",
-  "app.ec29a78.min.js",
+  "css/app.575f28d.min.css",
+  "app.575f28d.min.js",
   "vendor/supabase.js",
   "fonts/inter-latin-500-normal.woff2",
   "fonts/inter-latin-600-normal.woff2",
   "fonts/inter-latin-800-normal.woff2",
   "fonts/source-serif-4-latin-600-normal.woff2",
   "fonts/source-serif-4-latin-700-normal.woff2",
+  "icons/app-andalou-180.png",
+  "icons/app-bleu-180.png",
+  "icons/app-nuit-180.png",
+  "icons/app-or-180.png",
+  "icons/app-rose-180.png",
+  "icons/app-vert-180.png",
+  "icons/app-violet-180.png",
   "icons/apple-touch-icon.png",
   "icons/favicon.png",
   "icons/icon-192.png",

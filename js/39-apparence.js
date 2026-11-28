@@ -132,14 +132,21 @@ function appearance() {
     row("image", "#30b0c7", "Motif zellige", "Le décor andalou du fond.", seg("zel", [[0, "Aucun"], [1, "Discret"], [2, "Marqué"]], S.zel ?? 1)) +
     row("edit", "#ff375f", "Police", "", seg("font", THM_FONTS, S.font || "inter")) +
     row("file", "#30d158", "Taille du texte", "", seg("tsz", [[90, "S"], [100, "M"], [112, "L"], [125, "XL"]], S.tsz || 100)) +
-    row("play", "#bf5af2", "Animations", "Transitions, chiffres qui défilent, confettis.", tgl(S.anim !== 0, "apAnim")) +
+    row("play", "#bf5af2", "Animations", "Transitions, chiffres qui défilent, récompenses.", tgl(S.anim !== 0, "apAnim")) +
+    row("edit", "#c27a2c", "Titres élégants", "Une police d’affichage pour les grands titres.", tgl(S.dfont !== 0, "apDfont")) +
+    row("clock", "#ff9f0a", "Teinte selon l’heure", "Fond plus doré le matin, orangé le soir, plus profond la nuit.", tgl(S.tod !== 0, "apTod")) +
+    row("spark", "#30b0c7", "Zellige au toucher", "Le motif s’illumine autour de ton doigt.", tgl(S.zglow !== 0, "apZglow")) +
     "</div>" +
     '<h3 class="libh">Barre de navigation sur ordinateur</h3><div class="apnav">' +
     [["capsule", "Capsule", "Flotte en haut, l’onglet actif prend la couleur du thème"], ["rail", "Rail", "Colonne à gauche, toujours visible"], ["dock", "Dock", "En bas de l’écran, comme sur un Mac"]]
       .map((x) => '<button class="apnv' + ((S.navs || "capsule") == x[0] ? " on" : "") + '" onclick="apSet(\'navs\',\'' + x[0] + '\')"><i class="apnv-' + x[0] + '"><em></em><u><s></s><s></s><s></s><s></s></u></i><b>' + x[1] + "</b><small>" + x[2] + "</small></button>")
       .join("") +
     "</div>" +
+    (typeof fxAppIconPick == "function" ? fxAppIconPick() : "") +
     '<p class="m" style="font-size:12.5px;margin:10px 4px 0">Les couleurs de contenu ne changent pas d’un thème à l’autre : flashcards en orange, QCM en violet, erreurs en rouge, et chaque UE garde sa couleur.</p>'
   );
 }
-const apAnim = (x) => apSet("anim", +x ? 1 : 0);
+const apAnim = (x) => apSet("anim", +x ? 1 : 0),
+  apDfont = (x) => apSet("dfont", +x ? 1 : 0),
+  apTod = (x) => apSet("tod", +x ? 1 : 0),
+  apZglow = (x) => apSet("zglow", +x ? 1 : 0);

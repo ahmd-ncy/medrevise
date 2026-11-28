@@ -83,8 +83,9 @@ Object.assign(IC, {
 });
 const LOGO =
   '<svg class="lg" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="4.200" d="M4 31h7l4.500-15L24 39l8.500-23L37 31h7"/><path stroke-width="3" opacity=".8" d="M39 5v9M34.500 9.500h9"/></svg>';
+// état vide : arc outrepassé andalou au trait, étoile à huit branches, l'icône au centre
 const ill = (n, t) =>
-  '<div class="ill"><svg viewBox="0 0 160 110" aria-hidden="true"><circle cx="80" cy="56" r="44" class="i0"/><circle cx="26" cy="30" r="5" class="i1"/><circle cx="138" cy="78" r="7" class="i1"/><path class="i2" d="M132 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM22 74l1.500 4.500L28 80l-4.500 1.500L22 86l-1.500-4.500L16 80l4.500-1.500z"/><g class="ic" transform="translate(50 26) scale(2.500)">' +
+  '<div class="ill"><svg viewBox="0 0 160 120" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="i0" d="M38 112V62c0-26 19-44 42-49 23 5 42 23 42 49v50"/><path class="i1" d="M48 112V64c0-20 14-35 32-40 18 5 32 20 32 40v48"/><path class="i1" d="M20 112h120"/><g class="i2"><rect x="75" y="1" width="10" height="10" transform="rotate(45 80 6)"/><rect x="75" y="1" width="10" height="10"/></g><path class="i2" d="M24 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM136 60l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><g class="ic" transform="translate(56 48) scale(2)">' +
   (IC[n] || IC.book) +
   "</g></svg>" +
   (t ? "<p>" + t + "</p>" : "") +

@@ -57,7 +57,7 @@ function lst() {
           })
           .join("");
         return chs || !q
-          ? '<details class="ue" style="--sc:' +
+          ? '<details class="ue" data-mid="' + m.id + '" style="--sc:' +
               m.couleur +
               '" ' +
               (q || OP[m.id] ? "open " : "") +
