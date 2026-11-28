@@ -211,7 +211,7 @@ const BANS = {
   g9: ["Ardoise", "linear-gradient(120deg,#1f2937,#475569 55%,#94a3b8)"],
   g10: ["Néon", "linear-gradient(120deg,#22d3ee,#a3e635 50%,#f472b6)"],
 };
-const banOk = (b) => typeof b == "string" && (!!BANS[b] || (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b) && b.length <= 300000)),
+const banOk = (b) => typeof b == "string" && (!!BANS[b] || (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b) && b.length <= 420000)),
   banCss = (b) =>
     !banOk(b) ? "" : BANS[b] ? "background:" + BANS[b][1] : "background:center/cover no-repeat url(" + b + ")";
 function setBan(v) {
@@ -224,21 +224,21 @@ function setBan(v) {
     fr.onload = () => {
       const i = new Image();
       i.onload = () => {
-        // recadrage centré au format 3:1, 1200 × 400 px au plus
+        // recadrage centré au format 2:1 (la bannière couvre toute la carte du profil), 1400 × 700 px au plus
         let w = i.width,
-          h = Math.round(w / 3);
+          h = Math.round(w / 2);
         if (h > i.height) {
           h = i.height;
-          w = h * 3;
+          w = h * 2;
         }
-        const W = Math.min(1200, w),
+        const W = Math.min(1400, w),
           cv = document.createElement("canvas");
         cv.width = W;
-        cv.height = Math.round(W / 3);
+        cv.height = Math.round(W / 2);
         cv.getContext("2d").drawImage(i, (i.width - w) / 2, (i.height - h) / 2, w, h, 0, 0, cv.width, cv.height);
         let q = 0.8,
           u = cv.toDataURL("image/jpeg", q);
-        while (u.length > 290000 && q > 0.35) u = cv.toDataURL("image/jpeg", (q -= 0.1));
+        while (u.length > 400000 && q > 0.35) u = cv.toDataURL("image/jpeg", (q -= 0.1));
         S.ban = u;
         R.banp = 0;
         save();
