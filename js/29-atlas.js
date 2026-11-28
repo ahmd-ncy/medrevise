@@ -651,13 +651,18 @@ function atlasPage() {
     return '<div class="bn"><h2 class="ti">Atlas 3D</h2><p class="m">L’atlas 3D est ouvert sur invitation. Demande l’accès à l’administrateur.</p></div>';
   if (R.atl) return '<div class="bn atwait"><p class="m">Ouverture de l’atlas…</p></div>';
   if (!ATL.files) setTimeout(atlasFilesLoad, 0);
-  setTimeout(() => typeof atlasOffPaint == "function" && atlasOffPaint(), 0);
+  setTimeout(() => typeof atlasOffPaint == "function" && atlasOffPaint(), 400);
+  // la galerie arrive à l'image suivante : l'en-tête s'affiche tout de suite
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const g = $("atgal");
+    if (g && !g.innerHTML) g.innerHTML = atlasGallery();
+  }));
   atlasAccent();
   return (
     atlasHero() +
     atlasUpdBar() +
     '<div class="athub">' + atlasBody() + '<div class="athubm">' + atlasTabs() +
-    '<div id="atgal" class="atgal">' + atlasGallery() + "</div></div></div>" +
+    '<div id="atgal" class="atgal"></div></div></div>' +
     '<div id="atoff" class="offbar"></div>' +
     (SY.role == "admin"
       ? '<details class="bn atadmw"><summary><b>Fichiers des modèles</b><small>réservé à l’administrateur</small></summary><div id="atadm">' + atlasAdminFiles() + "</div></details>"

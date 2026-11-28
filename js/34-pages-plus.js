@@ -143,7 +143,7 @@ function atlasHero() {
     feat = last || ATL.models.find((m) => m.id == "coeur") || ATL.models[0],
     np = typeof ATL_PMODS == "object" ? Object.keys(ATL_PMODS).length : 0,
     nm = ATL.models.length;
-  setTimeout(atlasDay, 0);
+  (window.requestIdleCallback || ((f) => setTimeout(f, 200)))(() => atlasDay());
   return (
     '<div class="ath"><div class="atht"><span class="athk">Laboratoire d’anatomie</span><h1>Atlas 3D</h1>' +
     "<p>Tourne, écarte, coupe et interroge chaque structure, comme si tu l’avais devant toi.</p>" +

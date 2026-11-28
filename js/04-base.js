@@ -106,7 +106,7 @@ function go(t) {
     },
     calm = S.anim === 0 || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   // transition de page : le contenu glisse dans le sens de l'onglet choisi, la capsule de l'onglet se déplace
-  if (document.startViewTransition && !calm && t !== tab) {
+  if (false && document.startViewTransition && !calm && t !== tab) {
     document.documentElement.dataset.vt = to >= from ? "fwd" : "back";
     try {
       const vt = document.startViewTransition(run);
