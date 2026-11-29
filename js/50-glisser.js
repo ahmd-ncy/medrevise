@@ -45,7 +45,6 @@ function swMount() {
       const g = dx > 0 ? 3 : 1;
       fl.classList.add("swout");
       fl.style.transform = "translateX(" + (dx > 0 ? 1 : -1) * innerWidth + "px) rotate(" + (dx > 0 ? 24 : -24) + "deg)";
-      if (typeof sndPlay == "function") sndPlay(g == 3 ? "ok" : "flip");
       setTimeout(() => rate(g), 230);
     } else {
       fl.classList.add("swback");
