@@ -79,7 +79,7 @@ function uiScroll() {
       mt.style.maxWidth = Math.max(60, lim - mt.getBoundingClientRect().left - 12) + "px";
     }
   }
-  hd.classList.toggle("uihdt", on);
+  hd.classList.remove("uihdt"); // le logo « MedRevise » reste toujours affiché
 }
 addEventListener("scroll", () => requestAnimationFrame(() => (uiScroll(), uiCover())), { passive: true });
 

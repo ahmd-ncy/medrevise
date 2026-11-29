@@ -268,14 +268,24 @@ function fxUeSheet(mid) {
 // ---- icône de l'app ----
 const APP_IC = [["bleu", "Bleu"], ["nuit", "Nuit dorée"], ["andalou", "Andalou"], ["or", "Or"], ["vert", "Vert"], ["violet", "Violet"], ["rose", "Rose"]];
 function fxAppIcon() {
-  const k = S.appic && S.appic != "bleu" ? "icons/app-" + S.appic + "-180.png" : "icons/apple-touch-icon.png";
+  const alt = S.appic && S.appic != "bleu",
+    k = alt ? "icons/app-" + S.appic + "-180.png" : "icons/apple-touch-icon.png",
+    fav = alt ? k : "icons/favicon.png";
   document.querySelectorAll('link[rel="apple-touch-icon"]').forEach((l) => l.getAttribute("href") != k && l.setAttribute("href", k));
+  // onglet du navigateur (PC) et logo de l'en-tête
+  document.querySelectorAll('link[rel~="icon"]').forEach((l) => l.getAttribute("href") != fav && l.setAttribute("href", fav));
+  const lm = document.querySelector("header .logo .lm");
+  if (lm) {
+    const img = lm.querySelector("img.lmi");
+    if (alt && (!img || img.getAttribute("src") != k)) lm.innerHTML = '<img class="lmi" src="' + k + '" alt="">';
+    else if (!alt && img) lm.innerHTML = typeof LOGO == "string" ? LOGO : "";
+  }
 }
 function fxAppIconPick() {
   return (
     '<h3 class="libh">Icône de l’app</h3><div class="apic">' +
     APP_IC.map((x) => '<button class="' + ((S.appic || "bleu") == x[0] ? "on" : "") + '" onclick="apSet(\'appic\',\'' + x[0] + '\')"><img src="icons/app-' + x[0] + '-180.png" alt="" loading="lazy"><span>' + x[1] + "</span></button>").join("") +
-    '</div><p class="m apicn">Sur iPhone, une app ajoutée à l’écran d’accueil ne peut pas changer d’icône toute seule : c’est une limite d’iOS. Pour appliquer ton choix, supprime l’icône MedRevise de l’écran d’accueil puis rajoute-la depuis Safari (Partager → Sur l’écran d’accueil). Tes données ne sont pas perdues.</p>'
+    '</div><p class="m apicn">Le logo de l’app et l’icône de l’onglet changent tout de suite. Pour l’icône de l’app installée : sur iPhone, supprime MedRevise de l’écran d’accueil puis rajoute-la depuis Safari (Partager → Sur l’écran d’accueil) ; sur PC, désinstalle l’app (menu ⋮ de la fenêtre MedRevise → Désinstaller) puis réinstalle-la depuis Chrome. Tes données ne sont pas perdues : c’est une limite des systèmes, qui ne laissent pas une app web changer son icône toute seule.</p>'
   );
 }
 

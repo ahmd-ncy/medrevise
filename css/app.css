@@ -7400,3 +7400,5 @@ html.ap2 .hq { display: inline-flex !important; align-items: center; justify-con
 html:not(.pdark) .vvg { background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .28), transparent 65%) !important; }
 .uimt { max-width: 40vw; }
 @media (max-width: 760px) { .uimt { font-size: 16px; } }
+header .logo .lm .lmi { width: 100% !important; height: 100% !important; border-radius: inherit; object-fit: cover; display: block; }
+header .logo .lm:has(.lmi) { background: none !important; padding: 0 !important; overflow: hidden; }
