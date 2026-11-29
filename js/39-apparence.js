@@ -138,6 +138,7 @@ function appearance() {
     row("bell", "#ff375f", "Sons discrets", "Un petit carillon pour une bonne réponse, un bruit de papier pour les cartes.", tgl(S.snd !== 0, "apSnd")) +
     row("eye", "#64d2ff", "Reflet de lumière", "Sur ordinateur, un reflet suit la souris sur les cartes.", tgl(S.vlight !== 0, "apVl")) +
     row("check", "#d9b25f", "Motif qui se dore", "Le motif du fond se teinte d’or à mesure que tu remplis tes objectifs du jour.", tgl(S.zgold !== 0, "apZg")) +
+    row("cal", "#5e5ce6", "Accueil selon le moment", "Le matin, ton programme du jour en grand ; le soir, le bilan et ce qui t’attend demain.", tgl(S.mom !== 0, "apMom")) +
     row("star", "#30d158", "Touches de saison", "Une petite décoration sur l’accueil selon la période (hiver, Ramadan, printemps, été, veille du concours).", tgl(S.ssn !== 0, "apSsn")) +
     row("spark", "#30b0c7", "Zellige au toucher", "Le motif s’illumine autour de ton doigt.", tgl(S.zglow !== 0, "apZglow")) +
     "</div>" +
@@ -157,4 +158,5 @@ const apAnim = (x) => apSet("anim", +x ? 1 : 0),
   apSsn = (x) => apSet("ssn", +x ? 1 : 0),
   apSnd = (x) => (apSet("snd", +x ? 1 : 0), +x && typeof sndPlay == "function" && sndPlay("ok")),
   apVl = (x) => apSet("vlight", +x ? 1 : 0),
-  apZg = (x) => apSet("zgold", +x ? 1 : 0);
+  apZg = (x) => apSet("zgold", +x ? 1 : 0),
+  apMom = (x) => apSet("mom", +x ? 1 : 0);
