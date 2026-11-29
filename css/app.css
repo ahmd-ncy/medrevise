@@ -7037,3 +7037,6 @@ html.ap2.ap2 .pbn .offbar { display: inline-flex !important; align-items: center
 html.ap2.ap2 .pbn .offbar > span { flex-wrap: nowrap !important; display: flex !important; }
 html.ap2.ap2 .pbn .offbar b { white-space: nowrap; }
 html.ap2.ap2 .pbn .offbar .b { background: var(--bt) !important; color: var(--btx) !important; white-space: nowrap; }
+/* lecture audio d'un PDF : phrase surlignée sur le calque de texte */
+#ptl span.ttsw { background: color-mix(in srgb, var(--pa) 34%, transparent); border-radius: 3px; }
+body.ttsl #ptl span { cursor: pointer; }

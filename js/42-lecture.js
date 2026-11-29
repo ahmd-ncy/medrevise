@@ -149,6 +149,8 @@ function ttsBuild() {
 // ---- surlignage de la phrase en cours ----
 function ttsMark(sg) {
   document.querySelectorAll(".ttson").forEach((e) => e.classList.remove("ttson"));
+  document.querySelectorAll("#ptl .ttsw").forEach((e) => e.classList.remove("ttsw"));
+  if (sg && sg.pg && typeof ttsPdfMark == "function") return ttsPdfMark(sg);
   if (window.CSS && CSS.highlights) CSS.highlights.delete("tts");
   if (!sg || !sg.el || !sg.el.isConnected) return;
   sg.el.classList.add("ttson");
@@ -187,6 +189,7 @@ function ttsRate() {
 function ttsSpeak() {
   clearTimeout(TTS.tm);
   const g = ++TTS.gen;
+  if (TTS.pdf && typeof ttsPdfCheck == "function" && ttsPdfCheck(g)) return;
   const sg = TTS.segs[TTS.i];
   if (!sg) {
     ttsMark(null);
@@ -219,6 +222,7 @@ function ttsSpeak() {
 }
 function ttsStart(at) {
   if (!window.speechSynthesis) return toast("La lecture audio n'est pas disponible sur ce navigateur");
+  if (!document.querySelector("#app .rd") && $("pdfv") && typeof ttsPdfStart == "function") return ttsPdfStart();
   TTS.segs = ttsBuild();
   if (!TTS.segs.length) return toast("Rien à lire dans ce livret");
   TTS.cid = R.id;
@@ -282,6 +286,7 @@ function ttsSpeed() {
   } else ttsBar();
 }
 function ttsFirstVisible() {
+  if (!document.querySelector("#app .rd")) return 0;
   const segs = ttsBuild();
   const i = segs.findIndex((s) => s.el.getBoundingClientRect().bottom > 100);
   return i < 0 ? 0 : i;
@@ -347,7 +352,7 @@ function ttsBar() {
   const n = TTS.segs.length,
     sg = TTS.segs[TTS.i] || {},
     pct = n ? Math.round((TTS.i / n) * 100) : 0;
-  const lbl = sg.k == "h1" || sg.k == "h2" ? "Titre" : sg.k == "tb" || sg.k == "tr" ? "Tableau" : sg.k == "img" ? "Schéma" : sg.k == "ar" ? "À retenir" : "Lecture";
+  const lbl = sg.pg && sg.k == "p" ? "Page " + sg.pg : sg.k == "h1" || sg.k == "h2" ? "Titre" : sg.k == "tb" || sg.k == "tr" ? "Tableau" : sg.k == "img" ? "Schéma" : sg.k == "ar" ? "À retenir" : "Lecture";
   b.innerHTML =
     '<i class="ttsp" style="width:' +
     pct +
@@ -369,8 +374,9 @@ function ttsBar() {
 // ---- intégration à la page du livret ----
 function ttsMount() {
   const art = document.querySelector("#app .art"),
-    rd = art && art.querySelector(".rd");
-  if (!rd) return ttsStop();
+    rd = art && art.querySelector(".rd"),
+    pdf = !rd && art && art.querySelector("#pdfv");
+  if (!rd && !pdf) return ttsStop();
   if (TTS.on && TTS.cid != R.id) ttsStop();
   const fsz = art.querySelector(".meta .fsz");
   if (fsz && !fsz.querySelector(".ttsgo")) {
@@ -380,6 +386,10 @@ function ttsMount() {
     bt.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Écouter</span>';
     bt.onclick = () => ttsToggle();
     fsz.insertBefore(bt, fsz.firstChild);
+  }
+  if (pdf) {
+    if (typeof ttsPdfMount == "function") ttsPdfMount();
+    return;
   }
   // toucher un paragraphe relance la lecture à cet endroit
   rd.addEventListener("click", (e) => {
