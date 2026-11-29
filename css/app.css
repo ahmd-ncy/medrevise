@@ -7463,3 +7463,56 @@ html.ap2:not(.pdark) header :is(.hsr, .fch, .hadd:not(.on), .syb, .av) { box-sha
 .rcdi .rcdt b { color: #fff !important; font-size: 30px; margin: 2px 0; }
 .rcdi .rcdt em { color: rgba(255, 255, 255, .85) !important; white-space: normal; }
 .rcdi .rcdp { background: rgba(255, 255, 255, .25); } .rcdi .rcdp s { background: #fff; }
+/* ===== Records : 4 tuiles originales ===== */
+.rcd2 { margin: 0 0 16px; } .rcd2 .prh b { display: inline-flex; align-items: center; gap: 8px; } .rcd2 .prh b .ic { width: 18px; height: 18px; color: #ffd60a; }
+.rcxg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+@media (max-width: 980px) { .rcxg { grid-template-columns: 1fr 1fr; } }
+.rcx { position: relative; overflow: hidden; min-height: 190px; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; }
+.rcx small { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; }
+.rcx em { font-style: normal; font-size: 12px; line-height: 1.35; margin-top: auto; }
+/* 1 · braises */
+.rk-fl { background: radial-gradient(90% 70% at 50% 110%, rgba(255, 106, 0, .55), transparent 70%), linear-gradient(180deg, #2a1208, #3b170a); color: #ffd9b8; box-shadow: inset 0 0 0 1px rgba(255, 140, 60, .25); }
+.rk-fl small { color: #ffb37a; }
+.rkh b { display: block; font-size: 32px; font-weight: 900; letter-spacing: -.03em; color: #fff; margin-top: 2px; } .rkh b span { font-size: 15px; font-weight: 700; color: #ffcf9e; }
+.rkem { display: flex; justify-content: space-between; gap: 2px; margin: 12px 0 10px; }
+.rkem i { display: flex; flex-direction: column; align-items: center; gap: 3px; font-style: normal; }
+.rkem svg { width: 20px; height: 25px; fill: rgba(255, 255, 255, .1); stroke: rgba(255, 180, 120, .35); stroke-width: 1.2; }
+.rkem i.on svg { fill: url(#none); fill: #ff8a1f; stroke: #ffd166; filter: drop-shadow(0 0 6px rgba(255, 140, 30, .8)); animation: rkember 2.4s ease-in-out infinite alternate; }
+.rkem i.on:nth-child(odd) svg { animation-delay: .6s; }
+.rkem i.ge svg { fill: #64d2ff; stroke: #c6f0ff; }
+.rkem b { font-size: 10px; color: #ffcf9e; opacity: .8; }
+@keyframes rkember { to { transform: scale(1.06, .96); filter: drop-shadow(0 0 10px rgba(255, 170, 60, .9)); } }
+.rk-fl em { color: #ffcf9e; }
+/* 2 · copie corrigée */
+.rk-cp { background: repeating-linear-gradient(transparent 0 19px, rgba(80, 120, 200, .22) 19px 20px), #fbf8f0; color: #3a3a46; box-shadow: 0 8px 20px rgba(0, 0, 0, .25); }
+.rkcm { position: absolute; left: 30px; top: 0; bottom: 0; width: 1.5px; background: rgba(230, 70, 70, .5); }
+.rk-cp small { color: #6a6a7a; padding-left: 26px; }
+.rkgr { position: relative; display: flex; align-items: baseline; justify-content: center; gap: 2px; margin: 18px 0 10px; color: #d6312f; font-family: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive; transform: rotate(-6deg); }
+.rkgr b { font-size: 46px; font-weight: 700; line-height: 1; } .rkgr span { font-size: 20px; }
+.rkgr svg { position: absolute; left: 50%; top: 50%; width: 150px; height: 74px; transform: translate(-50%, -50%); fill: none; stroke: #d6312f; stroke-width: 2.4; stroke-linecap: round; opacity: .85; }
+.rkgr0 b { color: #9a9aa6; }
+.rk-cp em { color: #55556a; padding-left: 26px; }
+/* 3 · éphéméride */
+.rk-ca { padding: 0; background: #fff; color: #222; box-shadow: 0 8px 20px rgba(0, 0, 0, .25); }
+.rk-ca::before { content: ""; position: absolute; top: 34px; left: 0; right: 0; height: 6px; background: radial-gradient(circle at 6px 3px, rgba(0, 0, 0, .25) 2px, transparent 2.5px) 0 0 / 14px 6px repeat-x; }
+.rkcah { padding: 8px 14px; background: linear-gradient(180deg, #ff453a, #d92b22); color: #fff; font: 800 13px var(--sf, Inter, sans-serif); text-transform: uppercase; letter-spacing: .1em; text-align: center; }
+.rkcab { display: flex; flex-direction: column; align-items: center; padding: 8px 0 0; }
+.rkcab b { font: 900 54px/1 var(--sf, Inter, sans-serif); letter-spacing: -.04em; color: #1c1c1e; }
+.rkcab span { font-size: 12.5px; font-weight: 700; color: #8e8e93; text-transform: capitalize; }
+.rkcaf { margin-top: auto; padding: 8px 14px 12px; border-top: 1px dashed #e0e0e5; text-align: center; }
+.rkcaf small { color: #bf5af2; } .rkcaf em { display: block; color: #3a3a3c; font-size: 13px; margin-top: 2px; } .rkcaf strong { font-size: 16px; color: #1c1c1e; }
+/* 4 · cadran */
+.rk-dl { background: radial-gradient(80% 80% at 50% 40%, #12302a, #081a17); color: #b9f5dc; box-shadow: inset 0 0 0 1px rgba(48, 209, 88, .25); align-items: center; text-align: center; }
+.rk-dl small { color: #6fe3a7; align-self: flex-start; }
+.rkdial { position: relative; width: 112px; height: 112px; margin: 8px 0; }
+.rkdial svg { width: 100%; height: 100%; }
+.rkt path { stroke: rgba(185, 245, 220, .45); stroke-width: 2; stroke-linecap: round; }
+.rkd0 { fill: none; stroke: rgba(255, 255, 255, .08); stroke-width: 7; }
+.rkd1 { fill: none; stroke: #30d158; stroke-width: 7; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 60px 60px; filter: drop-shadow(0 0 5px rgba(48, 209, 88, .7)); }
+.rkhand { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; opacity: .5; }
+.rkdot { fill: #fff; }
+.rkdial b { position: absolute; left: 0; right: 0; bottom: -2px; font-size: 18px; font-weight: 900; color: #fff; }
+.rk-dl em { color: #9fe8c7; }
+html[data-anim="off"] .rkem svg { animation: none !important; }
+.rkem { gap: 0; } .rkem i { flex: 1; min-width: 0; } .rkem svg { width: 100%; max-width: 20px; height: auto; aspect-ratio: 24 / 30; }
+.rkdial { width: 100px; height: 100px; margin-bottom: 26px; } .rkdial b { bottom: -24px; }

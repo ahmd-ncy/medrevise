@@ -209,7 +209,11 @@ if (typeof render == "function") {
     const r = _rui.apply(this, arguments);
     try {
       const key = tab + "|" + (R.id || "") + "|" + (R.run ? 1 : 0) + "|" + (R.ps || "");
-      if (UI.tab !== null && UI.tab !== key) uiMorph();
+      if (UI.tab !== null && UI.tab !== key) {
+        uiMorph();
+        // nouvelle page ou nouvelle section (Apparence, Réglages…) : on repart du haut
+        if (!R.run) scrollTo(0, 0);
+      }
       else UI.from = null;
       UI.tab = key;
       uiTitle();
