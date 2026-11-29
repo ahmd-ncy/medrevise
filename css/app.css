@@ -7124,3 +7124,36 @@ html[data-anim="off"] .qz *, html[data-anim="off"] .qzr { animation: none !impor
 html[data-anim="off"] .flip.fl2 { transition: none; }
 .flip.fl2 { user-select: none; -webkit-user-select: none; }
 .swst { top: 74px; font-size: 22px; }
+/* rosace de maîtrise */
+.rsc { margin: 0 0 16px; }
+.rsw { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+.rss { width: min(340px, 100%); height: auto; overflow: visible; }
+.rsz { color: color-mix(in srgb, #d9b25f 55%, transparent); }
+.rsp { cursor: pointer; }
+.rsb { fill: color-mix(in srgb, var(--c) 16%, transparent); stroke: color-mix(in srgb, var(--c) 30%, transparent); stroke-width: .6; }
+.rsf { fill: var(--c); transform-origin: 160px 160px; animation: rsin .7s calc(var(--d) * 18ms) both cubic-bezier(.2, 1, .4, 1); }
+.rsp:hover .rsb { fill: color-mix(in srgb, var(--c) 28%, transparent); }
+.rsp:hover .rsf { filter: brightness(1.15); }
+.rsg { fill: #f3d48b; }
+@keyframes rsin { from { transform: scale(.45); opacity: 0; } }
+.rst1 { text-anchor: middle; font: 800 30px var(--sf, Inter, sans-serif); fill: var(--fg); letter-spacing: -.02em; }
+.rst2 { text-anchor: middle; font: 700 11px var(--sf, Inter, sans-serif); fill: var(--mut); text-transform: uppercase; letter-spacing: .08em; }
+.rsl { display: flex; flex-direction: column; gap: 8px; min-width: 200px; }
+.rsk { display: flex; align-items: baseline; gap: 8px; } .rsk b { font-size: 24px; font-weight: 800; } .rsk small { color: var(--mut); }
+.rsu { display: flex; align-items: center; gap: 8px; font-size: 14px; } .rsu i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); } .rsu span { flex: 1; } .rsu b { font-variant-numeric: tabular-nums; }
+/* mosaïque de l'année */
+.rmc { grid-column: 1 / -1; }
+.rmw { overflow-x: auto; margin-top: 8px; }
+.rms { width: 100%; min-width: 520px; height: auto; display: block; }
+@media (max-width: 600px) { .rms { min-width: 360px; } }
+.rmm { font: 600 9px var(--sf, Inter, sans-serif); fill: var(--mut); }
+.rms polygon, .prhl polygon { transition: transform .15s; }
+.rm0 { fill: color-mix(in srgb, var(--fg) 9%, transparent); }
+.rm1 { fill: color-mix(in srgb, var(--pa) 35%, transparent); }
+.rm2 { fill: color-mix(in srgb, var(--pa) 60%, transparent); }
+.rm3 { fill: var(--pa); }
+.rm4 { fill: color-mix(in srgb, var(--pa) 55%, #f3d48b); }
+.rmt { stroke: var(--fg); stroke-width: 1.2; }
+.prhl svg { vertical-align: middle; }
+html[data-anim="off"] .rsf { animation: none; }
+.rsz { opacity: .45; }
