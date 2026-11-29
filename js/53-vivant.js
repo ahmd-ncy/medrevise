@@ -16,16 +16,16 @@ addEventListener(
     const r = ban.getBoundingClientRect(),
       x = (e.clientX - r.left) / r.width - 0.5,
       y = (e.clientY - r.top) / r.height - 0.5;
-    ban.style.setProperty("--tx", x.toFixed(3));
-    ban.style.setProperty("--ty", y.toFixed(3));
+    ban.style.setProperty("--vx", x.toFixed(3));
+    ban.style.setProperty("--vy", y.toFixed(3));
     ban.classList.add("vvt");
   },
   { passive: true },
 );
 function vvReset(el) {
   el.classList.remove("vvt");
-  el.style.removeProperty("--tx");
-  el.style.removeProperty("--ty");
+  el.style.removeProperty("--vx");
+  el.style.removeProperty("--vy");
 }
 // sur téléphone : la pile se penche un instant sous le doigt
 addEventListener(

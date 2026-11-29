@@ -7191,10 +7191,10 @@ html.pdark .art:not(.paper) .rd p.lvdc::first-letter { color: color-mix(in srgb,
 body.immr .art .rd { margin: 0 auto; }
 /* cartes des bannières qui s'inclinent */
 :is(.fdks, .pbns) { transition: transform .35s cubic-bezier(.2, 1, .4, 1); transform-style: preserve-3d; }
-.vvt :is(.fdks, .pbns) { transform: perspective(700px) rotateY(calc(var(--tx) * 16deg)) rotateX(calc(var(--ty) * -14deg)) translateZ(0); }
-.vvt :is(.fdks, .pbns) i:nth-child(1) { translate: calc(var(--tx) * -8px) calc(var(--ty) * -6px); }
-.vvt :is(.fdks, .pbns) i:nth-child(2) { translate: calc(var(--tx) * 6px) calc(var(--ty) * 4px); }
-.vvt :is(.fdkc, .pbnc) { translate: calc(var(--tx) * 10px) calc(var(--ty) * 8px); }
+.vvt :is(.fdks, .pbns) { transform: perspective(700px) rotateY(calc(var(--vx) * 16deg)) rotateX(calc(var(--vy) * -14deg)) translateZ(0); }
+.vvt :is(.fdks, .pbns) i:nth-child(1) { translate: calc(var(--vx) * -8px) calc(var(--vy) * -6px); }
+.vvt :is(.fdks, .pbns) i:nth-child(2) { translate: calc(var(--vx) * 6px) calc(var(--vy) * 4px); }
+.vvt :is(.fdkc, .pbnc) { translate: calc(var(--vx) * 10px) calc(var(--vy) * 8px); }
 :is(.fdks, .pbns) :is(i, .fdkc, .pbnc) { transition: translate .35s cubic-bezier(.2, 1, .4, 1); }
 .vvpress { animation: vvpress .5s cubic-bezier(.2, 1.4, .4, 1); }
 @keyframes vvpress { 35% { transform: perspective(600px) rotateX(10deg) scale(.96); } }
