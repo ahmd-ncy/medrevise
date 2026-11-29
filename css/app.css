@@ -7395,3 +7395,6 @@ html.ap2 .hq { color: var(--pa); border-color: currentColor; }
 html.ap2 .hq:hover, html.ap2 .hq:focus-visible { background: var(--pa); border-color: var(--pa); color: #fff !important; }
 .sbri > .ic { position: absolute; left: 7px; top: 7px; margin: 0; }
 html.ap2 .hq { display: inline-flex !important; align-items: center; justify-content: center; width: 22px !important; height: 22px !important; padding: 0 !important; line-height: 1 !important; text-align: center; text-indent: 0; }
+/* reflet de la souris plus doux */
+.vvg { background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .07), transparent 65%) !important; }
+html:not(.pdark) .vvg { background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .28), transparent 65%) !important; }
