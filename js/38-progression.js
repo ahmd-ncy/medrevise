@@ -92,7 +92,8 @@ function progPage() {
           .join("") +
         "</div>"
       : "") +
-    '<div class="prgrid">' + prHeat() + prRecords() + "</div>" +
+    prRecords() +
+    '<div class="prgrid">' + prHeat() + "</div>" +
     prBadges() +
     memo() +
     atlasStats()

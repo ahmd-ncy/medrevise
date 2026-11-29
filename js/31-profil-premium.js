@@ -197,9 +197,8 @@ function profHome() {
       .map((k) => '<div style="--k:' + k[2] + '"><span class="prki">' + icn(k[3]) + "</span><b>" + k[0] + "</b><small>" + k[1] + "</small></div>")
       .join("") +
     "</div>" +
-    '<div class="prgrid2">' + prRings() + prWeek() + "</div>" +
-    prMastery() +
-    '<div class="prgrid">' + prHeat() + prRecords() + "</div>" +
+    prRecords() +
+    '<div class="prgrid">' + prHeat() + "</div>" +
     prBadges() +
     '<h3 class="prt">Réglages</h3>' +
     prSettings()

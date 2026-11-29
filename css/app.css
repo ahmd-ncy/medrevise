@@ -7449,3 +7449,17 @@ html.ap2:not(.pdark) header :is(.hsr, .fch, .hadd:not(.on), .syb, .av) { box-sha
 .rcdt em { font-style: normal; font-size: 12.5px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rcdp { display: block; height: 5px; margin-top: 7px; border-radius: 3px; background: color-mix(in srgb, var(--fg) 10%, transparent); overflow: hidden; }
 .rcdp s { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--a), var(--b)); text-decoration: none; }
+/* Records en bannières, sur toute la largeur */
+.rcd { margin: 0 0 16px; }
+.rcdl { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px !important; }
+@media (max-width: 640px) { .rcdl { grid-template-columns: 1fr; } }
+.rcdi { position: relative; overflow: hidden; min-height: 132px; align-items: flex-end !important; padding: 18px 18px 16px !important; border: 0 !important; border-radius: 22px !important; color: #fff;
+  background: radial-gradient(120% 120% at 100% 0%, rgba(255, 255, 255, .28), transparent 55%), linear-gradient(135deg, var(--a), var(--b)) !important; box-shadow: 0 12px 28px color-mix(in srgb, var(--a) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, .3); }
+.rcdi .rcdm { position: absolute; right: -14px; top: -14px; width: 120px; height: 120px; background: rgba(255, 255, 255, .14) !important; box-shadow: none !important; transform: rotate(-8deg); }
+.rcdi .rcdm::after { display: none; }
+.rcdi .rcdm .ic { width: 62px; height: 62px; color: rgba(255, 255, 255, .85); }
+.rcdi .rcdt { position: relative; z-index: 1; }
+.rcdi .rcdt small { color: rgba(255, 255, 255, .88) !important; }
+.rcdi .rcdt b { color: #fff !important; font-size: 30px; margin: 2px 0; }
+.rcdi .rcdt em { color: rgba(255, 255, 255, .85) !important; white-space: normal; }
+.rcdi .rcdp { background: rgba(255, 255, 255, .25); } .rcdi .rcdp s { background: #fff; }
