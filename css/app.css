@@ -7402,3 +7402,5 @@ html:not(.pdark) .vvg { background: radial-gradient(200px circle at var(--mx, 50
 @media (max-width: 760px) { .uimt { font-size: 16px; } }
 header .logo .lm .lmi { width: 100% !important; height: 100% !important; border-radius: inherit; object-fit: cover; display: block; }
 header .logo .lm:has(.lmi) { background: none !important; padding: 0 !important; overflow: hidden; }
+header .logo .lm:has(.lmi) { position: relative; }
+header .logo .lm .lmi { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-height: none !important; min-height: 0 !important; }
