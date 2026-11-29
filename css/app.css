@@ -7377,3 +7377,10 @@ html[data-anim="off"] .atgc:hover .atgi img, html[data-anim="off"] .pgw { animat
 .mom small, .mom .momi small { color: rgba(255, 255, 255, .82) !important; }
 html.ap2.pdark .atgc .atgi { background-image: radial-gradient(ellipse 40% 7% at 50% 91%, rgba(255, 255, 255, .45), transparent 72%), radial-gradient(ellipse 60% 26% at 50% 100%, color-mix(in srgb, var(--pa) 40%, transparent), transparent 70%), radial-gradient(70% 70% at 50% 42%, color-mix(in srgb, var(--pa) 26%, var(--card2)), color-mix(in srgb, var(--pa) 6%, var(--card)) 80%) !important; }
 .prgrid > *, .rmc { min-width: 0; } .rmw { max-width: 100%; }
+/* stories : textes bien lisibles sur les dégradés */
+.wkov .wks, .wkov .wks :is(p, span, b, h1, h2) { color: #fff !important; }
+.wkov .wks small { color: rgba(255, 255, 255, .92) !important; text-shadow: 0 1px 8px rgba(0, 0, 0, .25); }
+.wkov .wks > div { text-shadow: 0 2px 18px rgba(0, 0, 0, .18); }
+.wkov .wks p { opacity: 1 !important; font-weight: 600; }
+.wkov .wkk small, .wkov .wkfl span { color: rgba(255, 255, 255, .92) !important; }
+.wkov .wkgo { color: #111 !important; text-shadow: none; }

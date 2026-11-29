@@ -1,2 +1,2 @@
 // Généré par build.py : numéro de la version publiée.
-const APPV = "5779f08";
+const APPV = "2b66ce2";
