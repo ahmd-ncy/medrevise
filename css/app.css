@@ -7405,3 +7405,11 @@ header .logo .lm:has(.lmi) { background: none !important; padding: 0 !important;
 header .logo .lm:has(.lmi) { position: relative; }
 header .logo .lm .lmi { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-height: none !important; min-height: 0 !important; }
 header .logo .lm.lmc { padding: 0 !important; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+/* en-tête bien séparé du contenu : fond plein, liseré et ombre dès qu'on fait défiler */
+@media (min-width: 761px) {
+  html.ap2.ap2.ap2.ap2[data-nav] header:not(.atop) { background: color-mix(in srgb, var(--bg) 97%, var(--fg) 3%) !important; border-bottom: 1px solid transparent !important; transition: border-color .25s, box-shadow .25s; }
+  html.ap2.ap2.ap2.ap2[data-nav] header.hsc:not(.atop) { border-bottom-color: var(--bd) !important; box-shadow: 0 8px 24px rgba(0, 0, 0, .28) !important; }
+}
+@media (max-width: 760px) {
+  html.ap2 header.hsc:not(.atop) { box-shadow: 0 8px 22px rgba(0, 0, 0, .3) !important; border-bottom: 1px solid var(--bd) !important; }
+}

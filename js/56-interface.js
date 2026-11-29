@@ -58,6 +58,7 @@ function uiScroll() {
   const h1 = UI.h1,
     hd = document.querySelector("header:not(.atop)");
   if (!hd) return;
+  hd.classList.toggle("hsc", scrollY > 6);
   if (!h1 || !h1.isConnected) return hd.classList.remove("uihdt");
   const hb = hd.getBoundingClientRect().bottom,
     r = h1.getBoundingClientRect();
