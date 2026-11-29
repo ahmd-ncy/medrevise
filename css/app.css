@@ -7112,3 +7112,15 @@ html[data-anim="off"] .qz *, html[data-anim="off"] .qzr { animation: none !impor
 .qzo > span { color: var(--fg); }
 .qzbar { animation: none !important; }
 .qzbar { background: var(--card) !important; }
+/* flashcards à glisser + épaisseur de papier */
+.flip.fl2 { touch-action: pan-y; position: relative; transition: transform .25s cubic-bezier(.2, 1, .4, 1); }
+.flip.fl2.swdrag { transition: none; cursor: grabbing; }
+.flip.fl2.swout { transition: transform .28s ease-in; }
+.flip.fl2 .fc { box-shadow: 0 1px 0 color-mix(in srgb, var(--sc) 10%, #e9e4da), 0 2px 0 color-mix(in srgb, var(--sc) 10%, #ddd6c8), 0 3px 0 color-mix(in srgb, var(--sc) 10%, #d2cab9), 0 4px 0 color-mix(in srgb, var(--sc) 12%, #c6bdaa), 0 16px 34px rgba(0, 0, 0, .3) !important; }
+.swst { position: absolute; top: 22px; z-index: 5; padding: 6px 14px; border-radius: 10px; font: 900 18px var(--sf, Inter, sans-serif); letter-spacing: .04em; text-transform: uppercase; border: 3px solid; pointer-events: none; opacity: 0; transition: opacity .1s; }
+.swko { right: 22px; color: #ff453a; border-color: #ff453a; transform: rotate(10deg); opacity: var(--sko, 0); background: rgba(255, 69, 58, .1); }
+.swok { left: 22px; color: #30d158; border-color: #30d158; transform: rotate(-10deg); opacity: var(--sok, 0); background: rgba(48, 209, 88, .1); }
+.swhint { text-align: center; font-size: 12.5px; color: var(--mut); margin: 10px 0 0; }
+html[data-anim="off"] .flip.fl2 { transition: none; }
+.flip.fl2 { user-select: none; -webkit-user-select: none; }
+.swst { top: 74px; font-size: 22px; }
