@@ -7302,3 +7302,40 @@ body .sb .pg.pgz i.cur { background: color-mix(in srgb, var(--pa) 35%, transpare
 .chpt { transform-box: fill-box; transform-origin: center; }
 #cht { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35)); }
 html[data-anim="off"] :is(.chln, .chpt) { animation: none; stroke-dashoffset: 0; opacity: 1; }
+/* transitions qui s'enchaînent */
+.uimorph { position: fixed; z-index: 85; pointer-events: none; transition: left .42s cubic-bezier(.3, .9, .3, 1), top .42s cubic-bezier(.3, .9, .3, 1), width .42s cubic-bezier(.3, .9, .3, 1), height .42s cubic-bezier(.3, .9, .3, 1), border-radius .42s, opacity .3s .18s; box-shadow: 0 20px 60px rgba(0, 0, 0, .35); }
+#app.uiin { animation: uiin .4s .08s both cubic-bezier(.2, .9, .3, 1); }
+@keyframes uiin { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+/* grand titre qui se glisse dans l'en-tête */
+header .logo > span:last-child { position: relative; }
+.uimt { position: absolute; left: 0; top: 50%; transform: translateY(40%); opacity: 0; white-space: nowrap; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; font: 800 17px var(--sf, Inter, sans-serif); letter-spacing: -.01em; color: var(--fg); transition: transform .3s cubic-bezier(.2, 1, .3, 1), opacity .25s; pointer-events: none; }
+header .logo > span:last-child > :is(small, b) { transition: transform .3s cubic-bezier(.2, 1, .3, 1), opacity .25s; }
+header.uihdt .uimt { transform: translateY(-50%); opacity: 1; }
+header.uihdt .logo > span:last-child { color: transparent; }
+header.uihdt .logo > span:last-child > small { opacity: 0; transform: translateY(-8px); }
+#app h1 { will-change: auto; }
+/* bulle d'onglet qui glisse (téléphone) */
+@media (max-width: 760px) {
+  html.ap2 .tabs.tbb { position: fixed; }
+  .tbub { position: absolute; left: 0; top: 6px; bottom: 6px; z-index: 0; border-radius: 22px; background: color-mix(in srgb, var(--pa) 16%, transparent); transition: transform .5s cubic-bezier(.3, 1.35, .45, 1), width .35s; pointer-events: none; }
+  .tbub.go { animation: tbgo .5s cubic-bezier(.3, 1, .4, 1); }
+  @keyframes tbgo { 40% { scale: 1.12 .86; } }
+  html.ap2.ap2.ap2.ap2 .tabs.tbb button.on { background: transparent !important; }
+  .tabs.tbb button { position: relative; z-index: 1; }
+}
+/* tirer pour synchroniser */
+#ptr { position: fixed; top: calc(8px + env(safe-area-inset-top)); left: 50%; z-index: 150; display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 99px; background: #050507; color: #f5f5f7; font: 700 13px var(--sf, Inter, sans-serif); opacity: 0; pointer-events: none; }
+#ptr svg { width: 44px; height: 18px; fill: none; stroke: #ff375f; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 120; stroke-dashoffset: 120; transition: stroke-dashoffset .2s; }
+#ptr.ready svg { stroke-dashoffset: 0; }
+#ptr.busy svg { animation: ptrbeat .9s ease-in-out infinite; stroke-dashoffset: 0; }
+@keyframes ptrbeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.1); } }
+/* boutons à ressort */
+:is(.b, .big, .chip, .qzgo, .pbngo, .fdkgo, .tgl, .segc button, .subtabs button, .tabs button, .stl, .hx, .srf button, .glf button) { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), background .2s, color .2s, box-shadow .2s, opacity .2s; }
+:is(.b, .big, .chip, .qzgo, .pbngo, .fdkgo, .segc button, .subtabs button, .srf button, .glf button):active { transform: scale(.93) !important; transition-duration: .08s; }
+:is(.stl, .hx, .hwm, .atgc):active { transform: scale(.97) !important; transition-duration: .1s; }
+.tgl i { transition: transform .45s cubic-bezier(.3, 1.7, .5, 1), background .2s !important; }
+.tgl:active i { width: 30px; }
+.qzo.sel .qzl, .qzo.sel .qzc { animation: sprk .4s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes sprk { 40% { transform: scale(1.2); } }
+html[data-anim="off"] :is(.uimorph, #app.uiin) { display: none; animation: none; }
+@media (max-width: 760px) { #toast.pill { font-size: 13px !important; padding: 8px 14px 8px 10px !important; max-width: 86vw !important; } }
