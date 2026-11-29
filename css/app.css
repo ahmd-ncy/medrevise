@@ -7157,3 +7157,35 @@ html[data-anim="off"] .flip.fl2 { transition: none; }
 .prhl svg { vertical-align: middle; }
 html[data-anim="off"] .rsf { animation: none; }
 .rsz { opacity: .45; }
+/* livrets : lettrine, séparateurs, mode papier */
+.rd p.lvdc::first-letter { float: left; font: 700 3.6em/0.82 ui-serif, "New York", Georgia, serif; margin: 0.08em 0.12em 0 0; padding: 0.06em 0.14em 0.02em; color: var(--sc, var(--pa)); border-radius: 10px; background: color-mix(in srgb, var(--sc, var(--pa)) 12%, transparent); }
+.rd .h3 { border-bottom: 0 !important; position: relative; padding-top: 1.1em; }
+.rd .h3:not(:first-child)::before { content: ""; position: absolute; left: 50%; top: -0.4em; width: min(240px, 60%); height: 12px; transform: translateX(-50%); background:
+  linear-gradient(90deg, transparent, color-mix(in srgb, var(--sc, var(--pa)) 45%, transparent) 40%, transparent 46%) left center / 50% 1px no-repeat,
+  linear-gradient(90deg, transparent 54%, color-mix(in srgb, var(--sc, var(--pa)) 45%, transparent) 60%, transparent) right center / 50% 1px no-repeat,
+  radial-gradient(circle, color-mix(in srgb, var(--sc, var(--pa)) 70%, transparent) 2.5px, transparent 3px) center / 12px 12px no-repeat; }
+.lvpa.on { background: #f3e9d2 !important; color: #5a3d1c !important; }
+.art.paper .rd { background: #f7f0df; color: #3a2a17; padding: 28px clamp(18px, 4vw, 48px); border-radius: 18px; box-shadow: 0 1px 0 #e5d9bd, 0 14px 34px rgba(0, 0, 0, .25); font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif !important; }
+.art.paper .rd :is(p, li, td, th, h3, h4, b, em, span) { color: #3a2a17 !important; }
+.art.paper .rd .h3, .art.paper .rd h4 { color: #6b3f12 !important; }
+.art.paper .rd .hl { background: linear-gradient(transparent 60%, #e9c46a 60%) !important; }
+.art.paper .rd table { border-color: #d9caa6 !important; } .art.paper .rd :is(td, th) { border-color: #e2d4b2 !important; background: transparent !important; }
+.art.paper .rd p.lvdc::first-letter { color: #8a4b16; background: #efe2c4; }
+/* lecture immersive */
+body.immr header, body.immr .tabs, body.immr #app > .prog, body.immr #app > button.b, body.immr .art > .un, body.immr .art .meta, body.immr .art .r, body.immr .art .toc, body.immr .art aside.side, body.immr .qzbar, body.immr .ttsb .ttsv { display: none !important; }
+body.immr .art .split { display: block !important; }
+body.immr .art { max-width: 760px; margin: 0 auto; padding-top: 40px; }
+body.immr .art .at { text-align: center; margin-bottom: 26px; }
+body.immr #app { padding-top: 10px !important; }
+#immb { position: fixed; top: 0; left: 0; right: 0; z-index: 80; height: 40px; display: flex; align-items: center; justify-content: center; gap: 12px; background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1px solid var(--bd); }
+#immb i { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--pa); transition: width .2s; }
+#immb span { font-size: 12.5px; font-weight: 700; color: var(--mut); }
+#immb button { position: absolute; right: 10px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--card2); color: var(--fg); cursor: pointer; }
+.lvim svg, .lvpa svg { width: 17px; height: 17px; }
+/* touches de saison */
+.ssn { position: absolute; right: 96px; top: -10px; width: 120px; height: 80px; pointer-events: none; opacity: .55; }
+@media (max-width: 600px) { .ssn { right: 84px; width: 90px; height: 60px; top: -6px; } }
+.ssn-hiver { color: #9fd3ff; } .ssn-ram { color: #f3d48b; opacity: .8; } .ssn-print { color: #ff9ec7; } .ssn-ete { color: #ffcf5c; } .ssn-conc { color: #f3d48b; opacity: .85; }
+.ssnt { display: inline-block; margin: 2px 0 4px; padding: 3px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 800; background: rgba(243, 212, 139, .16); color: #d9b25f; }
+html.pdark .art:not(.paper) .rd p.lvdc::first-letter { color: color-mix(in srgb, var(--sc, var(--pa)) 45%, #fff); background: color-mix(in srgb, var(--sc, var(--pa)) 30%, transparent); }
+body.immr .art .rd { margin: 0 auto; }

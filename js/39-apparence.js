@@ -135,6 +135,7 @@ function appearance() {
     row("play", "#bf5af2", "Animations", "Transitions, chiffres qui défilent, récompenses.", tgl(S.anim !== 0, "apAnim")) +
     row("edit", "#c27a2c", "Titres élégants", "Une police d’affichage pour les grands titres.", tgl(S.dfont !== 0, "apDfont")) +
     row("clock", "#ff9f0a", "Teinte selon l’heure", "Fond plus doré le matin, orangé le soir, plus profond la nuit.", tgl(S.tod !== 0, "apTod")) +
+    row("star", "#30d158", "Touches de saison", "Une petite décoration sur l’accueil selon la période (hiver, Ramadan, printemps, été, veille du concours).", tgl(S.ssn !== 0, "apSsn")) +
     row("spark", "#30b0c7", "Zellige au toucher", "Le motif s’illumine autour de ton doigt.", tgl(S.zglow !== 0, "apZglow")) +
     "</div>" +
     '<h3 class="libh">Barre de navigation sur ordinateur</h3><div class="apnav">' +
@@ -149,4 +150,5 @@ function appearance() {
 const apAnim = (x) => apSet("anim", +x ? 1 : 0),
   apDfont = (x) => apSet("dfont", +x ? 1 : 0),
   apTod = (x) => apSet("tod", +x ? 1 : 0),
-  apZglow = (x) => apSet("zglow", +x ? 1 : 0);
+  apZglow = (x) => apSet("zglow", +x ? 1 : 0),
+  apSsn = (x) => apSet("ssn", +x ? 1 : 0);
