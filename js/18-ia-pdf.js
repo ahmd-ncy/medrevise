@@ -281,7 +281,7 @@ async function peek(src) {
     (c.pdf ? " · page " + src.p : "") +
     '</h3><div id="pk">' +
     (c.pdf
-      ? '<p class="m">Chargement…</p>'
+      ? '<div class="skel" role="status"><i></i><i></i><i></i><span class="srx">Chargement…</span></div>'
       : '<div class="rd" style="font-size:16px">' + md(c.texte) + "</div>") +
     '</div><button class="big" id="mn">Fermer</button></div>';
   document.body.appendChild(d);

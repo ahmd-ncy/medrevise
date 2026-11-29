@@ -70,7 +70,7 @@ function adPaint() {
   routeSync();
 }
 function adView() {
-  if (!AD.list) return '<p class="m">Chargement…</p>';
+  if (!AD.list) return '<div class="skel" role="status"><i></i><i></i><i></i><span class="srx">Chargement…</span></div>';
   if (R.adm) return adMember(R.adm);
   const v = R.at || "mem";
   return (

@@ -7272,3 +7272,33 @@ html.ap2.ap2[data-nav] #toast.pill, html.ap2 #toast.pill { bottom: auto !importa
 .wkfl { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 12px 20px; border-radius: 99px; background: rgba(0, 0, 0, .2); } .wkfl .ic { width: 26px; height: 26px; color: #ffd166; } .wkfl b { font-size: 28px; font-weight: 900; }
 .wkgo { margin-top: 22px; padding: 14px 28px; border: 0; border-radius: 99px; background: #fff; color: #111; font: 800 16px var(--sf, Inter, sans-serif); cursor: pointer; }
 .wkb { margin-bottom: 34px !important; }
+/* zellige qui se dore avec les objectifs du jour */
+html.ap2 body::after { background-color: color-mix(in srgb, color-mix(in srgb, var(--pa) 60%, var(--fg)) calc(100% - var(--gk, 0) * .75%), #e2b350) !important; opacity: calc(var(--zo, .07) * (1 + var(--gk, 0) / 140)) !important; transition: background-color 1.2s, opacity 1.2s; }
+/* squelettes de chargement */
+.skel { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.skel i { display: block; height: 14px; border-radius: 7px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 7%, transparent) 25%, color-mix(in srgb, var(--fg) 15%, transparent) 50%, color-mix(in srgb, var(--fg) 7%, transparent) 75%); background-size: 300% 100%; animation: skel 1.3s ease-in-out infinite; }
+.skel i:nth-child(1) { width: 45%; height: 20px; } .skel i:nth-child(2) { width: 92%; } .skel i:nth-child(3) { width: 78%; } .skel i:nth-child(4) { width: 85%; } .skel i:nth-child(5) { width: 60%; } .skel i:nth-child(6) { width: 70%; }
+.skel.skpdf { aspect-ratio: 1 / 1.3; max-height: 70vh; padding: 28px; border-radius: 14px; background: color-mix(in srgb, var(--fg) 4%, transparent); }
+@keyframes skel { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.srx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+/* frise de session + chrono */
+.sb .pg.pgz { display: flex; gap: 3px; background: none !important; height: 10px !important; align-items: center; }
+body .sb .pg.pgz i { flex: 1; height: 8px; border-radius: 3px; background: color-mix(in srgb, var(--fg) 12%, transparent) !important; position: relative; overflow: hidden; width: auto !important; transition: background .3s; }
+body .sb .pg.pgz i.on { background: var(--pa) !important; animation: pgzon .4s cubic-bezier(.2, 1.5, .4, 1); }
+.sb .pg.pgz i.half::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--f) * 100%); background: var(--pa); }
+body .sb .pg.pgz i.cur { background: color-mix(in srgb, var(--pa) 35%, transparent) !important; animation: pgzcur 1.6s ease-in-out infinite; }
+@keyframes pgzon { from { transform: scaleY(1.8); } }
+@keyframes pgzcur { 50% { background: color-mix(in srgb, var(--pa) 60%, transparent); } }
+.sbr { position: relative; flex: none; width: 40px; height: 40px; display: grid; place-items: center; margin-left: 6px; }
+.sbr svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.sbr0 { fill: none; stroke: color-mix(in srgb, var(--fg) 12%, transparent); stroke-width: 3; }
+.sbr1 { fill: none; stroke: var(--pa); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.sbr b { font: 700 9.5px var(--sf, Inter, sans-serif); font-variant-numeric: tabular-nums; }
+/* courbe des notes */
+.chln { stroke-dasharray: 1; stroke-dashoffset: 1; animation: chdraw 1.1s .1s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes chdraw { to { stroke-dashoffset: 0; } }
+.chpt { stroke: var(--card); stroke-width: 1.5; opacity: 0; animation: chpt .35s calc(.5s + var(--d) * 25ms) forwards; filter: drop-shadow(0 0 3px currentColor); }
+@keyframes chpt { from { opacity: 0; transform: scale(0); } to { opacity: 1; } }
+.chpt { transform-box: fill-box; transform-origin: center; }
+#cht { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35)); }
+html[data-anim="off"] :is(.chln, .chpt) { animation: none; stroke-dashoffset: 0; opacity: 1; }

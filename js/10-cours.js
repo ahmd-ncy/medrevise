@@ -191,7 +191,7 @@ function course() {
         "</div>"
       : "") +
     '<div class="split"><div>' +
-    (c.pdf ? '<div id="pdfv" class="pdfv"><p class="m">Chargement du PDF…</p></div>' : "") +
+    (c.pdf ? '<div id="pdfv" class="pdfv"><div class="skel skpdf" role="status"><i></i><i></i><i></i><i></i><i></i><i></i><span class="srx">Chargement du PDF…</span></div></div>' : "") +
     (c.texte ? '<div class="rd" style="font-size:' + (S.fz || 18) + 'px">' + md(c.texte) + "</div>" : "") +
     (c.imgs || []).map(im).join("") +
     '</div><aside class="side"><div class="lb" style="margin-top:0">Mes notes sur ce livret</div><textarea aria-label="Mes notes sur ce livret" placeholder="Écris tes notes ici. Elles sont enregistrées automatiquement et reprises dans la fiche de synthèse." oninput="CNT(this.value)">' +

@@ -285,7 +285,7 @@ async function pdfInit() {
   if (!c || !c.pdf || !box) return;
   try {
     if (!PD || PD.id !== c.id) {
-      if (SY.user) box.innerHTML = '<p class="m">Chargement du PDF…</p>';
+      if (SY.user) box.innerHTML = '<div class="skel skpdf" role="status"><i></i><i></i><i></i><i></i><i></i><i></i><span class="srx">Chargement du PDF…</span></div>';
       const buf = await pdfGet(c.id);
       if (!buf) {
         box.innerHTML =

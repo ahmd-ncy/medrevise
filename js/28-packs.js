@@ -32,7 +32,7 @@ function pkContent(uid) {
       icn("book") +
       " Voir ses cours</button></div>"
     );
-  if (c.load) return h + '<p class="m">Chargement…</p></div>';
+  if (c.load) return h + '<div class="skel" role="status"><i></i><i></i><i></i><span class="srx">Chargement…</span></div></div>';
   if (c.err) return h + '<p class="wnl">' + esc(c.err) + "</p></div>";
   const mat = c.mat || [],
     chap = c.chap || [],
