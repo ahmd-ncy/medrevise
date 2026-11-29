@@ -59,6 +59,8 @@ function uiScroll() {
     hd = document.querySelector("header:not(.atop)");
   if (!hd) return;
   hd.classList.toggle("hsc", scrollY > 6);
+  // reflet du verre qui glisse doucement avec le défilement
+  hd.style.setProperty("--gsy", (scrollY * 0.15).toFixed(1) + "px");
   if (!h1 || !h1.isConnected) return hd.classList.remove("uihdt");
   const hb = hd.getBoundingClientRect().bottom,
     r = h1.getBoundingClientRect();
