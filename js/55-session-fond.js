@@ -32,7 +32,7 @@ function sbFrieze() {
   // chrono en anneau (une boucle complète = 25 min)
   if (!document.querySelector("#app .sb .sbr")) {
     if (!R.t0) R.t0 = Date.now();
-    pg.insertAdjacentHTML("afterend", '<span class="sbr" title="Temps de la session"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="sbr0"/><circle cx="18" cy="18" r="15" class="sbr1" id="sbr1"/></svg><b id="sbrt">0:00</b></span>');
+    pg.insertAdjacentHTML("afterend", '<span class="sbr" title="Durée de la session (l’anneau fait un tour en 25 min)"><span class="sbri"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="sbr0"/><circle cx="18" cy="18" r="15" class="sbr1" id="sbr1"/></svg>' + icn("clock") + '</span><b id="sbrt">0:00</b></span>');
   }
   sbrTick();
 }

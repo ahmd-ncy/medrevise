@@ -7384,3 +7384,14 @@ html.ap2.pdark .atgc .atgi { background-image: radial-gradient(ellipse 40% 7% at
 .wkov .wks p { opacity: 1 !important; font-weight: 600; }
 .wkov .wkk small, .wkov .wkfl span { color: rgba(255, 255, 255, .92) !important; }
 .wkov .wkgo { color: #111 !important; text-shadow: none; }
+/* chrono de session : pastille bien visible */
+.sb .sbr { width: auto; height: 36px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px 0 4px; margin: 0 4px 0 8px; border-radius: 99px; background: var(--card2); border: 1px solid var(--bd); }
+.sbri { position: relative; width: 28px; height: 28px; display: grid; place-items: center; }
+.sbri svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.sbri .ic { width: 14px; height: 14px; color: var(--pa); }
+.sb .sbr b { font: 800 14px var(--sf, Inter, sans-serif); font-variant-numeric: tabular-nums; color: var(--fg); }
+/* bouton d'aide « ? » lisible */
+html.ap2 .hq { color: var(--pa); border-color: currentColor; }
+html.ap2 .hq:hover, html.ap2 .hq:focus-visible { background: var(--pa); border-color: var(--pa); color: #fff !important; }
+.sbri > .ic { position: absolute; left: 7px; top: 7px; margin: 0; }
+html.ap2 .hq { display: inline-flex !important; align-items: center; justify-content: center; width: 22px !important; height: 22px !important; padding: 0 !important; line-height: 1 !important; text-align: center; text-indent: 0; }
