@@ -7398,3 +7398,5 @@ html.ap2 .hq { display: inline-flex !important; align-items: center; justify-con
 /* reflet de la souris plus doux */
 .vvg { background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .07), transparent 65%) !important; }
 html:not(.pdark) .vvg { background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .28), transparent 65%) !important; }
+.uimt { max-width: 40vw; }
+@media (max-width: 760px) { .uimt { font-size: 16px; } }

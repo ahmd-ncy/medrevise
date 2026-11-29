@@ -67,7 +67,19 @@ function uiScroll() {
     h1.style.transform = k > 0 ? "scale(" + (1 - k * 0.12).toFixed(3) + ")" : "";
     h1.style.opacity = k > 0 ? String(1 - k * 0.5) : "";
   }
-  hd.classList.toggle("uihdt", r.bottom < hb + 4);
+  const on = r.bottom < hb + 4;
+  if (on) {
+    // le titre ne doit jamais passer sous les boutons de l'en-tête
+    const mt = hd.querySelector(".uimt"),
+      act = hd.querySelector(".hact"),
+      tabs = innerWidth > 760 ? hd.querySelector(".tabs") : null;
+    if (mt && act) {
+      const lefts = [...act.children].map((c) => c.getBoundingClientRect()).filter((b) => b.width > 0).map((b) => b.left),
+        lim = Math.min(lefts.length ? Math.min(...lefts) : innerWidth, tabs ? tabs.getBoundingClientRect().left : 1e9);
+      mt.style.maxWidth = Math.max(60, lim - mt.getBoundingClientRect().left - 12) + "px";
+    }
+  }
+  hd.classList.toggle("uihdt", on);
 }
 addEventListener("scroll", () => requestAnimationFrame(() => (uiScroll(), uiCover())), { passive: true });
 
