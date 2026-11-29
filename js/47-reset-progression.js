@@ -20,7 +20,7 @@ function progReset() {
   Object.assign(S, { hist: [], days: [], se: 0, seb: 0, s15: 0, s15b: 0, ms: {}, fc: 0, err: [], jm: {}, cs: {}, tm: {}, act: {}, ec: {}, fsq: [], cf: {}, er: {}, rc: {}, atq: {}, glod: [] });
   // flamme : jours d'affilée, record et gels utilisés repartent de zéro
   S.gel = { has: 0, m: day().slice(0, 7), used: [] };
-  ["dd", "lc", "lcs", "bdg", "lvlv", "hlog"].forEach((k) => delete S[k]);
+  ["dd", "lc", "lcs", "bdg", "lvlv", "hlog", "dipl", "cw", "wkSeen"].forEach((k) => delete S[k]);
   // état de révision de chaque carte et de chaque QCM
   S.cards.forEach((c) => ["due", "fs", "box", "lap"].forEach((k) => delete c[k]));
   S.qcm.forEach((q) => delete q.due);
