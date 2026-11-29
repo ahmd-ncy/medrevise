@@ -76,7 +76,7 @@ function obSteps() {
     ["star", "Crée ta première UE", "Anatomie, Biochimie… avec sa couleur", S.mat.length > 0, "go('add');R={add:'mat'};render()"],
     ["file", "Ajoute un chapitre", "Le planning de la méthode des J part de là", S.chap.length > 0, "go('add');R={add:'chap'};render()"],
     ["book", "Ajoute un livret ou importe un dossier", "Ton cours, tes QCM et tes flashcards", S.courses.length + S.qcm.length + S.cards.length > 0, "go('add');R={add:'dossier'};render()"],
-    ["spark", "Choisis ton thème", "Couleurs, motif, barre de navigation", !!S.th && S.th != "bleu" || !!S.accx || !!S.obth, "S.obth=1;go('prof');R.ps='app';render();scrollTo(0,0)"],
+    ["spark", "Choisis ton thème", "Couleurs, motif, police", !!S.th && S.th != "bleu" || !!S.accx || !!S.obth, "S.obth=1;go('prof');R.ps='app';render();scrollTo(0,0)"],
   ];
 }
 function obCard() {

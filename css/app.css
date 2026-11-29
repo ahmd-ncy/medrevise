@@ -7436,3 +7436,16 @@ html.ap2.ap2.ap2.ap2 header.hsc:not(.atop) { box-shadow: none !important; border
 html.ap2 header :is(.hsr, .fch, .hadd:not(.on), .syb, .av) { background: color-mix(in srgb, var(--card) 55%, transparent) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -1px 0 rgba(0, 0, 0, .15), 0 6px 18px rgba(0, 0, 0, .18) !important; }
 html.ap2:not(.pdark) header :is(.hsr, .fch, .hadd:not(.on), .syb, .av) { box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(20, 30, 60, .08) !important; }
 @media (min-width: 761px) { html.ap2.ap2.ap2.ap2[data-nav] header .tabs { background: color-mix(in srgb, var(--card) 55%, transparent) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -1px 0 rgba(0, 0, 0, .15), 0 6px 18px rgba(0, 0, 0, .18) !important; } }
+/* Records */
+.rcd .prh b { display: inline-flex; align-items: center; gap: 8px; } .rcd .prh b .ic { width: 18px; height: 18px; color: #ffd60a; }
+.rcdl { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.rcdi { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 18px; background: color-mix(in srgb, var(--a) 9%, var(--card2)); border: 1px solid color-mix(in srgb, var(--a) 22%, transparent); }
+.rcdm { flex: none; position: relative; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, var(--a), var(--b)); box-shadow: 0 6px 16px color-mix(in srgb, var(--a) 40%, transparent), inset 0 2px 0 rgba(255, 255, 255, .35), inset 0 -3px 6px rgba(0, 0, 0, .18); }
+.rcdm::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--a) 35%, transparent); }
+.rcdm .ic { width: 24px; height: 24px; color: #fff; }
+.rcdt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rcdt small { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: color-mix(in srgb, var(--a) 70%, var(--fg)); }
+.rcdt b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: var(--fg); }
+.rcdt em { font-style: normal; font-size: 12.5px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rcdp { display: block; height: 5px; margin-top: 7px; border-radius: 3px; background: color-mix(in srgb, var(--fg) 10%, transparent); overflow: hidden; }
+.rcdp s { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--a), var(--b)); text-decoration: none; }
