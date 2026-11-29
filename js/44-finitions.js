@@ -276,9 +276,20 @@ function fxAppIcon() {
   document.querySelectorAll('link[rel~="icon"]').forEach((l) => l.getAttribute("href") != fav && l.setAttribute("href", fav));
   const lm = document.querySelector("header .logo .lm");
   if (lm) {
-    const img = lm.querySelector("img.lmi");
-    if (alt && (!img || img.getAttribute("src") != k)) lm.innerHTML = '<img class="lmi" src="' + k + '" alt="">';
-    else if (!alt && img) lm.innerHTML = typeof LOGO == "string" ? LOGO : "";
+    // l'icône choisie est posée en fond du carré du logo (pas d'image dedans : rien ne peut la décaler)
+    if (alt) {
+      if (lm.dataset.ic != k) {
+        lm.innerHTML = "";
+        lm.dataset.ic = k;
+      }
+      lm.style.setProperty("background", "url('" + k + "') center / cover no-repeat", "important");
+      lm.classList.add("lmc");
+    } else if (lm.dataset.ic) {
+      delete lm.dataset.ic;
+      lm.style.removeProperty("background");
+      lm.classList.remove("lmc");
+      lm.innerHTML = typeof LOGO == "string" ? LOGO : "";
+    }
   }
 }
 function fxAppIconPick() {

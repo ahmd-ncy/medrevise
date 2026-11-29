@@ -7404,3 +7404,4 @@ header .logo .lm .lmi { width: 100% !important; height: 100% !important; border-
 header .logo .lm:has(.lmi) { background: none !important; padding: 0 !important; overflow: hidden; }
 header .logo .lm:has(.lmi) { position: relative; }
 header .logo .lm .lmi { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-height: none !important; min-height: 0 !important; }
+header .logo .lm.lmc { padding: 0 !important; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
