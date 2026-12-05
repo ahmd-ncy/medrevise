@@ -1,4 +1,4 @@
-# Construit la version publiée de MedRevise. À lancer après chaque modification : python3 build.py
+# Construit la version publiée de MedRevise. À lancer après chaque modification : python3 build.py (sous Windows : python build.py)
 # - index.html : version publiée (un seul fichier JS et un seul CSS, compressés) ;
 # - dev.html   : version de développement (les modules un par un, non compressés) ;
 # - sw.js      : fonctionnement hors connexion, avec la liste des fichiers de la version.
@@ -10,8 +10,26 @@ TOOLS = os.environ.get("MR_TOOLS", "/home/claude/mr/node_modules/.bin")
 
 
 def tool(name):
-    p = os.path.join(TOOLS, name)
-    return p if os.path.exists(p) else shutil.which(name)
+    # cherché dans TOOLS, puis dans node_modules du projet, puis dans le PATH ;
+    # sous Windows, les outils installés par npm se lancent par leur version .cmd
+    names = ([name + ".cmd"] if os.name == "nt" else []) + [name]
+    for d in (TOOLS, os.path.join(R, "node_modules", ".bin")):
+        for n in names:
+            p = os.path.join(d, n)
+            if os.path.exists(p):
+                return p
+    return shutil.which(name)
+
+
+# lecture et écriture en UTF-8 avec des fins de ligne Unix, quel que soit le système
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def write(path, text):
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
 
 
 P = lambda *a: os.path.join(R, *a)
@@ -20,16 +38,16 @@ js = sorted(f for f in os.listdir(P("js")) if f.endswith(".js") and f != "00-ver
 # numéro de version : empreinte du code et des styles
 h = hashlib.sha1()
 for f in js:
-    h.update(open(P("js", f), "rb").read())
-h.update(open(P("css", "app.css"), "rb").read())
+    h.update(read(P("js", f)).encode("utf-8"))
+h.update(read(P("css", "app.css")).encode("utf-8"))
 APPV = h.hexdigest()[:7]
-open(P("js", "00-version.js"), "w").write(
+write(P("js", "00-version.js"),
     '// Généré par build.py : numéro de la version publiée.\nconst APPV = "%s";\n' % APPV
 )
 js = sorted(js + ["00-version.js"])
 
 # politique de sécurité du contenu
-cfg = open(P("js", "00-config.js")).read()
+cfg = read(P("js", "00-config.js"))
 sb = re.search(r'SB_URL = "([^"]+)"', cfg).group(1)
 csp = (
     "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
@@ -41,9 +59,9 @@ csp = (
 # fichiers compressés
 for old in glob.glob(P("app.*.min.js")) + glob.glob(P("css", "app.*.min.css")):
     os.remove(old)
-bundle = "\n;\n".join(open(P("js", f)).read() for f in js)
+bundle = "\n;\n".join(read(P("js", f)) for f in js)
 JSF, CSSF = "app.%s.min.js" % APPV, "css/app.%s.min.css" % APPV
-open(P("_bundle.js"), "w").write(bundle)
+write(P("_bundle.js"), bundle)
 subprocess.run([tool("terser"), P("_bundle.js"), "-c", "-m", "--comments", "false", "-o", P(JSF)], check=True)
 os.remove(P("_bundle.js"))
 subprocess.run([tool("esbuild"), P("css", "app.css"), "--minify", "--log-level=warning", "--outfile=" + P(CSSF)], check=True)
@@ -84,15 +102,15 @@ def page(css, scripts):
     )
 
 
-open(P("index.html"), "w").write(page(CSSF, [JSF]))
+write(P("index.html"), page(CSSF, [JSF]))
 # GitHub Pages sert 404.html pour toute adresse inconnue (/cours, /planning…) : l'app lit l'adresse et affiche la bonne page
-open(P("404.html"), "w").write(page(CSSF, [JSF]))
-open(P("dev.html"), "w").write(page("css/app.css", ["js/" + f for f in js]))
+write(P("404.html"), page(CSSF, [JSF]))
+write(P("dev.html"), page("css/app.css", ["js/" + f for f in js]))
 
 # service worker : fichiers gardés pour le hors connexion (pdf.js est mis en cache au premier usage)
 files = ["./", "index.html", "manifest.webmanifest", CSSF, JSF, "vendor/supabase.js"] + \
     ["fonts/" + f for f in sorted(os.listdir(P("fonts")))] + ["icons/" + f for f in sorted(os.listdir(P("icons")))]
-sw = open(P("sw.template.js")).read().replace("__VERSION__", APPV).replace(
+sw = read(P("sw.template.js")).replace("__VERSION__", APPV).replace(
     "__FILES__", ",\n  ".join('"%s"' % f for f in files))
-open(P("sw.js"), "w").write(sw)
+write(P("sw.js"), sw)
 print("version", APPV, "·", os.path.getsize(P(JSF)) // 1024, "Ko de JS,", os.path.getsize(P(CSSF)) // 1024, "Ko de CSS")
