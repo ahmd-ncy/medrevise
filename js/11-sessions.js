@@ -241,7 +241,7 @@ function tick() {
   }, 250);
 }
 function quit() {
-  ask("Quitter la session ? Ta progression sera perdue.", () => {
+  ask("Quitter la session ? Tes réponses déjà données sont enregistrées.", () => {
     clearInterval(IV);
     if (typeof MIX != "undefined") MIX = null;
     R = { f: R.f, n: R.n };

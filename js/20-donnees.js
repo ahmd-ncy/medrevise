@@ -30,7 +30,7 @@ async function dlFile(name, text, type) {
   return false;
 }
 function data() {
-  return '<h2>Données</h2><div class="c"><b>Importer un JSON</b><p class="m">Restaure une sauvegarde, ou importe des QCM et flashcards au format MedRevise (le prompt à donner à Claude est dans Ajouter → Importer JSON).</p><textarea id="ta" style="font:13px monospace"></textarea><div class="r"><input type="file" accept=".json" onchange="this.files[0].text().then(t=>$(\'ta\').value=t)"><button class="b p" onclick="imp($(\'ta\').value)">Importer</button></div><div id="msg" role="status"></div></div><div class="c"><b>Sauvegarde</b><p class="m">Contient tes UE, cours en texte, QCM, cartes et statistiques. Les PDF ne sont pas inclus. Une fois connecté (Profil → Compte), tout est sauvegardé automatiquement dans ton compte, PDF compris.</p><div class="r"><button class="b" onclick="exp()">Exporter tout</button><button class="b" onclick="resetDlg()">Réinitialiser</button></div></div>';
+  return '<h2>Données</h2><div class="c"><b>Importer un JSON</b><p class="m">Restaure une sauvegarde, ou importe des QCM et des flashcards au format MedRevise.</p><textarea id="ta" style="font:13px monospace"></textarea><div class="r"><input type="file" accept=".json" onchange="this.files[0].text().then(t=>$(\'ta\').value=t)"><button class="b p" onclick="imp($(\'ta\').value)">Importer</button></div><div id="msg" role="status"></div></div><div class="c"><b>Sauvegarde</b><p class="m">UE, cours, QCM, cartes et statistiques, sans les PDF. Ton compte, lui, sauvegarde tout, PDF compris.</p><div class="r"><button class="b" onclick="exp()">Exporter tout</button><button class="b" onclick="resetDlg()">Réinitialiser</button></div></div>';
 }
 async function exp() {
   const j = JSON.stringify(S),

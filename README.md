@@ -4,7 +4,7 @@ Application de révision pour la médecine (PASS/LAS) : livrets de cours et PDF,
 
 Elle s'installe sur l'écran d'accueil de l'iPhone et sur le bureau de l'ordinateur, fonctionne hors connexion, et synchronise les données (PDF compris) avec un compte Supabase.
 
-Adresse : https://ahmd-ncy.github.io/medrevise/
+Adresse : https://medrevise.fr
 
 ## Mise en route (une seule fois)
 

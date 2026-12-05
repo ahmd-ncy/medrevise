@@ -26,7 +26,8 @@ onkeydown = (e) => {
   syncInit();
   render();
   // Mise à jour automatique : quand une nouvelle version est publiée, elle s'installe et l'app se recharge.
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  // dev.html (modules un par un) : pas de service worker, pour voir chaque modification au rechargement
+  if ("serviceWorker" in navigator && !/dev\.html$/.test(location.pathname) && (location.protocol === "https:" || location.hostname === "localhost")) {
     const had = !!navigator.serviceWorker.controller;
     navigator.serviceWorker
       .register("sw.js", { updateViaCache: "none" })

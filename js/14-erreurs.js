@@ -210,7 +210,7 @@ function errs() {
           " » : " +
           CAUSE[er[0][0]][1] +
           "</p>"
-        : '<p class="m" style="margin-top:0">Après une erreur en entraînement, indique sa cause (je ne savais pas, confusion, piège, inattention) pour obtenir des conseils ici.</p>') +
+        : '<p class="m" style="margin-top:0">Indique la cause de tes erreurs en entraînement pour recevoir des conseils ici.</p>') +
       (() => {
         const l = [
           ["s", "Sûr(e)"],

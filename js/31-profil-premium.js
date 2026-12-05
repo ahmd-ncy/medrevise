@@ -53,7 +53,7 @@ function prRings() {
     done = o.filter(([t, n]) => OBJ[t].v(d) >= n).length;
   return (
     '<div class="prc prrw"><svg viewBox="0 0 128 128" class="prr" aria-hidden="true">' + rings + "</svg>" +
-    '<div class="prlg"><b>Aujourd’hui</b><small class="m">' + (done == o.length ? "Journée bouclée, bravo 🎉" : done + " objectif" + (done > 1 ? "s" : "") + " sur " + o.length) + "</small>" + leg + "</div></div>"
+    '<div class="prlg"><b>Aujourd’hui</b><small class="m">' + (done == o.length ? "Journée bouclée" : done + " objectif" + (done > 1 ? "s" : "") + " sur " + o.length) + "</small>" + leg + "</div></div>"
   );
 }
 
@@ -81,7 +81,7 @@ function prHeat() {
     cells.push('<i class="h' + lv + '" title="' + dShort(k) + " : " + v + ' réponse' + (v > 1 ? "s" : "") + '"></i>');
   }
   return (
-    '<div class="prc"><div class="prh"><b>Régularité</b><small class="m">' + active + " jour" + (active > 1 ? "s" : "") + " actifs · " + total + " réponses en 20 semaines</small></div>" +
+    '<div class="prc"><div class="prh"><b>Régularité</b><small class="m">' + active + (active > 1 ? " jours actifs" : " jour actif") + " · " + total + (total > 1 ? " réponses" : " réponse") + " en 20 semaines</small></div>" +
     '<div class="prheat">' + cells.join("") + '</div><div class="prhl"><small class="m">Moins</small><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><small class="m">Plus</small></div></div>'
   );
 }
@@ -143,7 +143,8 @@ const PR_GROUPS = [
   ["Application", ["reg", "app", "don"]],
   ["", ["aide", "admin"]],
 ];
-const PR_ICOL = { moi: "#0a84ff", compte: "#30b0c7", progres: "#bf5af2", cal: "#ff9f0a", reg: "#8e8e93", app: "#ff375f", don: "#30d158", aide: "#5e5ce6", admin: "#ff453a" };
+// palette réduite à 4 teintes (bleu, violet, orange, vert), gris pour les réglages et l'aide
+const PR_ICOL = { moi: "#0a84ff", compte: "#0a84ff", progres: "#bf5af2", cal: "#ff9f0a", reg: "#8e8e93", app: "#bf5af2", don: "#30d158", aide: "#8e8e93", admin: "#0a84ff" };
 function prSettings() {
   return (
     '<div class="prset">' +
@@ -165,7 +166,7 @@ function prSettings() {
         "</div>"
       );
     }).join("") +
-    '<div class="prsh">Hors connexion</div><div class="prsg"><button class="prsr" onclick="netSheet()"><span class="prsi" style="background:#30b0c7">' + icn("cloud") + '</span><span class="prst"><b>Disponible sans internet</b><small>Livrets, PDF et atlas enregistrés sur l’appareil</small></span><span class="prsc">›</span></button></div>' +
+    '<div class="prsh">Hors connexion</div><div class="prsg"><button class="prsr" onclick="netSheet()"><span class="prsi" style="background:#30d158">' + icn("cloud") + '</span><span class="prst"><b>Disponible sans internet</b><small>Livrets, PDF et atlas enregistrés sur l’appareil</small></span><span class="prsc">›</span></button></div>' +
     "</div>"
   );
 }
@@ -275,7 +276,7 @@ function prLevelCard() {
   const v = prLevel();
   return (
     '<div class="prlv"><div class="prlvb"><b>' + v.L + '</b><small>niveau</small></div><div class="prlvt"><span>' + esc(v.rank) + "</span>" +
-    '<div class="prlvbar"><i style="width:' + Math.round(v.p * 100) + '%"></i></div><small>' + v.xp.toLocaleString("fr-FR") + " points · encore " + v.left.toLocaleString("fr-FR") + " pour le niveau " + (v.L + 1) + "</small></div></div>"
+    '<div class="prlvbar"><i style="width:' + Math.round(v.p * 100) + '%"></i></div><small>' + v.xp.toLocaleString("fr-FR") + (v.xp > 1 ? " points" : " point") + " · encore " + v.left.toLocaleString("fr-FR") + " pour le niveau " + (v.L + 1) + "</small></div></div>"
   );
 }
 function prMastery() {

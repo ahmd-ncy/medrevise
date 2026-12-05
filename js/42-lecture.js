@@ -52,7 +52,7 @@ function ttsVoices() {
 function ttsPickVoice() {
   const vs = ttsVoices();
   if (!vs.length) return null;
-  if (S.ttsv) {
+  if (S && S.ttsv) {
     const v = vs.find((x) => x.name == S.ttsv);
     if (v) return v;
   }

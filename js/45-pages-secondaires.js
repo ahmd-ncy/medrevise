@@ -1,16 +1,17 @@
 // ===== Pages secondaires : en-tête soigné, retour, onglets d'ajout en tuiles =====
 const SP_INFO = {
-  add: ["plus", "#0a84ff", "Créer", "Ajouter du contenu", "Un QCM, une flashcard, un livret, ou tout un dossier importé d’un coup."],
-  gerer: ["edit", "#5e5ce6", "Organiser", "Gérer", "Renomme, déplace ou supprime tes UE, chapitres, QCM et cartes."],
-  reg: ["gear", "#8e8e93", "Profil", "Réglages", "Concours, objectifs, méthode des J, flashcards et barème."],
-  don: ["cloud", "#30b0c7", "Profil", "Données et sauvegarde", "Exporter, importer ou repartir de zéro. Ton compte sauvegarde tout automatiquement."],
+  add: ["plus", "#0a84ff", "Créer", "Ajouter du contenu", "QCM, flashcards, livrets ou dossier complet."],
+  gerer: ["edit", "#8e8e93", "Organiser", "Gérer", "Renomme, déplace ou supprime ton contenu."],
+  reg: ["gear", "#8e8e93", "Profil", "Réglages", "Concours, objectifs, flashcards et barème."],
+  don: ["cloud", "#30d158", "Profil", "Données et sauvegarde", "Exporter, importer ou repartir de zéro."],
   cal: ["cal", "#ff9f0a", "Profil", "Calendrier", "Ton historique de travail jour par jour."],
-  aide: ["bulb", "#ffd60a", "Profil", "Aide", "Comment marche chaque partie de MedRevise."],
-  compte: ["user", "#30d158", "Profil", "Compte", "Connexion, synchronisation entre tes appareils et sécurité."],
-  moi: ["edit", "#ff375f", "Profil", "Modifier le profil", "Ton prénom, ta photo, ta filière et ta fac."],
-  admin: ["user", "#bf5af2", "Administration", "Membres", "Invitations, membres et progression de chacun."],
+  aide: ["bulb", "#8e8e93", "Profil", "Aide", "Comment marche chaque partie de MedRevise."],
+  compte: ["user", "#0a84ff", "Profil", "Compte", "Connexion, synchronisation et sécurité."],
+  moi: ["edit", "#0a84ff", "Profil", "Modifier le profil", "Prénom, photo, filière et fac."],
+  admin: ["user", "#0a84ff", "Administration", "Membres", "Invitations, membres et progression."],
 };
-const SP_ADD_IC = { QCM: ["exam", "#bf5af2"], Flashcard: ["cards", "#ff9f0a"], "Import depuis Claude": ["spark", "#d97757"], "Importer un dossier": ["upload", "#30b0c7"], "Schéma à trous": ["image", "#30d158"], Livret: ["book", "#0a84ff"], Chapitre: ["file", "#5e5ce6"], UE: ["star", "#ff375f"], Gérer: ["edit", "#8e8e93"] };
+// palette réduite à 4 teintes (bleu : structure, violet : QCM, orange : mémorisation, vert : import), gris pour Gérer
+const SP_ADD_IC = { QCM: ["exam", "#bf5af2"], Flashcard: ["cards", "#ff9f0a"], "Import depuis Claude": ["spark", "#30d158"], "Importer un dossier": ["upload", "#30d158"], "Schéma à trous": ["image", "#ff9f0a"], Livret: ["book", "#0a84ff"], Chapitre: ["file", "#0a84ff"], UE: ["star", "#0a84ff"], Gérer: ["edit", "#8e8e93"] };
 function spEnhance() {
   const app = $("app");
   if (!app || R.run) return;

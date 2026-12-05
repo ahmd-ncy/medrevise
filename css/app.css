@@ -5453,7 +5453,8 @@ html[data-look="premium"] .qex { border: 0; }
 .pcdn { display: flex; align-items: center; gap: 14px; margin: 8px 0 4px; }
 .pcdn b { font-size: 72px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; font-variant-numeric: tabular-nums; }
 .pcdn span { font-size: 16px; font-weight: 600; line-height: 1.25; opacity: 0.9; }
-.pcd p { margin: 2px 0 12px; color: rgba(255, 255, 255, 0.8); text-transform: capitalize; }
+.pcd p { margin: 2px 0 12px; color: rgba(255, 255, 255, 0.8); }
+.pcd p::first-letter { text-transform: uppercase; }
 .pcd h1 { color: #fff; font-size: 30px; margin: 6px 0; }
 .pcdb { height: 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.18); overflow: hidden; margin-bottom: 6px; }
 .pcdb i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, #64d2ff, #fff); }
@@ -7516,3 +7517,90 @@ html.ap2:not(.pdark) header :is(.hsr, .fch, .hadd:not(.on), .syb, .av) { box-sha
 html[data-anim="off"] .rkem svg { animation: none !important; }
 .rkem { gap: 0; } .rkem i { flex: 1; min-width: 0; } .rkem svg { width: 100%; max-width: 20px; height: auto; aspect-ratio: 24 / 30; }
 .rkdial { width: 100px; height: 100px; margin-bottom: 26px; } .rkdial b { bottom: -24px; }
+
+/* ================= Finitions pro (déc. 2026) ================= */
+/* en-tête en verre : fond presque opaque (le site n'utilise aucun flou en direct, pour rester fluide),
+   le texte qui défile derrière ne se lit plus ; les reflets du verre sont gardés */
+html.ap2 header:not(.atop)::before {
+  background:
+    linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, .04) calc(30% + var(--gsy, 0px)), rgba(255, 255, 255, .09) calc(36% + var(--gsy, 0px)), transparent calc(46% + var(--gsy, 0px))),
+    linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 60%),
+    color-mix(in srgb, var(--bg) 93%, transparent); }
+html.ap2:not(.pdark) header:not(.atop)::before {
+  background:
+    linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, .3) calc(30% + var(--gsy, 0px)), rgba(255, 255, 255, .5) calc(36% + var(--gsy, 0px)), transparent calc(46% + var(--gsy, 0px))),
+    color-mix(in srgb, var(--bg) 93%, transparent); }
+/* pas de sous-titre de page sous le logo : l'onglet actif indique déjà la page */
+/* (le sous-titre de page sous le logo et la pastille de série de l en-tête sont retirés dans 05-rendu.js) */
+/* pastille « changer la photo » sur l'avatar */
+.phe { background: var(--ac) !important; color: #fff !important; border: 2px solid var(--card) !important; box-shadow: 0 2px 8px rgba(0, 0, 0, .3); }
+.phe .ic, .phe svg { display: block !important; width: 13px !important; height: 13px !important; color: #fff !important; stroke: #fff !important; opacity: 1 !important; }
+/* grille de stats du Profil : 5 tuiles sans trou (3 + 2) */
+.prkpi:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+.prkpi:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+.prkpi:has(> :nth-child(5):last-child) > :nth-child(n + 4) { grid-column: span 3; }
+/* tuile Flashcards de l'Accueil sur mobile : illustration plus petite, en haut à droite, le texte ne passe plus dessous */
+@media (max-width: 760px) { .hxc .hxcs { top: 12px !important; bottom: auto !important; right: 10px !important; width: 38px !important; height: 48px !important; } }
+/* lecteur : la barre d'outils reste dans l'écran sur mobile */
+.art .meta { min-width: 0; }
+.art .meta .fsz { flex-wrap: wrap; max-width: 100%; min-width: 0; row-gap: 6px; }
+@media (max-width: 420px) { .art .meta .fsz .ttsgo > span { display: none; } }
+/* les mots longs se coupent à la syllabe, jamais au milieu sans tiret */
+#app :is(h1, h2, h3, b) { overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
+/* zones de texte sans poignée de redimensionnement */
+textarea { resize: none; }
+/* sélecteur de fichier : bouton aux couleurs de l'app au lieu du gris du navigateur */
+input[type="file"] { font: 600 13px/1.4 inherit; color: var(--mut); max-width: 100%; }
+input[type="file"]::file-selector-button { font: 700 13.5px inherit; color: var(--fg); background: var(--card); border: 1px solid var(--bd); border-radius: 10px; padding: 8px 14px; margin-right: 10px; cursor: pointer; transition: background .2s; }
+input[type="file"]::file-selector-button:hover { background: color-mix(in srgb, var(--card) 80%, var(--fg) 20%); }
+/* listes déroulantes : même chevron partout, pas de flèche native */
+select { -webkit-appearance: none; appearance: none; padding-right: 34px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important; background-position: right 12px center !important; background-size: 14px !important; }
+/* accordéons : chevron discret à droite au lieu du triangle natif */
+details:not([class]) > summary { list-style: none; cursor: pointer; }
+details:not([class]) > summary::-webkit-details-marker { display: none; }
+details:not([class]) > summary::after { content: ""; float: right; width: 8px; height: 8px; margin: 6px 4px 0 10px; border-right: 2px solid var(--mut); border-bottom: 2px solid var(--mut); transform: rotate(45deg); transition: transform .2s; }
+details:not([class])[open] > summary::after { transform: rotate(-135deg); margin-top: 9px; }
+/* actions destructives : texte rouge discret, jamais le même style qu'une action normale */
+button.b:is([onclick^="del("], [onclick^="resetDlg("]) { color: #ff453a !important; background: color-mix(in srgb, #ff453a 10%, transparent) !important; border-color: color-mix(in srgb, #ff453a 28%, transparent) !important; }
+html:not(.pdark) button.b:is([onclick^="del("], [onclick^="resetDlg("]) { color: #d70015 !important; }
+/* séance de flashcards sur mobile : la carte occupe l'écran, les boutons de notation sont en bas, sous le pouce */
+@media (max-width: 760px) {
+  #app.in > .flip.fl2 .fc { min-height: max(320px, calc(100dvh - 270px - env(safe-area-inset-bottom))) !important; }
+  #app.in > .swhint { font-size: 12.5px; }
+}
+/* modes de QCM : trois cartes au même gabarit (fond sombre, liseré et icône de couleur), le mode choisi est cerclé */
+.qexm button { --mk: #30d158; background: var(--card) !important; color: var(--fg) !important; border: 1px solid var(--bd) !important; box-shadow: inset 4px 0 0 var(--mk) !important; }
+.qexm button:nth-child(2) { --mk: #bf5af2; }
+.qexm button:nth-child(3) { --mk: #ff9f0a; }
+.qexm button::before, .qexm button::after { background: none !important; }
+.qexm button :is(b, small) { color: inherit !important; text-shadow: none !important; }
+.qexm button small { color: var(--mut) !important; }
+.qexm button > .ic, .qexm button > svg { color: var(--mk) !important; opacity: .35 !important; }
+.qexm button.on { border-color: var(--mk) !important; box-shadow: inset 4px 0 0 var(--mk), 0 0 0 1px var(--mk) !important; }
+html:not(.pdark) .qexm button { background: #fff !important; }
+/* fin du lecteur : actions secondaires dans un menu « ⋯ » */
+details.more { margin-top: 12px; }
+details.more > summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; font: 700 14px/1.2 inherit; color: var(--mut); cursor: pointer; border: 1px solid transparent; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary span { font-size: 18px; line-height: 1; letter-spacing: .05em; }
+details.more > summary:hover, details.more[open] > summary { color: var(--fg); background: var(--card); border-color: var(--bd); }
+details.more .morem { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+#app details.more button.b[onclick^="del("] { color: #ff453a !important; background: color-mix(in srgb, #ff453a 10%, transparent) !important; border-color: color-mix(in srgb, #ff453a 28%, transparent) !important; margin-left: auto; }
+html:not(.pdark) #app details.more button.b[onclick^="del("] { color: #d70015 !important; }
+/* actions destructives ailleurs : même rouge discret, avec une spécificité suffisante */
+#app button.b:is([onclick^="del("], [onclick^="resetDlg("]) { color: #ff453a !important; background: color-mix(in srgb, #ff453a 10%, transparent) !important; border-color: color-mix(in srgb, #ff453a 28%, transparent) !important; }
+html:not(.pdark) #app button.b:is([onclick^="del("], [onclick^="resetDlg("]) { color: #d70015 !important; }
+/* barre « C'est parti » des réglages de séance : à la fin des réglages et plus fixée sur l'écran,
+   elle ne recouvre plus la grille des sujets et ne concurrence plus le bouton du haut */
+html.ap2 .cgo, .cgo { position: static !important; bottom: auto !important; margin-top: 18px; }
+/* bouton « Réviser · N cartes » sur une seule ligne */
+.fdkgo { white-space: nowrap; }
+/* pastille photo du Profil : rond plein accent, bien visible sur la bannière */
+.pcav .phe { width: 30px !important; height: 30px !important; right: 2px !important; bottom: 2px !important; background: var(--ac) !important; border: 2.5px solid #fff !important; box-shadow: 0 3px 10px rgba(0, 0, 0, .35) !important; }
+.pcav .phe .ic, .pcav .phe svg { width: 15px !important; height: 15px !important; }
+/* étiquettes des piles (Cours, Glossaire) : espacement réduit pour tenir sur la carte */
+.pbnc small { letter-spacing: .04em; }
+/* bouton Profil de l'en-tête allumé quand on est sur le Profil (comme « Ajouter ») */
+html.ap2 header .hact .av.on { background: var(--ac) !important; color: #fff !important; box-shadow: 0 6px 18px color-mix(in srgb, var(--ac) 40%, transparent) !important; }

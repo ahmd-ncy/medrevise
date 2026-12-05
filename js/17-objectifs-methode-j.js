@@ -569,7 +569,7 @@ function plan() {
         lst = gLast(g),
         miss = js0 ? g.q.filter((c) => !js0.at[c.id]).length : 0,
         chs = "<b>" + n + "</b> chapitre" + (n > 1 ? "s" : "");
-      if (!g.ex) return (ues ? "<b>" + ues + "</b> : " : "") + chs + " à commencer, au rythme de " + fr(P.nd) + " par jour (pas de date de concours).";
+      if (!g.ex) return (ues ? "<b>" + ues + "</b> : " : "") + chs + " à commencer, " + fr(P.nd) + " par jour.";
       if (g.dl <= 0) return "<b>" + ues + "</b> : dans la marge de révision avant le concours du " + dY(g.ex) + ", plus de nouveaux chapitres.";
       return (
         "<b>" + ues + "</b> : " + chs + " d’ici le concours du " + dY(g.ex) + ", environ <b>" + fr(g.rate * 7) + " par semaine</b>" +
@@ -585,7 +585,7 @@ function plan() {
   if (!S.chap.length) rythme = "Ajoute tes UE et tes chapitres pour construire ton planning.";
   else if (!q.length) rythme = "Tous tes chapitres sont commencés : il ne reste que les rappels.";
   else rythme = p.groups.map(gLine).join("<br>");
-  if (S.chap.length && !p.groups.some((g) => g.ex)) rythme += '<br><small class="m">Indique la date de ton concours (ci-dessous ou dans les réglages) pour que le rythme s’adapte tout seul.</small>';
+  if (S.chap.length && !p.groups.some((g) => g.ex)) rythme += '<br><small class="m">Ajoute la date de ton concours : le rythme s’adapte seul.</small>';
   const fin = !js0
     ? ""
     : js0.miss
@@ -594,7 +594,7 @@ function plan() {
   // date de concours par UE (S1, S2…)
   const ueDates =
     S.mat.length > 0
-      ? '<details class="c ued"' + (R.ued ? " open" : "") + ' ontoggle="R.ued=this.open"><summary><b>' + icn("cal") + " Dates de concours par UE</b> <small class=\"m\">si tes UE n’ont pas toutes le même concours (S1, S2…)</small></summary>" +
+      ? '<details class="c ued"' + (R.ued ? " open" : "") + ' ontoggle="R.ued=this.open"><summary><b>' + icn("cal") + " Dates de concours par UE</b> <small class=\"m\">S1, S2…</small></summary>" +
         '<div class="uedl">' +
         S.mat
           .map(

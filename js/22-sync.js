@@ -923,20 +923,20 @@ function gate() {
         ? '<p class="gsub">Bienvenue ! Crée ton compte avec le code que tu as reçu.</p>' +
           inp("syc", "Code d’invitation", "text", "off", "XXXX-XXXX", "shield", ' oninput="codeFmt(this)" style="text-transform:uppercase;letter-spacing:.12em;font-weight:700"') +
           inp("syn", "Prénom", "text", "given-name", "Ton prénom", "user", ' maxlength="40" autocapitalize="words"') +
-          inp("sye", "E-mail", "email", "email", "toi@exemple.fr", "cloud") +
+          inp("sye", "E-mail", "email", "email", "toi@exemple.fr", "mailok") +
           pwFields("syw") +
           '<button class="big gbtn" onclick="syLogin(1)">Créer mon compte</button><p class="gsw">Déjà un compte ? <button class="lnk" onclick="SY.gt=\'in\';render()">Connecte-toi</button></p>'
         : SY.gt == "fp"
           ? '<p class="gsub">Mot de passe oublié</p><p style="margin:.2em 0 .4em;font-size:14px">Entre l’adresse de ton compte : tu recevras un e-mail avec un lien pour choisir un nouveau mot de passe.</p>' +
-            inp("sye", "E-mail", "email", "email", "toi@exemple.fr", "cloud", ' onkeydown="if(event.key===\'Enter\')syForgot()"') +
+            inp("sye", "E-mail", "email", "email", "toi@exemple.fr", "mailok", ' onkeydown="if(event.key===\'Enter\')syForgot()"') +
             '<button class="big gbtn" id="fpb" onclick="syForgot()">Envoyer le lien</button><p class="gsw"><button class="lnk" onclick="SY.gt=\'in\';render()">← Retour à la connexion</button></p>'
         : '<p class="gsub">Content de te revoir.</p>' +
-          inp("sye", "E-mail", "email", "email", "toi@exemple.fr", "cloud") +
+          inp("sye", "E-mail", "email", "email", "toi@exemple.fr", "mailok") +
           '<label class="f">Mot de passe</label><div class="gi">' +
           icn("shield") +
           '<input type="password" id="syp" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')syLogin(0)"><button type="button" class="eye" onclick="pwEye(this)" aria-label="Afficher le mot de passe">' +
           icn("eye") +
-          '</button></div><button class="big gbtn" onclick="syLogin(0)">Se connecter</button><button class="lnk" style="display:block;margin:8px auto 0" onclick="SY.gt=\'fp\';render()">Mot de passe oublié ?</button><p class="gsw">Pas encore de compte ? <button class="lnk" onclick="SY.gt=\'up\';render()">Inscris-toi avec ton code d’invitation</button></p>')
+          '</button></div><button class="big gbtn" onclick="syLogin(0)">Se connecter</button><button class="lnk" style="display:block;margin:8px auto 0" onclick="SY.gt=\'fp\';render()">Mot de passe oublié ?</button>')
   else
     body = SY.roleErr
       ? '<p>Connexion internet nécessaire pour vérifier ton accès.</p><button class="big gbtn" onclick="syCheckMember()">Réessayer</button><button class="lnk" style="display:block;margin:6px auto 0" onclick="syOut()">Se déconnecter</button>'
@@ -958,7 +958,7 @@ function gate() {
     '</div><p class="gshl">Cours, QCM, flashcards, atlas 3D et un planning qui organise tes journées jusqu’au concours.</p></div>' +
     '<div class="gbg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><svg class="ecg" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 120 H380 L410 120 L430 60 L455 175 L480 25 L505 150 L525 120 H760 L785 120 L800 95 L815 120 H1200"/></svg></div><div class="gcol"><div class="glogo">' +
     LOGO +
-    '</div><h1 class="gtt">MedRevise</h1><p class="gtag">Ton outil de révision n°1</p><div class="gfeat"><span>Méthode des J</span><span>Flashcards intelligentes</span><span>QCM au barème de Nancy</span></div><div class="gcard">' +
+    '</div><h1 class="gtt">MedRevise</h1><p class="gtag">Révise la médecine, méthodiquement.</p><div class="gfeat"><span>Méthode des J</span><span>Flashcards intelligentes</span><span>QCM au barème de Nancy</span></div><div class="gcard">' +
     body +
     '<p id="sym" class="gmsg" role="status"></p></div><p class="gfoot">' +
     icn("shield") +

@@ -100,7 +100,7 @@ function flame() {
 }
 function go(t) {
   if (R.run)
-    return ask("Quitter la session en cours ? Ta progression sera perdue.", () => {
+    return ask("Quitter la session en cours ? Tes réponses déjà données sont enregistrées.", () => {
       clearInterval(IV);
       R = {};
       go(t);

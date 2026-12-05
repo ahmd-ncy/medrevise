@@ -42,5 +42,5 @@ const M = (id) => S.mat.find((m) => m.id === id) || (id === "atlas3d" ? { id: "a
 const svg =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="150"><rect width="420" height="150" fill="#e0f2f1"/><circle cx="110" cy="75" r="45" fill="#80cbc4" stroke="#00695c" stroke-width="3"/><text x="110" y="80" text-anchor="middle" font-size="14" fill="#004d40">Épaule</text><path d="M155 75H300" stroke="#00695c" stroke-width="3"/><text x="310" y="80" font-size="14" fill="#004d40">Bras</text><text x="210" y="140" text-anchor="middle" font-size="12" fill="#004d40">Schéma d\'exemple (fictif)</text></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="150" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-weight="600"><rect width="420" height="150" fill="#e0f2f1"/><circle cx="110" cy="75" r="45" fill="#80cbc4" stroke="#00695c" stroke-width="3"/><text x="110" y="80" text-anchor="middle" font-size="14" fill="#004d40">Épaule</text><path d="M155 75H300" stroke="#00695c" stroke-width="3"/><text x="310" y="80" font-size="14" fill="#004d40">Bras</text><text x="210" y="140" text-anchor="middle" font-size="12" fill="#004d40">Schéma d\'exemple (fictif)</text></svg>',
   );

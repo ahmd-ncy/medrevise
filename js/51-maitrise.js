@@ -125,7 +125,7 @@ function prHeat() {
     g += '<polygon class="rm' + lv + (k == day() ? " rmt" : "") + '" points="' + star(x, y, lv ? 5.2 + lv * 0.45 : 4.4) + '"><title>' + dShort(k) + " : " + v + " réponse" + (v > 1 ? "s" : "") + "</title></polygon>";
   }
   return (
-    '<div class="prc rmc"><div class="prh"><b>Mosaïque de l’année</b><small class="m">' + active + " jour" + (active > 1 ? "s" : "") + " actifs · " + total.toLocaleString("fr-FR") + " réponses en " + (weeks == 53 ? "un an" : "6 mois") + "</small></div>" +
+    '<div class="prc rmc"><div class="prh"><b>Mosaïque de l’année</b><small class="m">' + active + (active > 1 ? " jours actifs" : " jour actif") + " · " + total.toLocaleString("fr-FR") + (total > 1 ? " réponses" : " réponse") + " en " + (weeks == 53 ? "un an" : "6 mois") + "</small></div>" +
     '<div class="rmw"><svg viewBox="0 0 ' + weeks * cell + " " + (7 * cell + 16) + '" class="rms">' + months + g + "</svg></div>" +
     '<div class="prhl"><small class="m">Moins</small><svg viewBox="0 0 90 14" width="90" height="14">' + [0, 1, 2, 3, 4].map((l) => '<polygon class="rm' + l + '" points="' + star(9 + l * 18, 7, l ? 5.2 + l * 0.45 : 4.4) + '"/>').join("") + '</svg><small class="m">Plus</small></div></div>'
   );

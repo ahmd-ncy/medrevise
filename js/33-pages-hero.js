@@ -10,7 +10,7 @@ function pageHero(t) {
       '<div class="fdk"><div class="fdkt"><span class="fdkk">Flashcards ' + helpBtn("fsrs") + "</span>" +
       "<h1>" + (n ? pl(n, "carte", "cartes") + " pour aujourd’hui" : "Tout est révisé ✓") + "</h1>" +
       "<p>" + (n ? pl(ct.rev.length, "à revoir", "à revoir") + " · " + pl(ct.nw.length, "nouvelle", "nouvelles") + " · environ " + min + " min" : "Reviens demain, ou révise toutes les cartes d’un sujet ci-dessous.") + "</p>" +
-      (n ? '<button class="fdkgo" onclick="R.f=\'\';R.due=true;start(\'cards\')">' + icn("play") + " Réviser maintenant</button>" : "") +
+      (n ? '<button class="fdkgo" onclick="R.f=\'\';R.due=true;start(\'cards\',cardsToday(pick(\'cards\')).all)">' + icn("play") + " Réviser · " + pl(n, "carte", "cartes") + "</button>" : "") +
       '</div><div class="fdks" aria-hidden="true"><i></i><i></i><div class="fdkc"><small>Question</small><b>' + (n || "✓") + "</b><em>" + (n ? "à retourner" : "à jour") + "</em></div></div></div>"
     );
   }
@@ -25,7 +25,7 @@ function pageHero(t) {
       ];
     return (
       '<div class="qex"><div class="qexh"><div><span class="qexk">Épreuve de QCM</span><h1>' + (S.qcm.length ? pl(S.qcm.length, "question", "questions") + " à ta disposition" : "Aucun QCM pour l’instant") + "</h1>" +
-      "<p>" + (qd ? pl(qd, "question à revoir", "questions à revoir") + " aujourd’hui · " : "") + "moyenne " + String(st.moy).replace(".", ",") + "/20 sur " + st.n + " réponse" + (st.n > 1 ? "s" : "") + "</p></div>" +
+      "<p>" + (qd ? pl(qd, "question à revoir", "questions à revoir") + " aujourd’hui · " : "") + (st.n ? "moyenne " + String(st.moy).replace(".", ",") + "/20 sur " + st.n + " réponse" + (st.n > 1 ? "s" : "") : "Aucune réponse pour l’instant") + "</p></div>" +
       '<div class="qexs" title="Ta moyenne"><b>' + String(st.moy).replace(".", ",") + "</b><small>/20</small></div></div>" +
       '<div class="qexm">' +
       MO.map((x) => '<button class="' + (m == x[0] ? "on" : "") + '" onclick="cm(\'' + x[0] + "')\">" + icn(x[1]) + "<b>" + x[2] + "</b><small>" + x[3] + "</small></button>").join("") +
@@ -36,7 +36,7 @@ function pageHero(t) {
     const n = S.err.length;
     return (
       '<div class="enb"><div class="enbr" aria-hidden="true">' + "<i></i>".repeat(7) + '</div><div class="enbt"><span class="enbk">Mon carnet ' + helpBtn("err") + "</span><h1>Carnet d’erreurs</h1>" +
-      "<p>" + (n ? pl(n, "question ratée t’attend", "questions ratées t’attendent") + ". C’est là que tu gagnes le plus de points." : "Aucune erreur en attente : une question réussie sans faute sort du carnet.") + "</p></div>" +
+      "<p>" + (n ? pl(n, "question ratée à reprendre", "questions ratées à reprendre") : "Aucune erreur en attente.") + "</p></div>" +
       '<div class="enbn"><b>' + n + "</b><small>à corriger</small></div></div>"
     );
   }

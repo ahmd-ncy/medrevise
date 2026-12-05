@@ -67,7 +67,7 @@ function swMount() {
     true,
   );
   const hint = document.querySelector("#app .swhint");
-  if (!hint) fl.insertAdjacentHTML("afterend", '<p class="swhint">' + (matchMedia("(hover: none)").matches ? "Après la réponse : glisse à gauche pour « À revoir », à droite pour « Bien »" : "Après la réponse : fais glisser la carte, ou touches 1 à 4") + "</p>");
+  if (!hint) fl.insertAdjacentHTML("afterend", '<p class="swhint">' + (matchMedia("(hover: none)").matches ? "← À revoir · Bien →" : "Glisse la carte, ou touches 1 à 4") + "</p>");
 }
 if (typeof render == "function") {
   const _rsw = render;

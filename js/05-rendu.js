@@ -28,27 +28,14 @@ function render() {
       ["rev", "Réviser", "var(--c4)", "cards"],
       ...(typeof atlasOk == "function" && atlasOk() ? [["atlas", "Atlas", "var(--c3)", "atlas"]] : []),
       ["plan", "Planning", "var(--c2)", "cal"],
-    ],
-    pn =
-      {
-        prof: "Profil", data: "Données", veille: "Veille d’examen", conc: "Concours", glo: "Glossaire", syn: "Fiche de synthèse", atlas: "Atlas 3D",
-        cards: "Flashcards", qcm: "QCM", err: "Erreurs", add: "Ajouter",
-      }[tab] ||
-      (TB.find((t) => t[0] === tab) || [])[1] ||
-      "";
+    ];
   $("top").innerHTML =
     '<div class="bn0"><div class="hd"><button class="logo" onclick="go(\'home\')" aria-label="MedRevise, accueil"><span class="lm">' +
     LOGO +
-    "</span><span>MedRevise<small>" +
-    esc(pn) +
-    '</small></span></button>' +
+    "</span><span>MedRevise</span></button>" +
     '<span class="hact"><button class="hsr" onclick="srOpen()" aria-label="Rechercher" title="Rechercher (Ctrl + K)">' + icn("search") + '<span>Rechercher</span><kbd>Ctrl K</kbd></button>' +
     (typeof syBadge == "function" ? syBadge() : "") +
-    '<button class="fch" title="Jours d’affilée" onclick="helpShow(\'obj\')">' +
-    icn("flame") +
-    " " +
-    flame() +
-    '</button><button class="hadd' + (tab == "add" ? " on" : "") + '" onclick="go(\'add\')" aria-label="Ajouter du contenu" title="Ajouter du contenu">' + icn("plus") +
+    '<button class="hadd' + (tab == "add" ? " on" : "") + '" onclick="go(\'add\')" aria-label="Ajouter du contenu" title="Ajouter du contenu">' + icn("plus") +
     "<span>Ajouter</span></button>" +
     '<button class="av' +
     (tab == "prof" || tab == "data" ? " on" : "") +

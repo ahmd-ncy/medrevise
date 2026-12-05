@@ -138,6 +138,6 @@ function prLevelCard() {
     nx = PR_RANKS[Math.min(PR_RANKS.length - 1, Math.floor(v.L / 3))];
   return (
     '<div class="pglv"><span class="pglvr"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"/><circle cx="30" cy="30" r="25" fill="none" stroke="url(#pglg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C * (1 - v.p) + '" transform="rotate(-90 30 30)"/><defs><linearGradient id="pglg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff9f0a"/></linearGradient></defs></svg><b>' + v.L + "</b></span>" +
-    '<div class="pglvt"><small>Niveau ' + v.L + "</small><b>" + esc(v.rank) + "</b><em>" + v.xp.toLocaleString("fr-FR") + " points · encore " + v.left.toLocaleString("fr-FR") + " pour le niveau " + (v.L + 1) + (nx != v.rank ? " (" + esc(nx) + ")" : "") + "</em></div></div>"
+    '<div class="pglvt"><small>Niveau ' + v.L + "</small><b>" + esc(v.rank) + "</b><em>" + v.xp.toLocaleString("fr-FR") + (v.xp > 1 ? " points" : " point") + " · encore " + v.left.toLocaleString("fr-FR") + " pour le niveau " + (v.L + 1) + (nx != v.rank ? " (" + esc(nx) + ")" : "") + "</em></div></div>"
   );
 }

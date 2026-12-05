@@ -25,7 +25,7 @@ function homeV2() {
     (empty
       ? "Bienvenue ! Ajoute tes premiers cours pour que je prépare tes journées."
       : all
-        ? "Journée bouclée, ta flamme est sauvée 🎉"
+        ? "Journée bouclée, ta flamme est sauvée"
         : d.o.length
           ? "Encore " + (d.o.length - nd) + " objectif" + (d.o.length - nd > 1 ? "s" : "") + " pour garder ta flamme."
           : "Rien d’obligatoire aujourd’hui.") +

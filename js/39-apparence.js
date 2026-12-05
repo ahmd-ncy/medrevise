@@ -122,7 +122,7 @@ function appearance() {
     row = (ic, col, t, sub, ctl) => '<div class="aprw"><span class="aprwi" style="background:' + col + '">' + icn(ic) + '</span><div class="aprwt"><b>' + t + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + "</div>" + ctl + "</div>",
     accs = ["", "#0a84ff", "#2e9d6a", "#0fa3b1", "#8b5cf6", "#e0457b", "#c27a2c", "#ff9f0a", "#ff453a"];
   return (
-    '<div class="aphero"><div><span>Apparence</span><h3>' + esc(thCur()[1]) + "</h3><p>Un thème choisit la couleur d’accent et la teinte du fond. Tout le site s’accorde : surfaces, en-têtes, halos et motif.</p></div>" +
+    '<div class="aphero"><div><span>Thème actif</span><h3>' + esc(thCur()[1]) + "</h3><p>Accent et fond, accordés sur tout le site.</p></div>" +
     '<div class="apheroi"><i></i><i></i><i></i></div></div>' +
     '<h3 class="libh">Thème</h3><div class="apthg">' + THM.map(thPrev).join("") + "</div>" +
     '<h3 class="libh">Réglages</h3><div class="cgrp">' +

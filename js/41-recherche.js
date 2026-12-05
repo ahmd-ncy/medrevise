@@ -18,7 +18,7 @@ function srOpen() {
     o.onclick = (e) => e.target === o && srClose();
     o.innerHTML =
       '<div class="srb" role="dialog" aria-label="Recherche"><div class="srh">' + icn("search") +
-      '<input id="srq" type="search" placeholder="Chercher dans tes cours, QCM, cartes, glossaire, atlas…" autocomplete="off"><kbd class="srk">Échap</kbd></div><div class="srf" id="srf"></div><div class="srr" id="srr"></div></div>';
+      '<input id="srq" type="search" placeholder="Rechercher dans MedRevise…" autocomplete="off"><kbd class="srk">Échap</kbd></div><div class="srf" id="srf"></div><div class="srr" id="srr"></div></div>';
     document.body.appendChild(o);
     const i = $("srq");
     i.value = SR.q;
@@ -43,8 +43,10 @@ function srOpen() {
     };
   }
   document.body.classList.add("srlock");
+  // focus tout de suite (dans le geste de l'utilisateur, sinon le clavier ne s'ouvre pas sur iPhone
+  // et les premières lettres tapées sont perdues), puis affichage des résultats
+  $("srq").focus();
   srPaint();
-  setTimeout(() => $("srq") && $("srq").focus(), 30);
 }
 function srClose() {
   const o = $("srov");

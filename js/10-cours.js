@@ -1,7 +1,7 @@
 function list() {
   return (
     (typeof coursHero == "function" ? coursHero() : '<h2 class="ti">Cours</h2>' + (typeof offBar == "function" ? offBar() : "")) +
-    '<div class="libs"><input type="text" placeholder="Rechercher dans les titres, les textes et les PDF…" aria-label="Rechercher" value="' +
+    '<div class="libs"><input type="text" placeholder="Rechercher un livret…" aria-label="Rechercher" value="' +
     esc(R.sq || "") +
     '" oninput="R.sq=this.value;$(\'lst\').innerHTML=lst();pdfSearchSoon()"></div><div id="lst">' +
     lst() +
@@ -239,7 +239,8 @@ function course() {
         c.id +
         "')\">Retirer</button></span></div>"
       : fDrop({ accept: "application/pdf,.pdf", icon: "file", t: "Ajouter le PDF du livret", s: "Il s’affichera ici, page par page", on: "addPdf(this,\'" + c.id + "\')" })) +
-    '<div class="r"><label class="b" style="cursor:pointer">' +
+    // actions secondaires du livret rangées dans un menu « ⋯ », la suppression à part en rouge
+    '<details class="more"><summary aria-label="Plus d’actions sur ce livret"><span aria-hidden="true">⋯</span> Plus d’actions</summary><div class="morem"><label class="b" style="cursor:pointer">' +
     icn("image") +
     ' Ajouter un schéma<input type="file" accept="image/*" hidden onchange="shrink(this,u=>{(S.courses.find(x=>x.id===\'' +
     c.id +
@@ -248,7 +249,7 @@ function course() {
     c.id +
     "')\">Modifier</button><button class=\"b\" onclick=\"del('courses','" +
     c.id +
-    "')\">Supprimer</button></div></div></article>"
+    "')\">Supprimer</button></div></details></div></article>"
   );
 }
 function shrink(inp, cb, mx) {
