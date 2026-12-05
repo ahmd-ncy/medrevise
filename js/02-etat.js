@@ -7,6 +7,14 @@ const uid = () => Math.random().toString(36).slice(2, 9),
   v = (id) => $(id).value.trim();
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// typographie médicale à l'affichage : ions en exposant, vrai signe moins, espace fine avant ? ! ; :
+const SUP = { "+": "⁺", "-": "⁻", 2: "²", 3: "³" };
+const mt = (s) =>
+  esc(s)
+    .replace(/\b(Na|K|Cl|Ca|Mg|Fe|Zn|Cu|H|HCO3|Li)(2|3)?([+-])(?![\w+-])/g, (m, a, n, g) => a + (n ? SUP[n] : "") + SUP[g])
+    .replace(/(^|[\s([=:])-(?=\d)/g, "$1−")
+    .replace(/ ([?!;:])(?=\s|$)/g, " $1")
+    .replace(/(\w)'(?=\w)/g, "$1\u2019");
 const im = (s) => (s && /^data:image\//.test(s) ? '<img src="' + esc(s) + '" alt="Schéma">' : "");
 const day = (o = 0) => {
   const d = new Date();

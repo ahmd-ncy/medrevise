@@ -69,14 +69,18 @@ function homeV2() {
         .join("") +
       "</div></div>"
     : "";
-  // révision du jour
+  // séance du jour (« Ce soir » après 18 h) : tout s'enchaîne en un geste, un seul bilan à la fin
   const mixN = mix.reduce((t, s) => t + s.n, 0),
-    mixMin = Math.max(5, Math.round(mix.reduce((t, s) => t + s.n * (s.k == "cards" ? 0.25 : s.k == "qcm" ? 1.2 : 0.4), 0))),
-    mixW = mixN
-      ? '<button class="hwm hw2"' + st() + ' onclick="mixStart()"><span class="hwmk">Révision du jour · ' + mixMin + " min</span><b>" +
-        mix.map((s) => s.n + " " + { cards: "flashcard" + (s.n > 1 ? "s" : ""), qcm: "QCM", atlas: "question" + (s.n > 1 ? "s" : "") + " 3D" }[s.k]).join(" · ") +
-        "</b><small>" + mixN + " éléments enchaînés, sans rien choisir</small><span class=\"hwplay\">" + icn("play") + "</span></button>"
-      : '<div class="hwm hw2 done"' + st() + '><span class="hwmk">Révision du jour</span><b>Tout est à jour ✓</b><small>Rien à revoir pour l’instant. Profites-en pour avancer un chapitre.</small></div>';
+    sd = soirH() && typeof soirOk == "function" && soirOk() ? S.soirD : null,
+    sdq = sd && sd.res.find((r) => r.k == "qcm"),
+    sdc = sd && sd.res.find((r) => r.k == "cards"),
+    mixW = sd
+      ? '<button class="hwm hw2 soirw done"' + st() + ' onclick="soirAgain()"><span class="hwmk">' + icn("check") + " Fait · " + sd.min + " min</span><b>Séance terminée</b><small>" +
+        [sdc ? sdc.ok + "/" + sdc.n + " cartes" : "", sdq ? String(sdq.s).replace(".", ",") + "/20 en QCM" : ""].filter(Boolean).join(" · ") + "</small></button>"
+      : mixN
+      ? '<button class="hwm hw2' + (soirH() ? " soirw" : "") + '"' + st() + ' onclick="mixStart()"><span class="hwmk">' + (soirH() ? "Ce soir" : "Séance du jour") + " · " + mixMin(mix) + " min</span><b>" +
+        mixLab(mix) + "</b><small>Tout s’enchaîne, un seul bilan</small><span class=\"hwplay\">" + icn("play") + "</span></button>"
+      : '<div class="hwm hw2 done"' + st() + '><span class="hwmk">' + (soirH() ? "Ce soir" : "Séance du jour") + "</span><b>Tout est à jour</b><small>Profites-en pour avancer un chapitre.</small></div>";
   const small = (n, l, ic, fn, k) =>
     '<button class="hws"' + st("--k:" + k) + ' onclick="' + fn + '"' + (n ? "" : " disabled") + '><span class="hwsi">' + icn(ic) + "</span><b>" + n + "</b><small>" + l + "</small></button>";
   // quatre tuiles, chacune avec son propre dessin
@@ -97,8 +101,11 @@ function homeV2() {
       "</span><span class=\"hwrt\"><span class=\"hwmk\">Reprendre la lecture</span><b>" + esc(lc.titre) + "</b><small>" + esc(mof(lc).nom || "") + (CH(lc.ch) ? " · " + esc(CH(lc.ch).titre) : "") + "</small></span><span class=\"hwgo\">" + icn("play") + "</span></button>"
     : "";
   return (
-    '<div class="hw">' + top + acc +
-    '<div class="hwg">' + mixW + ringW + tiles + resume + "</div>" +
+    '<div class="hw">' + top +
+    // le soir, la séance en un geste passe avant le bilan de la journée
+    (mixW && soirH() && (mixN || sd)
+      ? acc + '<div class="hwg hwg1">' + mixW + "</div>" + '<div class="hwg">' + ringW + tiles + resume + "</div>"
+      : acc + '<div class="hwg">' + mixW + ringW + tiles + resume + "</div>") +
     (D
       ? '<div class="hwsec"><h3>Au programme aujourd’hui ' + helpBtn("j") + '</h3><button class="lnk" onclick="go(\'plan\')">Planning ›</button></div><div class="c hwplan">' + jToday() +
         '<small class="m">≈ ' + fmtM(D.min) + " de chapitres prévus sur " + fmtM(P.cap) + " disponibles</small></div>" +

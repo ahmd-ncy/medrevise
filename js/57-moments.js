@@ -1,3 +1,9 @@
+// objectifs du jour faits / prévus (aujourd'hui seulement ; « – » s'il n'y en a pas)
+const objTxt = () => {
+  const d = dd(),
+    o = d.o.slice(0, 3);
+  return o.length ? o.filter(([t, n]) => OBJ[t].v(d) >= n).length + "/" + o.length : "–";
+};
 // ===== Accueil selon le moment · page qui se tourne (PDF) · atlas en vitrine =====
 function momCard() {
   if (S.mom === 0 || !S.chap.length) return "";
@@ -27,8 +33,8 @@ function momCard() {
       dn = (S.days || []).includes(d0),
       nx = T ? T.neu.length + T.rev.length : 0;
     return (
-      '<div class="mom momsoir"><div class="momh"><span class="momk">' + icn("star") + " Ce soir</span><h2>" + (dn ? "Journée bouclée" : tm || an ? "Le bilan de ta journée" : "Pas encore travaillé aujourd’hui") + "</h2></div>" +
-      '<div class="momk3"><div><b>' + fmtH(tm) + "</b><small>de travail</small></div><div><b>" + an + "</b><small>réponses</small></div><div><b>" + (dn ? "✓" : "–") + "</b><small>objectifs</small></div></div>" +
+      '<div class="mom momsoir"><div class="momh"><span class="momk">' + icn("star") + " Ta journée</span><h2>" + (dn ? "Journée bouclée" : tm || an ? "Le bilan de ta journée" : "Pas encore travaillé aujourd’hui") + "</h2></div>" +
+      '<div class="momk3"><div><b>' + fmtH(tm) + "</b><small>de travail</small></div><div><b>" + an + "</b><small>réponses</small></div><div><b>" + objTxt() + "</b><small>objectifs</small></div></div>" +
       (T ? '<div class="momt"><small>Demain</small>' + (nx ? T.neu.map((r) => it(r, "neu")).concat(T.rev.map((r) => it(r, "rev"))).slice(0, 3).join("") + (nx > 3 ? '<p class="m">et ' + (nx - 3) + " autre" + (nx - 3 > 1 ? "s" : "") + "</p>" : "") : '<p class="m">Rien de prévu : profite pour avancer un chapitre.</p>') + "</div>" : "") +
       "</div>"
     );
@@ -64,7 +70,7 @@ if (typeof render == "function") {
     try {
       if (tab == "home" && !R.run && !document.querySelector(".mom")) {
         const c = momCard(),
-          a = document.querySelector("#app .obc") || document.querySelector("#app .wkcard") || document.querySelector("#app .hwtop");
+          a = document.querySelector("#app .hwg1") || document.querySelector("#app .obc") || document.querySelector("#app .wkcard") || document.querySelector("#app .hwtop");
         if (c && a) a.insertAdjacentHTML("afterend", c);
       }
     } catch (e) {}

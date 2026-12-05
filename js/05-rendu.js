@@ -1,5 +1,8 @@
 function render() {
   document.body.dataset.t = tab;
+  // après 21 h, les cartes passent en papier sombre pour ne pas éblouir
+  const hh = new Date().getHours();
+  document.documentElement.classList.toggle("nuit", hh >= 21 || hh < 5);
   applyLook();
   // accès sur invitation : écran de connexion tant qu'il n'y a pas de compte membre
   if (typeof syGate == "function" && syGate()) {

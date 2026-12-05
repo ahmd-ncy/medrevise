@@ -23,7 +23,7 @@ function qcm() {
         } else cl = " no";
       }
       return (
-        '<label class="qzo' + cl + '" style="--d:' + j + '"><input type="checkbox" ' + (on ? "checked " : "") + (R.v ? "disabled " : "") + 'onchange="tog(' + j + ')"><i class="qzl">' + esc(p.l) + "</i><span>" + esc(p.t) + "</span>" +
+        '<label class="qzo' + cl + '" style="--d:' + j + '"><input type="checkbox" ' + (on ? "checked " : "") + (R.v ? "disabled " : "") + 'onchange="tog(' + j + ')"><i class="qzl">' + esc(p.l) + "</i><span>" + mt(p.t) + "</span>" +
         (R.v ? '<em class="qzs">' + (lab ? "<small>" + lab + "</small>" : "") + ic + "</em>" : '<em class="qzc" aria-hidden="true"></em>') +
         "</label>"
       );
@@ -35,7 +35,7 @@ function qcm() {
         (st == "nv" ? "Correction non vérifiée" : st == "good" ? "Bravo, tout juste" : st == "part" ? "Presque" : "Raté, regarde la correction") +
         "</b><small>" + (st == "nv" ? "Les bonnes réponses ne sont pas encore connues" : '<span class="qzpts" data-v="' + (R.pt || 0) + '">' + pf(R.pt || 0) + "</span> point" + ((R.pt || 0) > 1 ? "s" : "") + " sur 1") + "</small></div></div>" +
         (R.fsu ? '<p class="qzfs">' + icn("alert") + " <b>Faux sûr :</b> tu étais sûr(e) de toi. Notion à revoir en priorité.</p>" : "") +
-        (q.expl ? '<p class="qzx">' + esc(q.expl) + "</p>" : "") +
+        (q.expl ? '<p class="qzx">' + mt(q.expl) + "</p>" : "") +
         '<div class="qzt">' + srcBtn(q) + '<button class="b aib" onclick="aiQcm()">Expliquer avec l’IA</button>' + aiTag(q) + "</div></div>"
       : "";
   const bar =
@@ -52,7 +52,7 @@ function qcm() {
     sbar() +
     '<div class="qz' + (R.v ? " qzv" : "") + '" style="--sc:' + m.couleur + '">' +
     '<div class="qzh"><span class="qzue">' + ICO(m) + " " + esc(m.nom) + '</span><span class="qzch">' + esc(CH(q.ch).titre) + "</span>" + (q.ai ? '<span class="qzai">IA, non vérifié</span>' : "") + "</div>" +
-    '<h2 class="qzq">' + esc(q.enonce) + "</h2>" +
+    '<h2 class="qzq">' + mt(q.enonce) + "</h2>" +
     (R.v ? "" : '<p class="qzi">Coche toutes les propositions exactes (une ou plusieurs). Raccourcis : touches A à ' + esc(q.props[q.props.length - 1].l) + ".</p>") +
     im(q.img) +
     '<div class="qzp">' + pr + "</div></div>" +

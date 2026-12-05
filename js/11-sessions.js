@@ -251,7 +251,7 @@ function quit() {
 const sbar = () =>
   '<div class="sb"><button class="x" aria-label="Quitter" onclick="quit()">✕</button><div class="pg"><i style="width:' +
   (R.i / R.q.length) * 100 +
-  '%"></i></div><b>' +
+  '%"></i></div><b' + (typeof MIX != "undefined" && MIX && MIX.live ? ' class="sbm' + (MIX.i && !R.i ? " sbnew" : "") + '">' + (R.k == "qcm" ? "QCM" : "Cartes") + " · " : ">") +
   (R.i + 1) +
   "/" +
   R.q.length +
@@ -307,10 +307,10 @@ function card() {
     sbar() +
     '<div class="flip fl2' + (R.v ? " on" : "") + '" style="--sc:' + m.couleur + '" role="button" tabindex="0" aria-label="Retourner la carte" onclick="flip()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();flip()}"><div class="fi">' +
     '<div class="fc fcq"><div class="xfh"><span class="xft">' + icn("cards") + " Question</span><span class=\"xfs\">" + ICO(m) + " " + ue + "</span></div>" +
-    '<div class="xfb"><div class="fq">' + esc(c.recto) + "</div>" + im(c.img) + "</div>" +
+    '<div class="xfb"><div class="fq">' + mt(c.recto) + "</div>" + im(c.img) + "</div>" +
     '<div class="xff"><small>' + chp + '</small><span class="xfh2">' + icn("flip") + " Touche pour voir la réponse</span></div></div>" +
     '<div class="fc back fca"><div class="xfh"><span class="xft">' + icn("bulb") + " Réponse</span><span class=\"xfs\">" + ICO(m) + " " + ue + "</span></div>" +
-    '<div class="xfb"><p class="xfr">' + esc(c.recto) + '</p><div class="fq">' + esc(c.verso) + "</div></div>" +
+    '<div class="xfb"><p class="xfr">' + mt(c.recto) + '</p><div class="fq">' + mt(c.verso) + "</div></div>" +
     '<div class="xff"><small>' + chp + '</small><span class="xfh2">Comment c’était ?</span></div></div>' +
     "</div></div>" +
     (R.seen ? rateBtns(c, "") : '<button class="fshow" onclick="flip()">' + icn("eye") + " Afficher la réponse <kbd>Espace</kbd></button>") +
@@ -607,13 +607,20 @@ function vfn() {
 }
 function fin() {
   clearInterval(IV);
-  const n = R.q.length,
-    q = R.k == "qcm",
+  const q = R.k == "qcm",
+    // flashcards : une carte oubliée revient en fin de séance ; on compte les cartes distinctes et leur PREMIER essai
+    last = new Map([...(R.cg || [])].reverse().map((x) => [x.c.id, x])),
+    n = q ? R.q.length : last.size || R.q.length,
+    known = q ? 0 : [...last.values()].filter((x) => x.g > 1).length,
     s = +((R.s / n) * 20).toFixed(1),
     ex = R.mode == "exam";
+  if (!q) {
+    R.s = known;
+    if (typeof LASTC != "undefined") LASTC = { k: "cards", n, ok: known, s: null, t0: R.t0 };
+  }
   const sc20 = q ? s : (R.s / n) * 20,
     dur = Math.max(1, Math.round((Date.now() - (R.t0 || Date.now())) / 1000)),
-    miss = q ? R.ans.filter((x) => !x.g).map((x) => x.q) : (R.cg || []).filter((x) => x.g === 1 && !x.c.rq).map((x) => x.c),
+    miss = q ? R.ans.filter((x) => !x.g).map((x) => x.q) : [...last.values()].filter((x) => x.g === 1).map((x) => x.c),
     col = sc20 >= 15 ? "#30d158" : sc20 >= 10 ? "#0a84ff" : "#ff9f0a",
     C = 2 * Math.PI * 52,
     mm = (t) => (t >= 60 ? Math.floor(t / 60) + " min " + String(t % 60).padStart(2, "0") : t + " s");
@@ -644,6 +651,7 @@ function fin() {
       : '<p class="rcpok">' + icn("check") + " Aucune erreur, rien à retravailler.</p>") +
     '<div class="rcpb">' +
     (miss.length ? "<button class=\"big\" onclick=\"start('" + (q ? "qcm" : "cards") + "',MR_MISS)\">" + icn("play") + (q ? " Refaire mes erreurs" : " Revoir les cartes oubliées") + "</button>" : "") +
+    (!q && typeof mixQcm == "function" && mixQcm().length ? "<button class=\"big\" onclick=\"qcmChain()\">" + icn("play") + " Enchaîner · " + mixQcm().length + " QCM</button>" : "") +
     "<button class=\"b\" onclick=\"R={f:R.f,n:R.n};render();scrollTo(0,0)\">Nouvelle session</button><button class=\"b\" onclick=\"go('home')\">Accueil</button></div>";
   if (q) {
     S.hist.push(Object.assign({ d: day(), t: Date.now(), s, n }, ex ? { ex: 1, f: R.f || "" } : {}));
@@ -693,6 +701,11 @@ function fin() {
   if (dd().cel === 1) {
     h += "<p>" + icn("flame") + " Journée bouclée : " + flame() + " jour(s) d’affilée</p>";
     dd().cel = 2;
+  }
+  // séance enchaînée (Ce soir) : pas de bilan intermédiaire, l'étape suivante démarre aussitôt
+  if (typeof mixAfter == "function" && mixAfter({ k: q ? "qcm" : "cards", n, ok: q ? R.ans.filter((x) => x.g).length : known, s: q ? s : null })) {
+    save();
+    return;
   }
   if (typeof mixNext == "function") h += mixNext();
   save();

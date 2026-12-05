@@ -70,6 +70,7 @@ if (!document.querySelector(".skipl")) {
   };
   document.body.prepend(a);
 }
+let OBO = 0; // liste « Bien démarrer » dépliée à la main
 // ---- bien démarrer : liste d'étapes pour un nouveau membre, sur l'accueil ----
 function obSteps() {
   return [
@@ -85,9 +86,13 @@ function obCard() {
   const st = obSteps(),
     done = st.filter((s) => s[3]).length;
   if (done == st.length) return "";
+  // journée bouclée le soir : rien d'autre que ce qui sert à 22 h
+  if (typeof soirH == "function" && soirH() && (S.days || []).includes(day())) return "";
+  // le soir, la liste est repliée sur une ligne pour laisser la place à la séance ; un toucher la déplie
+  const fold = typeof soirH == "function" && soirH() && !OBO;
   return (
-    '<div class="obc"><div class="obch"><div><small>Bien démarrer</small><b>' + (done ? done + " étape" + (done > 1 ? "s" : "") + " sur " + st.length : "Prépare ton espace en 5 étapes") + '</b></div><span class="obr" style="--p:' + Math.round((done / st.length) * 100) + '"><i>' + done + "/" + st.length + '</i></span><button class="netx" onclick="S.obx=1;save();render()" aria-label="Masquer">✕</button></div>' +
-    st.map((s, i) => '<button class="obs' + (s[3] ? " ok" : "") + '" onclick="' + s[4] + '"><span>' + (s[3] ? icn("check") : icn(s[0])) + "</span><div><b>" + s[1] + "</b><small>" + s[2] + "</small></div>" + (s[3] ? "" : icn("chev")) + "</button>").join("") +
+    '<div class="obc' + (fold ? " obf" : "") + '"><div class="obch"' + (fold ? ' role="button" tabindex="0" onclick="OBO=1;render()"' : "") + '><div><small>Bien démarrer</small><b>' + (done ? done + " étape" + (done > 1 ? "s" : "") + " sur " + st.length : "Prépare ton espace en 5 étapes") + '</b></div><span class="obr" style="--p:' + Math.round((done / st.length) * 100) + '"><i>' + done + "/" + st.length + '</i></span><button class="netx" onclick="event.stopPropagation();S.obx=1;save();render()" aria-label="Masquer">✕</button></div>' +
+    (fold ? "" : st.map((s, i) => '<button class="obs' + (s[3] ? " ok" : "") + '" onclick="' + s[4] + '"><span>' + (s[3] ? icn("check") : icn(s[0])) + "</span><div><b>" + s[1] + "</b><small>" + s[2] + "</small></div>" + (s[3] ? "" : icn("chev")) + "</button>").join("")) +
     "</div>"
   );
 }

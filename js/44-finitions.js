@@ -81,6 +81,8 @@ function fxOverlay(cls, html, ms) {
 const FX_FLAME =
   '<svg viewBox="0 0 64 80" class="fxfl"><defs><linearGradient id="fxg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--fl1)"/><stop offset="1" stop-color="var(--fl2)"/></linearGradient></defs><path class="fxfo" d="M32 4c4 14 18 22 18 42a18 18 0 0 1-36 0c0-10 5-16 9-22 1 6 4 9 7 10-2-12 0-22 2-30z" fill="url(#fxg1)"/><path class="fxfi" d="M32 40c3 6 9 9 9 17a9 9 0 0 1-18 0c0-5 3-8 5-11 1 3 2 4 4 5-1-4-1-8 0-11z" fill="#fff8e1" opacity=".9"/></svg>';
 function fxDay() {
+  // le soir, l'écran « Bonne nuit » montre déjà la flamme : pas de seconde fenêtre
+  if ((typeof MIX != "undefined" && MIX) || $("soir")) return;
   const n = flame();
   fxOverlay(
     "fxday",
@@ -95,12 +97,15 @@ function fxBadgeList() {
   return [...d.querySelectorAll(".pgb.ok")].map((e) => ({ n: e.querySelector("b").textContent, d: e.getAttribute("title") || "", k: e.style.getPropertyValue("--k"), ic: (e.querySelector(".pgbm span") || {}).innerHTML || "" }));
 }
 function fxBadge(b) {
+  if ((typeof MIX != "undefined" && MIX) || $("soir") || R.run) return toast("Badge débloqué · " + esc(b.n));
   fxOverlay("fxbdg", '<div class="fxmed" style="--k:' + b.k + '"><span>' + b.ic + '</span><i class="fxshine"></i></div><small>Badge débloqué</small><b class="fxbig">' + esc(b.n) + "</b><p>" + esc(b.d) + "</p>", 4200);
 }
 function fxLevel(v) {
+  // pendant une séance ou sur un bilan, pas de fenêtre qui interrompt : une simple notification
+  if (R.run || R.done || MIX || $("soir")) return toast("Niveau " + v.L + " atteint · " + esc(v.rank));
   fxOverlay(
     "fxlvl",
-    '<div class="fxlvc"><small>Niveau supérieur</small><b>' + v.L + "</b><em>" + esc(v.rank) + '</em></div><p>Bravo ' + esc(S.name || "") + ", tu passes au niveau " + v.L + '.</p><div class="r" style="justify-content:center"><button class="b p" onclick="fxShareLvl()">' + icn("upload") + ' Partager</button><button class="b" onclick="this.closest(\'.fxov\').remove()">Continuer</button></div>',
+    '<div class="fxlvc"><small>Niveau supérieur</small><b>' + v.L + "</b><em>" + esc(v.rank) + '</em></div><p>' + (S.name ? "Bravo " + esc(S.name) + ", tu" : "Bravo, tu") + " passes au niveau " + v.L + '.</p><div class="r" style="justify-content:center"><button class="b p" onclick="fxShareLvl()">' + icn("upload") + ' Partager</button><button class="b" onclick="this.closest(\'.fxov\').remove()">Continuer</button></div>',
   );
 }
 // carte de niveau en image (1080 × 1350) à partager
