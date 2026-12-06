@@ -15,7 +15,7 @@ function pgReady() {
   const cov = S.chap.length ? S.chap.filter((c) => S.jm && S.jm[c.id]).length / S.chap.length : 0,
     ok = Object.values(S.cs || {}).reduce((a, x) => a + (x.ok || 0), 0),
     nn = Object.values(S.cs || {}).reduce((a, x) => a + (x.n || 0), 0),
-    succ = nn ? ok / nn : 0,
+    succ = indReussite(),
     reg = prDays(14).filter((d) => (S.act || {})[d] || (S.tm || {})[d]).length / 14;
   return { v: Math.round((cov * 0.4 + succ * 0.4 + reg * 0.2) * 100), cov, succ, reg, nn };
 }

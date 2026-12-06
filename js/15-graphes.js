@@ -60,14 +60,14 @@ function chart() {
     MA = h.map((o, i) => [x(i), y(av(h.slice(Math.max(0, i - 4), i + 1).map((z) => z.s)))]),
     ln = cur(P),
     last = h[n - 1],
-    moy = av(h.map((o) => o.s)),
+    moy = moyW(h),
     tr = n >= 6 ? av(h.slice(-3).map((o) => o.s)) - av(h.slice(-6, -3).map((o) => o.s)) : null,
     st = Math.ceil(n / 4);
   CHX = P.map((p) => p[0]);
   return (
     '<div class="cst"><div><small>Dernière note</small><b>' +
     pf(Math.round(last.s * 10) / 10) +
-    "<small> /20</small></b></div><div><small>Moyenne</small><b>" +
+    "<small> /20</small></b></div><div><small>Moyenne" + (CR && S.hist.length > CR ? " · " + CR + " dernières" : "") + "</small><b>" +
     pf(f(moy)) +
     "</b></div>" +
     (tr !== null

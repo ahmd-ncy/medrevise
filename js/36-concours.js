@@ -13,7 +13,7 @@ function concPage() {
     C = 2 * Math.PI * 46,
     ok = Object.values(S.cs || {}).reduce((a, x) => a + (x.ok || 0), 0),
     nn = Object.values(S.cs || {}).reduce((a, x) => a + (x.n || 0), 0),
-    rate = nn ? ok / nn : 0,
+    rate = indReussite(),
     wk = Math.max(1, Math.ceil((jr || 0) / 7));
   const exCard = (f, t, sub, n, min, col, ic) => {
     const avail = (() => {
@@ -55,7 +55,7 @@ function concPage() {
     '<div class="cxs"><div style="--k:#13a594">' + obSvg("books") + "<b>" + st + "/" + S.chap.length + "</b><small>chapitres commencés</small></div>" +
     '<div style="--k:#22b04f">' + obSvg("target") + "<b>" + Math.round(rate * 100) + " %</b><small>de réussite en QCM</small></div>" +
     '<div style="--k:#8a4be8">' + obSvg("copies") + "<b>" + exams.length + "</b><small>examen" + (exams.length > 1 ? "s" : "") + " blanc" + (exams.length > 1 ? "s" : "") + "</small></div>" +
-    '<div style="--k:#e0951a">' + obSvg("balance") + "<b>" + (exams.length ? String(Math.round((exams.reduce((a, h) => a + h.s, 0) / exams.length) * 10) / 10).replace(".", ",") : "–") + "</b><small>moyenne aux examens</small></div></div>" +
+    '<div style="--k:#e0951a">' + obSvg("balance") + "<b>" + (exams.length ? String(Math.round(moyW(exams) * 10) / 10).replace(".", ",") : "–") + "</b><small>moyenne aux examens</small></div></div>" +
     '<h3 class="libh">Examens blancs</h3><div class="cxeg">' +
     exCard("", "Toutes les UE", "Dans les conditions du concours", 40, 60, "#5e5ce6", icn("exam")) +
     S.mat.map((m) => exCard("m:" + m.id, esc(m.nom), "", 20, 30, m.couleur, ICO(m))).join("") +

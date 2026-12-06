@@ -65,7 +65,7 @@ function rosace() {
     arcs += '<path d="' + wedge(r1 + 12, r1 + 15, a0, a1) + '" fill="' + m.couleur + '" opacity=".9"/>';
   });
   const avg = list.reduce((s, x) => s + x.v, 0) / N,
-    done = list.filter((x) => x.v >= 0.8).length,
+    done = indMaitrises(),
     st = list.filter((x) => x.started || x.v > 0).length;
   return (
     '<div class="prc rsc"><div class="prh"><b>Rosace de maîtrise</b><small class="m">Un pétale par chapitre : il se remplit à mesure que tu le maîtrises (QCM et flashcards). Touche un pétale pour ouvrir le chapitre.</small></div>' +

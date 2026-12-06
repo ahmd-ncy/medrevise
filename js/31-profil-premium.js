@@ -185,8 +185,8 @@ function progHead() {
     t0 = prSum(S.tm, w0),
     h1 = S.hist.filter((h) => w1.includes(h.d)),
     h0 = S.hist.filter((h) => w0.includes(h.d)),
-    m1 = h1.length ? h1.reduce((a, h) => a + h.s, 0) / h1.length : null,
-    m0 = h0.length ? h0.reduce((a, h) => a + h.s, 0) / h0.length : null,
+    m1 = moyW(h1),
+    m0 = moyW(h0),
     ok = Object.values(S.ms || {}).reduce((a, x) => a + (x.ok || 0), 0),
     nn = Object.values(S.ms || {}).reduce((a, x) => a + (x.n || 0), 0),
     st = stats(),
@@ -251,7 +251,7 @@ function prLevelCard() {
 function prMastery() {
   if (!S.mat.length) return "";
   return (
-    '<div class="prc prms"><h3>Maîtrise par UE</h3>' +
+    '<div class="prc prms"><h3>Réussite par UE</h3>' +
     S.mat
       .map((m) => {
         const x = S.ms[m.id] || { ok: 0, n: 0 },

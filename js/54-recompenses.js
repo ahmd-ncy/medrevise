@@ -109,7 +109,7 @@ function wkData(off) {
     tm = sum(S.tm),
     ans = sum(S.act),
     best = h.length ? Math.max(...h.map((x) => x.s)) : null,
-    moy = h.length ? h.reduce((a, x) => a + x.s, 0) / h.length : null,
+    moy = moyW(h),
     perDay = ds.map((d) => (S.tm || {})[d] || 0),
     bd = ds[perDay.indexOf(Math.max(...perDay))],
     chs = {};

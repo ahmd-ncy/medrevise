@@ -320,7 +320,7 @@ function insight() {
     (sm(w1) ? " (" + (sm(w0) >= sm(w1) ? "+" : "") + (sm(w0) - sm(w1)) + " vs semaine précédente)" : "") +
     "." +
     (hs.length
-      ? " Moyenne des sessions : " + pf((hs.reduce((a, h) => a + h.s, 0) / hs.length).toFixed(1)) + "/20."
+      ? " Moyenne des sessions : " + pf(moyW(hs).toFixed(1)) + "/20."
       : "") +
     "</p>" +
     (rk.length > 1

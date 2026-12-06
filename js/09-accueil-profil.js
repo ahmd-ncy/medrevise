@@ -1,6 +1,18 @@
+// ===== Indicateurs : une seule définition, la même partout =====
+// Moyenne /20 : pondérée par le nombre de questions de chaque session (une session de 40 compte plus qu'une de 5).
+// Réussite en % : la même chose sur 100 (moyenne × 5), pour ne jamais afficher deux chiffres qui se contredisent.
+// Chapitre maîtrisé : un diplôme obtenu (rosace de maîtrise ≥ 80 %, gardé une fois gagné).
+const moyW = (h) => {
+  const n = h.reduce((a, x) => a + (x.n || 1), 0);
+  return n ? h.reduce((a, x) => a + x.s * (x.n || 1), 0) / n : null;
+};
+const indMoy = () => moyW(S.hist),
+  indReussite = () => (S.hist.length ? indMoy() / 20 : 0),
+  indMaitrises = () => S.chap.filter((c) => (S.dipl || {})[c.id]).length;
 function stats() {
-  const n = S.hist.reduce((a, h) => a + h.n, 0);
-  return { n, moy: S.hist.length ? (S.hist.reduce((a, h) => a + h.s, 0) / S.hist.length).toFixed(1) : "–" };
+  const n = S.hist.reduce((a, h) => a + h.n, 0),
+    m = indMoy();
+  return { n, moy: m === null ? "–" : m.toFixed(1) };
 }
 // ================= Accueil =================
 function home() {
