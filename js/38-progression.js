@@ -58,23 +58,10 @@ function progPage() {
     '<div class="pghm"><span><i style="width:' + Math.round(rd.reg * 100) + '%"></i></span><small>Régularité sur 14 jours · ' + Math.round(rd.reg * 100) + " %</small></div></div>" +
     '<div class="pghn"><small>Moyenne aux QCM</small><b>' + (moy === null ? "–" : pgNum(moy, 1)) + "<i>/20</i></b>" + (notes.length > 1 ? pgSpark(notes, 180, 56, "#fff") + "<small>" + notes.length + " dernières sessions</small>" : "<small>Fais une session pour voir ta courbe</small>") + "</div></div>" +
     // semaine
-    '<h3 class="libh">Cette semaine</h3><div class="pgxg">' +
+    '<h3 class="libh">Cette semaine</h3><div class="pgxg" data-k="0"><div class="pgxs">' + ["Réponses", "Temps", "Sessions"].map((t, i) => '<button onclick="this.parentNode.parentNode.dataset.k=' + i + '">' + t + "</button>").join("") + "</div>" +
     wk("Réponses", "check", "#0a84ff", w1.map((d) => (S.act || {})[d] || 0), (x) => x, prSum(S.act, w0)) +
     wk("Temps de travail", "clock", "#30d158", w1.map((d) => Math.round(((S.tm || {})[d] || 0) / 60)), (x) => (x >= 60 ? Math.floor(x / 60) + " h " + String(x % 60).padStart(2, "0") : x + " min"), Math.round(prSum(S.tm, w0) / 60)) +
     wk("Sessions", "play", "#bf5af2", w1.map(ses), (x) => x, w0.reduce((a, d) => a + ses(d), 0)) +
-    "</div>" +
-    // chiffres clés
-    '<h3 class="libh">Depuis le début</h3><div class="cxs pgk">' +
-    [
-      ["exam", "#0a84ff", st.n, "QCM répondus"],
-      ["cards", "#ff9f0a", S.fc || 0, "cartes révisées"],
-      ["play", "#bf5af2", S.hist.length, "sessions"],
-      ["clock", "#30b0c7", fmtH(tm), "de travail"],
-      ["flame", "#ff375f", flame() + " j", "de série"],
-      ["check", "#30d158", (S.days || []).length, "journées bouclées"],
-    ]
-      .map((k) => '<div style="--k:' + k[1] + '">' + icn(k[0]) + "<b>" + k[2] + "</b><small>" + k[3] + "</small></div>")
-      .join("") +
     "</div>" +
     // courbe des notes
     '<h3 class="libh">Courbe de mes notes</h3><div class="c pgcv" id="chbox">' + chart() + "</div>" +
@@ -105,18 +92,19 @@ const BDG_MET = [
     ["#f0c49a", "#a8632e", "Bronze"],
     ["#eef1f5", "#8d97a5", "Argent"],
     ["#ffe7a3", "#b8862e", "Or"],
+    ["#ffffff", "#8d9fc7", "Platine"],
   ],
   // [id, nom, icône, paliers, description d'un palier, unité courte]
   BDG = [
-    ["flamme", "Régularité", "flame", [7, 30, 100], (n) => n + " jours d’affilée", (n) => n + " j"],
-    ["qcm", "QCM", "exam", [100, 1000, 5000], (n) => n.toLocaleString("fr-FR") + " QCM répondus", (n) => n.toLocaleString("fr-FR")],
-    ["cartes", "Mémoire", "cards", [500, 2500, 10000], (n) => n.toLocaleString("fr-FR") + " cartes révisées", (n) => n.toLocaleString("fr-FR")],
-    ["precision", "Précision", "target", [14, 16, 18], (n) => "Une série d’au moins 10 QCM à " + n + "/20", (n) => String(Math.round(n * 10) / 10).replace(".", ",") + "/20"],
-    ["programme", "Programme", "book", [10, 30, 60], (n) => n + " chapitres commencés", (n) => n + " chap."],
-    ["temps", "Endurance", "clock", [10, 50, 200], (n) => n + " h de travail", (n) => n + " h"],
-    ["jours", "Journées bouclées", "check", [10, 50, 150], (n) => n + " journées bouclées", (n) => String(n)],
-    ["diplomes", "Maîtrise", "trophy", [1, 10, 25], (n) => n + " diplôme" + (n > 1 ? "s" : "") + " de chapitre", (n) => String(n)],
-    ["atlas", "Anatomiste", "atlas", [10, 50, 200], (n) => n + " quiz dans l’atlas", (n) => String(n)],
+    ["flamme", "Régularité", "flame", [7, 30, 100, 200], (n) => n + " jours d’affilée", (n) => n + " j"],
+    ["qcm", "QCM", "exam", [100, 1000, 5000, 15000], (n) => n.toLocaleString("fr-FR") + " QCM répondus", (n) => n.toLocaleString("fr-FR")],
+    ["cartes", "Mémoire", "cards", [500, 2500, 10000, 30000], (n) => n.toLocaleString("fr-FR") + " cartes révisées", (n) => n.toLocaleString("fr-FR")],
+    ["precision", "Précision", "target", [14, 16, 18, 19], (n) => "Une série d’au moins 10 QCM à " + n + "/20", (n) => String(Math.round(n * 10) / 10).replace(".", ",") + "/20"],
+    ["programme", "Programme", "book", [10, 30, 60, 100], (n) => n + " chapitres commencés", (n) => n + " chap."],
+    ["temps", "Endurance", "clock", [10, 50, 200, 500], (n) => n + " h de travail", (n) => n + " h"],
+    ["jours", "Journées bouclées", "check", [10, 50, 150, 250], (n) => n + " journées bouclées", (n) => String(n)],
+    ["diplomes", "Maîtrise", "trophy", [1, 10, 25, 50], (n) => n + " diplôme" + (n > 1 ? "s" : "") + " de chapitre", (n) => String(n)],
+    ["atlas", "Anatomiste", "atlas", [10, 50, 200, 500], (n) => n + " quiz dans l’atlas", (n) => String(n)],
   ];
 // valeurs de l'utilisateur
 function bdgMine() {
@@ -174,36 +162,36 @@ function bdgShape(t) {
     }
     return d + "Z";
   };
-  return t == 3 ? P(12, 26.5, 23.5) : t == 2 ? P(30, 25.5, 24) : "M32 5a25 25 0 1 1 0 50a25 25 0 1 1 0-50Z";
+  return t == 4 ? P(16, 28, 22) : t == 3 ? P(12, 26.5, 23.5) : t == 2 ? P(30, 25.5, 24) : "M32 5a25 25 0 1 1 0 50a25 25 0 1 1 0-50Z";
 }
 function bdgMedal(c, cls) {
   const t = c.t,
     m = BDG_MET[Math.max(0, t - 1)],
-    nm = BDG_MET[Math.min(2, t)],
+    nm = BDG_MET[Math.min(3, t)],
     id = "bdg" + ++BDG_UID,
     gl = BDG_GLY[c.id] || "",
     // trois segments autour : un par palier
-    seg = [0, 1, 2]
+    seg = [0, 1, 2, 3]
       .map((i) => {
-        const a0 = -90 + i * 120 + 6,
-          a1 = a0 + 108,
+        const a0 = -90 + i * 90 + 6,
+          a1 = a0 + 78,
           f = t > i ? 1 : t == i ? c.p : 0,
           arc = (x0, x1) => {
             const r = 30.5,
               P = (a) => (32 + r * Math.cos((a * Math.PI) / 180)).toFixed(2) + " " + (30 + r * Math.sin((a * Math.PI) / 180)).toFixed(2);
             return "M" + P(x0) + "A" + r + " " + r + " 0 0 1 " + P(x1);
           };
-        return '<path class="bdsg" d="' + arc(a0, a1) + '"/>' + (f > 0.01 ? '<path class="bdsf" style="stroke:' + (t > i ? BDG_MET[i][1] : nm[1]) + '" d="' + arc(a0, a0 + 108 * Math.min(1, f)) + '"/>' : "");
+        return '<path class="bdsg" d="' + arc(a0, a1) + '"/>' + (f > 0.01 ? '<path class="bdsf" style="stroke:' + (t > i ? BDG_MET[i][1] : nm[1]) + '" d="' + arc(a0, a0 + 78 * Math.min(1, f)) + '"/>' : "");
       })
       .join(""),
     sh = bdgShape(Math.max(1, t)),
     g = '<g transform="translate(15.200 13.200) scale(1.4)">' + gl + "</g>";
   return (
-    '<span class="bdm' + (t ? " ok" : "") + (t == 3 ? " or" : "") + (cls ? " " + cls : "") + '" style="--m1:' + m[0] + ";--m2:" + m[1] + ";--n1:" + nm[1] + '">' +
+    '<span class="bdm' + (t ? " ok" : "") + (t == 3 ? " or" : t == 4 ? " pt" : "") + (cls ? " " + cls : "") + '" style="--m1:' + m[0] + ";--m2:" + m[1] + ";--n1:" + nm[1] + '">' +
     '<svg class="bdv" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="' + id + 'g" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="' + m[0] + '"/><stop offset="1" stop-color="' + m[1] + '"/></radialGradient><clipPath id="' + id + 'c"><path d="' + sh + '"/></clipPath></defs>' +
     seg +
     (t
-      ? (t == 3 ? '<path class="bdrb" d="M23 38l-10 31 7.500-4.500 5.500 6 7.500-27z"/><path class="bdrb r2" d="M41 38l10 31-7.500-4.500-5.500 6-7.500-27z"/>' : "") +
+      ? (t >= 3 ? '<path class="bdrb" d="M23 38l-10 31 7.500-4.500 5.500 6 7.500-27z"/><path class="bdrb r2" d="M41 38l10 31-7.500-4.500-5.500 6-7.500-27z"/>' : "") +
         '<path d="' + sh + '" fill="url(#' + id + 'g)" class="bdpc"/>' +
         '<circle cx="32" cy="30" r="19.500" class="bdrg"/>' +
         '<g class="bdem" style="--e:' + m[1] + '"><g transform="translate(0 .8)" class="bdlo">' + g + "</g>" + g + "</g>" +
@@ -229,7 +217,7 @@ function prBadges() {
     got = L.reduce((a, c) => a + c.t, 0),
     nx = bdgNextOf(L);
   return (
-    '<div class="prc bdg" id="bdgs"><div class="bdgh"><b>Badges</b><small>' + got + " / " + L.length * 3 + "</small></div>" +
+    '<div class="prc bdg" id="bdgs"><div class="bdgh"><b>Badges</b><small>' + got + " / " + L.length * 4 + "</small></div>" +
     (nx ? '<button class="bdgnx" onclick="bdgOpen(\'' + nx.id + "')\">" + bdgMedal(Object.assign({}, nx, { t: 0 }), "sm") + "<span><small>Prochain</small><b>" + esc(bdgNx(nx)) + "</b></span><em>" + esc(bdgLeft(nx)) + "</em></button>" : "") +
     '<div class="bdgg">' + L.map((c) => '<button class="bdgi" onclick="bdgOpen(\'' + c.id + "')\">" + bdgMedal(c) + "<b>" + esc(c.n) + "</b></button>").join("") + "</div></div>"
   );
@@ -242,7 +230,7 @@ function bdgStripMine() {
     nx = bdgNextOf(L);
   if (!got.length && !nx) return "";
   return (
-    '<button class="prc bdgs" onclick="R.ps=\'progres\';render();setTimeout(()=>$(\'bdgs\')?.scrollIntoView({block:\'start\'}),60)"><div class="bdgh"><b>Badges</b><small>' + L.reduce((a, c) => a + c.t, 0) + " / " + L.length * 3 + " " + icn("chev") + "</small></div>" +
+    '<button class="prc bdgs" onclick="R.ps=\'progres\';render();setTimeout(()=>$(\'bdgs\')?.scrollIntoView({block:\'start\'}),60)"><div class="bdgh"><b>Badges</b><small>' + L.reduce((a, c) => a + c.t, 0) + " / " + L.length * 4 + " " + icn("chev") + "</small></div>" +
     '<div class="bdgsr">' + got.map((c) => bdgMedal(c, "sm")).join("") + (nx ? '<span class="bdgsn">' + bdgMedal(Object.assign({}, nx, { t: 0 }), "sm") + "<span><small>Prochain · " + esc(bdgLeft(nx)) + "</small><b>" + esc(bdgNx(nx)) + "</b></span></span>" : "") + "</div></button>"
   );
 }

@@ -43,7 +43,7 @@ function coursShelf() {
               m = M(c.mid),
               lv = S.courses.find((x) => x.ch === c.id);
             return (
-              '<button style="--sc:' + m.couleur + '" onclick="' + (lv ? "R={id:'" + lv.id + "'};render();scrollTo(0,0)" : "openSyn('" + c.id + "')") + '"><small>' + (r.k !== undefined && D.rev.includes(r) ? "Rappel " + jLab(r.k) : "Nouveau · J0") + "</small><b>" + esc(c.titre) + "</b><em>" + esc(m.nom) + "</em></button>"
+              '<button style="--sc:' + m.couleur + '" onclick="' + (lv ? "R={id:'" + lv.id + "'};render();scrollTo(0,0)" : "openSyn('" + c.id + "')") + '"><small>' + (r.k !== undefined && D.rev.includes(r) ? "Rappel " + jLab(r.k) : "Nouveau · J0") + "</small><b>" + esc(c.titre) + "</b><em>" + esc(m.nom) + "</em>" + obSvg("openbook") + "</button>"
             );
           })
           .join("") +

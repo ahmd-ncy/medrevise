@@ -79,8 +79,8 @@ function homeV2() {
         [sdc ? sdc.ok + "/" + sdc.n + " cartes" : "", sdq ? String(sdq.s).replace(".", ",") + "/20 en QCM" : ""].filter(Boolean).join(" · ") + "</small></button>"
       : mixN
       ? '<button class="hwm hw2' + (soirH() ? " soirw" : "") + '"' + st() + ' onclick="mixStart()"><span class="hwmk">' + (soirH() ? "Ce soir" : "Séance du jour") + " · " + mixMin(mix) + " min</span><b>" +
-        mixLab(mix) + "</b><small>Tout s’enchaîne, un seul bilan</small><span class=\"hwplay\">" + icn("play") + "</span></button>"
-      : '<div class="hwm hw2 done"' + st() + '><span class="hwmk">' + (soirH() ? "Ce soir" : "Séance du jour") + "</span><b>Tout est à jour</b><small>Profites-en pour avancer un chapitre.</small></div>";
+        mixLab(mix) + "</b><small>Tout s’enchaîne, un seul bilan</small>" + obSvg("stopwatch") + "<span class=\"hwplay\">" + icn("play") + "</span></button>"
+      : '<div class="hwm hw2 done"' + st() + '><span class="hwmk">' + (soirH() ? "Ce soir" : "Séance du jour") + "</span><b>Tout est à jour</b><small>Profites-en pour avancer un chapitre.</small>" + obSvg("calcheck") + "</div>";
   const small = (n, l, ic, fn, k) =>
     '<button class="hws"' + st("--k:" + k) + ' onclick="' + fn + '"' + (n ? "" : " disabled") + '><span class="hwsi">' + icn(ic) + "</span><b>" + n + "</b><small>" + l + "</small></button>";
   // quatre tuiles, chacune avec son propre dessin
@@ -97,7 +97,7 @@ function homeV2() {
       ? '<button class="hx hxj"' + st() + ' onclick="go(\'conc\')"><span class="hxjt">' + ex.toLocaleDateString("fr-FR", { month: "short", year: "numeric" }).replace(".", "") + '</span><span class="hxjr" aria-hidden="true"><i></i><i></i></span><b class="hxn" data-n="' + jr + '">' + (jr || "J") + "</b><small>" + (jr ? "jour" + (jr > 1 ? "s" : "") + " avant le concours" : "C’est le jour J !") + "</small></button>"
       : '<button class="hx hxj"' + st() + ' onclick="profGo(\'reg\')"><span class="hxjt">Concours</span><b>?</b><small>Ajoute la date</small></button>');
   const resume = lc
-    ? '<button class="hwres hw2"' + st("--k:" + mof(lc).couleur) + " onclick=\"go('cours');R={id:'" + lc.id + "'};render()\"><span class=\"hwbk\">" + icn("book") +
+    ? '<button class="hwres hw2"' + st("--k:" + mof(lc).couleur) + " onclick=\"go('cours');R={id:'" + lc.id + "'};render()\"><span class=\"hwbk\">" + obSvg("openbook") +
       "</span><span class=\"hwrt\"><span class=\"hwmk\">Reprendre la lecture</span><b>" + esc(lc.titre) + "</b><small>" + esc(mof(lc).nom || "") + (CH(lc.ch) ? " · " + esc(CH(lc.ch).titre) : "") + "</small></span><span class=\"hwgo\">" + icn("play") + "</span></button>"
     : "";
   return (

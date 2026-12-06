@@ -155,15 +155,15 @@ function errs() {
     helpBtn("err") +
     "</h2>" +
     '<div class="tls">' +
-    '<button class="tl" style="--sc:#ff375f" onclick="jump(\'s_car\')"><span class="tli">' + icn("errors") + "</span><b>" +
+    '<button class="tl" style="--sc:#ff375f" onclick="jump(\'s_car\')">' + obSvg("pen") + "<b>" +
     qe.length +
     "</b><small>QCM à corriger</small></button>" +
-    '<button class="tl" style="--sc:#ff9f0a" ' +
+    '<button class="tl" style="--sc:#1f8fe0" ' +
     (fs.length ? "" : "disabled ") +
-    "onclick=\"R.ef='fs';render();setTimeout(()=>jump('s_car'),50)\"><span class=\"tli\">" + icn("alert") + "</span><b>" +
+    "onclick=\"R.ef='fs';render();setTimeout(()=>jump('s_car'),50)\">" + obSvg("iceberg") + "<b>" +
     fs.length +
     "</b><small>faux sûrs</small></button>" +
-    '<button class="tl" style="--sc:#bf5af2" onclick="$(\'s_cd\').open=true;jump(\'s_cd\')"><span class="tli">' + icn("cards") + "</span><b>" +
+    '<button class="tl" style="--sc:#bf5af2" onclick="$(\'s_cd\').open=true;jump(\'s_cd\')">' + obSvg("cardfold") + "<b>" +
     dc.length +
     "</b><small>cartes difficiles</small></button></div>" +
     '<div class="r2" style="margin-bottom:6px"><button class="big" ' +

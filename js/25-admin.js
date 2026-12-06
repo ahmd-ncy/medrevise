@@ -121,13 +121,19 @@ function adTab(t) {
   adPaint();
   scrollTo(0, 0);
 }
+// année universitaire : de septembre à août
+const adYear = () => {
+  const d = new Date(),
+    y = d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1;
+  return y + "–" + (y + 1);
+};
 function adHead() {
   const v = R.at || "vue",
     todo = AD.list ? adTodo().length : 0,
     pend = (AD.inv || []).filter((i) => invState(i) == "actifs").length,
     seg = (k, l, n) => '<button class="' + (v == k || (k == "vue" && v == "cls") ? "on" : "") + '" onclick="adTab(\'' + k + "')\">" + l + (n ? "<i>" + n + "</i>" : "") + "</button>";
   return (
-    '<div class="adh"><button class="adbk" onclick="go(\'prof\')" aria-label="Retour au profil">' + icn("chev") + '</button><h1>Administration</h1><button class="adinvb" onclick="adInvite()">' + icn("plus") + " Inviter</button></div>" +
+    '<div class="adh"><button class="adbk" onclick="go(\'prof\')" aria-label="Retour au profil">' + icn("chev") + '</button><div class="adrgt"><small>Administration</small><h1>Registre de la promo</h1><em>' + (AD.list ? adMembers0().length + " inscrit" + (adMembers0().length > 1 ? "s" : "") + " · " : "") + "année " + adYear() + '</em></div><button class="adinvb" onclick="adInvite()">' + icn("plus") + " Inviter</button></div>" +
     '<div class="adseg" role="tablist">' + seg("vue", "Vue d’ensemble", todo) + seg("mem", "Membres") + seg("inv", "Codes", pend) + "</div>"
   );
 }
@@ -159,15 +165,15 @@ function adHome() {
     rel = L.filter(adRelance).length,
     on = (AD.list || []).filter((m) => adOnline(m) && m.role != "admin"),
     T = adTodo(),
-    k = (n, l, f, cl) => '<button class="adk' + (cl ? " " + cl : "") + '" onclick="AD.f=\'' + f + "';adTab('mem')\"><b>" + n + "</b><small>" + l + "</small></button>";
+    k = (n, l, f, cl, o, c) => '<button class="adk' + (cl ? " " + cl : "") + '" style="--k:' + c + '" onclick="AD.f=\'' + f + "';adTab('mem')\">" + obSvg(o) + "<b>" + n + "</b><small>" + l + "</small></button>";
   return (
-    '<div class="adks">' + k(act + "<em>/" + L.length + "</em>", "Actifs", "actifs") + k(auj, "Aujourd’hui", "auj") + k(rel, "À relancer", "relance", rel ? "wn" : "") + "</div>" +
+    '<div class="adks">' + k(act + "<em>/" + L.length + "</em>", "Actifs", "actifs", "", "people", "#22b04f") + k(auj, "Aujourd’hui", "auj", "", "clock", "#1f8fe0") + k(rel, "À relancer", "relance", rel ? "wn" : "", "bell", rel ? "#ff8a00" : "#8e8e93") + "</div>" +
     (AD.since && AD.since.length
       ? '<div class="c adc"><div class="adch"><b>Depuis ta dernière visite</b><small>' + adShort(AD.sinceT) + "</small></div>" +
         AD.since.slice(0, 6).map((x) => (x.u ? '<button class="ads" onclick="adOpen(\'' + esc(x.u) + "')\">" : '<div class="ads">') + '<i class="' + x.c + '"></i><span>' + x.t + "</span>" + (x.u ? icn("chev") + "</button>" : "</div>")).join("") +
         "</div>"
       : "") +
-    '<div class="c adc"><div class="adch"><b>À faire</b>' + (T.length ? "<span>" + T.length + "</span>" : "") + "</div>" +
+    '<div class="c adc adcb"><div class="adch"><b>À faire</b>' + (T.length ? "<span>" + T.length + "</span>" : "") + "</div>" +
     (T.length
       ? T.slice(0, AD.todoAll ? 50 : 6)
           .map(

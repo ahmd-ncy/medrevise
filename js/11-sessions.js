@@ -641,13 +641,13 @@ function fin() {
     (q ? pf(+R.s.toFixed(2)) + " point" + (R.s > 1 ? "s" : "") + " sur " + n : R.s + " carte" + (R.s > 1 ? "s" : "") + " sue" + (R.s > 1 ? "s" : "") + " sur " + n) + "</p></div></div>") +
     '<div class="rcpg">' +
     [
-      q ? null : ["check", "#30d158", R.s + "/" + n, "réussies"],
-      ["alert", "#ff453a", miss.length, "à retravailler"],
-      ["clock", "#0a84ff", mm(dur), "de session"],
-      ["flame", "#ff9f0a", flame() + " j", "de série"],
+      q ? null : ["cards", "#22b04f", R.s + "/" + n, "réussies"],
+      ["redo", "#e5352b", miss.length, "à retravailler"],
+      ["stopwatch", "#1f8fe0", mm(dur), "de session"],
+      ["candle", "#ff8a00", flame() + " j", "de série"],
     ]
       .filter(Boolean)
-      .map((k) => '<div style="--k:' + k[1] + '"><span class="rcpi">' + icn(k[0]) + "</span><b>" + k[2] + "</b><small>" + k[3] + "</small></div>")
+      .map((k) => '<div style="--k:' + k[1] + '">' + obSvg(k[0]) + "<b>" + k[2] + "</b><small>" + k[3] + "</small></div>")
       .join("") +
     "</div>" +
     (miss.length

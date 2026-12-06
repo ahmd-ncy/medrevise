@@ -50,11 +50,12 @@ function concPage() {
     (ex
       ? '<div class="cxn"><b>' + (jr || "J") + "</b><span>" + (jr ? "jour" + (jr > 1 ? "s" : "") + "<br>avant le concours" : "C’est le jour J !") + "</span></div><p>" + new Date(ex + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, (x) => x.toUpperCase()) + " · environ " + wk + " semaine" + (wk > 1 ? "s" : "") + "</p>"
       : '<h1>Ton concours</h1><p>Ajoute la date pour lancer le compte à rebours.</p><button class="b" onclick="profGo(\'reg\')">Régler la date</button>') +
-    '</div><div class="cxpr"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><circle cx="55" cy="55" r="46" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C * (1 - pc) + '" transform="rotate(-90 55 55)"/></svg><div><b>' + Math.round(pc * 100) + "%</b><small>du programme<br>commencé</small></div></div></div>" +
-    '<div class="cxs"><div style="--k:#0a84ff">' + icn("book") + "<b>" + st + "/" + S.chap.length + "</b><small>chapitres commencés</small></div>" +
-    '<div style="--k:#30d158">' + icn("target") + "<b>" + Math.round(rate * 100) + " %</b><small>de réussite en QCM</small></div>" +
-    '<div style="--k:#bf5af2">' + icn("exam") + "<b>" + exams.length + "</b><small>examen" + (exams.length > 1 ? "s" : "") + " blanc" + (exams.length > 1 ? "s" : "") + "</small></div>" +
-    '<div style="--k:#ff9f0a">' + icn("grad") + "<b>" + (exams.length ? String(Math.round((exams.reduce((a, h) => a + h.s, 0) / exams.length) * 10) / 10).replace(".", ",") : "–") + "</b><small>moyenne aux examens</small></div></div>" +
+    // la convocation : un billet à souche, le compte à rebours en gros
+    '</div><div class="cxtk"><span class="cxtkh">Convocation</span><b>' + (ex ? (jr ? "J-" + jr : "J") : "?") + "</b><small>" + (ex ? new Date(ex + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "date à fixer") + '</small><span class="cxtkp"><i style="width:' + Math.round(pc * 100) + '%"></i></span><em>' + Math.round(pc * 100) + " % du programme commencé</em></div></div>" +
+    '<div class="cxs"><div style="--k:#13a594">' + obSvg("books") + "<b>" + st + "/" + S.chap.length + "</b><small>chapitres commencés</small></div>" +
+    '<div style="--k:#22b04f">' + obSvg("target") + "<b>" + Math.round(rate * 100) + " %</b><small>de réussite en QCM</small></div>" +
+    '<div style="--k:#8a4be8">' + obSvg("copies") + "<b>" + exams.length + "</b><small>examen" + (exams.length > 1 ? "s" : "") + " blanc" + (exams.length > 1 ? "s" : "") + "</small></div>" +
+    '<div style="--k:#e0951a">' + obSvg("balance") + "<b>" + (exams.length ? String(Math.round((exams.reduce((a, h) => a + h.s, 0) / exams.length) * 10) / 10).replace(".", ",") : "–") + "</b><small>moyenne aux examens</small></div></div>" +
     '<h3 class="libh">Examens blancs</h3><div class="cxeg">' +
     exCard("", "Toutes les UE", "Dans les conditions du concours", 40, 60, "#5e5ce6", icn("exam")) +
     S.mat.map((m) => exCard("m:" + m.id, esc(m.nom), "", 20, 30, m.couleur, ICO(m))).join("") +
