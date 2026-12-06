@@ -895,6 +895,18 @@ const codeFmt = (i) => {
   i.value = v.length > 4 ? v.slice(0, 4) + "-" + v.slice(4) : v;
 };
 // ---------- écran de connexion ----------
+const INVQ = (() => {
+  try {
+    const c = (new URLSearchParams(location.search).get("invite") || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 12);
+    if (c) {
+      SY.gt = "up";
+      history.replaceState(history.state, "", location.pathname + location.hash);
+    }
+    return c;
+  } catch (e) {
+    return "";
+  }
+})();
 function gate() {
   const inp = (id, lab, t, ac, ph, ic, extra) =>
     '<label class="f">' +
@@ -921,7 +933,7 @@ function gate() {
       "\" onclick=\"SY.gt='up';render()\">J’ai un code d’invitation</button></div>" +
       (SY.gt == "up"
         ? '<p class="gsub">Bienvenue ! Crée ton compte avec le code que tu as reçu.</p>' +
-          inp("syc", "Code d’invitation", "text", "off", "XXXX-XXXX", "shield", ' oninput="codeFmt(this)" style="text-transform:uppercase;letter-spacing:.12em;font-weight:700"') +
+          inp("syc", "Code d’invitation", "text", "off", "XXXX-XXXX", "shield", ' oninput="codeFmt(this)" style="text-transform:uppercase;letter-spacing:.12em;font-weight:700"' + (INVQ ? ' value="' + esc(INVQ) + '"' : "")) +
           inp("syn", "Prénom", "text", "given-name", "Ton prénom", "user", ' maxlength="40" autocapitalize="words"') +
           inp("sye", "E-mail", "email", "email", "toi@exemple.fr", "mailok") +
           pwFields("syw") +

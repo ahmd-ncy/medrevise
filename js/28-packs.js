@@ -116,7 +116,7 @@ function pkSend(uid) {
     ues = S.mat.filter((m) => S.chap.some((c) => c.mid === m.id && !DEMO.includes(c.id))), // la démo n'est jamais envoyée
     lab = { attente: ["en attente", "var(--wn)"], accepte: ["accepté ✔", "var(--ok)"], refuse: ["refusé", "var(--ko)"], annule: ["annulé", "var(--mut)"] };
   let h =
-    '<div class="c"><b>Lui envoyer des cours</b><p class="m" style="margin:.3em 0 .6em">Choisis tes UE à lui envoyer : livrets PDF, QCM et flashcards compris. Il reçoit une demande dans son app et choisit d’accepter ou de refuser. Rien n’est ajouté sans son accord, et ce qu’il a déjà n’est pas ajouté deux fois.</p>';
+    '<div class="c"><b>Lui envoyer des cours</b><p class="m pkint">Livrets, QCM et flashcards compris. Il accepte ou refuse dans son app.</p>';
   if (!ues.length) h += '<p class="m">Tu n’as pas encore de cours à envoyer.</p>';
   else {
     h +=
@@ -164,8 +164,8 @@ function pkSend(uid) {
             '<div class="pkch"><div style="flex:1;min-width:150px"><b>' +
             esc(p.titre) +
             "</b><br><small>Envoyé le " +
-            fdt(p.cree) +
-            (p.repondu && p.statut != "attente" ? " · réponse le " + fdt(p.repondu) : "") +
+            new Date(p.cree).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) +
+            (p.repondu && p.statut != "attente" ? " · réponse le " + new Date(p.repondu).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "") +
             '</small></div><span class="tag" style="color:' +
             l[1] +
             '">' +

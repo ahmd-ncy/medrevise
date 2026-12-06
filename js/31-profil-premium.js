@@ -103,45 +103,14 @@ function prRecords() {
   );
 }
 
-function prBadges() {
-  const st = stats(),
-    tm = Object.values(S.tm || {}).reduce((a, b) => a + b, 0),
-    bs = prBestStreak(),
-    started = Object.keys(S.jm || {}).length,
-    best = S.hist.length ? Math.max(...S.hist.map((h) => h.s)) : 0,
-    atl = ((S.atq || {}).hist || []).length,
-    B = [
-      ["🔥", "Une semaine", "7 jours d’affilée", bs, 7],
-      ["🌋", "Un mois", "30 jours d’affilée", bs, 30],
-      ["✅", "Centurion", "100 QCM répondus", st.n, 100],
-      ["🏆", "Marathonien", "1 000 QCM répondus", st.n, 1000],
-      ["🃏", "Mémoire vive", "500 cartes révisées", S.fc || 0, 500],
-      ["🎯", "Sans faute ou presque", "Une session à 16/20 ou plus", best >= 16 ? 1 : 0, 1],
-      ["📚", "Lancé", "10 chapitres commencés", started, 10],
-      ["⏱️", "Dix heures", "10 h de travail", Math.floor(tm / 3600), 10],
-      ["🫀", "Anatomiste", "10 quiz dans l’atlas 3D", atl, 10],
-    ],
-    got = B.filter((b) => b[3] >= b[4]).length;
-  return (
-    '<div class="prc"><div class="prh"><b>Badges</b><small class="m">' + got + " / " + B.length + " obtenus</small></div><div class=\"prbad\">" +
-    B.map((b) => {
-      const ok = b[3] >= b[4],
-        p = Math.min(1, b[3] / b[4]);
-      return (
-        '<div class="prb' + (ok ? " ok" : "") + '" title="' + esc(b[2]) + '"><span>' + b[0] + "</span><b>" + esc(b[1]) + "</b><small>" + esc(b[2]) + "</small>" +
-        (ok ? "" : '<i><em style="width:' + p * 100 + '%"></em></i>') + "</div>"
-      );
-    }).join("") +
-    "</div></div>"
-  );
-}
 
 // réglages : liste groupée façon iOS
 const PR_GROUPS = [
+  ["", ["admin"]],
   ["Compte", ["moi", "compte"]],
   ["Suivi", ["progres", "cal"]],
   ["Application", ["reg", "app", "don"]],
-  ["", ["aide", "admin"]],
+  ["", ["aide"]],
 ];
 // palette réduite à 4 teintes (bleu, violet, orange, vert), gris pour les réglages et l'aide
 const PR_ICOL = { moi: "#0a84ff", compte: "#0a84ff", progres: "#bf5af2", cal: "#ff9f0a", reg: "#8e8e93", app: "#bf5af2", don: "#30d158", aide: "#8e8e93", admin: "#0a84ff" };
@@ -160,7 +129,7 @@ function prSettings() {
           .map(
             ([k, tt, ic, sub]) =>
               '<button class="prsr" onclick="R.ps=\'' + k + '\';render();scrollTo(0,0)"><span class="prsi" style="background:' + (PR_ICOL[k] || "#8e8e93") + '">' + icn(ic) +
-              "</span><span class=\"prst\"><b>" + tt + "</b><small>" + esc(sub()) + '</small></span><span class="prsc">›</span></button>',
+              "</span><span class=\"prst\"><b>" + tt + "</b><small>" + esc(sub()) + "</small></span>" + (k == "admin" && typeof adTodo == "function" && AD.list && adTodo().length ? '<span class="prsn">' + adTodo().length + "</span>" : "") + '<span class="prsc">›</span></button>',
           )
           .join("") +
         "</div>"
@@ -200,7 +169,7 @@ function profHome() {
     "</div>" +
     prRecords() +
     '<div class="prgrid">' + prHeat() + "</div>" +
-    prBadges() +
+    (typeof bdgStripMine == "function" ? bdgStripMine() : "") +
     '<h3 class="prt">Réglages</h3>' +
     prSettings()
   );

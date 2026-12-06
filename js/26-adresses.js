@@ -12,7 +12,7 @@ function routeOf() {
   const t = tab == "data" ? "prof" : tab;
   if (t == "prof") {
     const ps = tab == "data" ? "don" : R.ps;
-    if (ps == "admin") return "/admin" + (R.adm ? "/membre/" + encodeURIComponent(R.adm) : R.at == "inv" ? "/invitations" : "");
+    if (ps == "admin") return "/admin" + (R.adm ? "/membre/" + encodeURIComponent(R.adm) : R.at == "inv" ? "/codes" : R.at == "mem" ? "/membres" : R.at == "cls" ? "/classement" : "");
     return "/profil" + (RT_SEC[ps] ? "/" + RT_SEC[ps] : "");
   }
   if (t == "cours" && R.id && S.courses.some((c) => c.id === R.id)) return "/cours/" + encodeURIComponent(R.id);
@@ -61,7 +61,9 @@ function routeIn() {
   if (seg[0] == "admin") {
     tab = "prof";
     R.ps = "admin";
-    if (seg[1] == "invitations") R.at = "inv";
+    if (seg[1] == "invitations" || seg[1] == "codes") R.at = "inv";
+    if (seg[1] == "membres") R.at = "mem";
+    if (seg[1] == "classement") R.at = "cls";
     if (seg[1] == "membre" && seg[2]) R.adm = seg[2];
   } else if (seg[0] == "profil") {
     tab = "prof";

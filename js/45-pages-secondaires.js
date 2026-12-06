@@ -8,7 +8,6 @@ const SP_INFO = {
   aide: ["bulb", "#8e8e93", "Profil", "Aide", "Comment marche chaque partie de MedRevise."],
   compte: ["user", "#0a84ff", "Profil", "Compte", "Connexion, synchronisation et sécurité."],
   moi: ["edit", "#0a84ff", "Profil", "Modifier le profil", "Prénom, photo, filière et fac."],
-  admin: ["user", "#0a84ff", "Administration", "Membres", "Invitations, membres et progression."],
 };
 // palette réduite à 4 teintes (bleu : structure, violet : QCM, orange : mémorisation, vert : import), gris pour Gérer
 const SP_ADD_IC = { QCM: ["exam", "#bf5af2"], Flashcard: ["cards", "#ff9f0a"], "Import depuis Claude": ["spark", "#30d158"], "Importer un dossier": ["upload", "#30d158"], "Schéma à trous": ["image", "#ff9f0a"], Livret: ["book", "#0a84ff"], Chapitre: ["file", "#0a84ff"], UE: ["star", "#0a84ff"], Gérer: ["edit", "#8e8e93"] };

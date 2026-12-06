@@ -1,6 +1,9 @@
 // ================= Icônes redessinées (grille 24, traits arrondis, deux tons) =================
 // .df = surface teintée (pleine quand l'onglet est actif) · .kn = détail découpé dans la surface pleine · .dot = point plein
 Object.assign(IC, {
+  more: '<circle class="dot" cx="5.5" cy="12" r="1.7"/><circle class="dot" cx="12" cy="12" r="1.7"/><circle class="dot" cx="18.5" cy="12" r="1.7"/>',
+  pause: '<rect class="df" x="6" y="4.5" width="4" height="15" rx="1.4"/><rect class="df" x="14" y="4.5" width="4" height="15" rx="1.4"/>',
+  x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
   home: '<path class="df" d="M3.8 10.4 11.1 4.3a1.4 1.4 0 0 1 1.8 0l7.3 6.1v8.6a1.6 1.6 0 0 1-1.6 1.6h-3.7v-5.1a1 1 0 0 0-1-1h-3.8a1 1 0 0 0-1 1v5.1H5.4a1.6 1.6 0 0 1-1.6-1.6z"/>',
   book: '<path class="df" d="M12 6.4C10.2 5 7.7 4.3 4.6 4.4a1 1 0 0 0-1 1v12.3a.8.8 0 0 0 .9.8c3-.1 5.4.5 7.5 2 2.1-1.5 4.5-2.1 7.5-2a.8.8 0 0 0 .9-.8V5.4a1 1 0 0 0-1-1c-3.1-.1-5.6.6-7.4 2z"/><path class="kn" d="M12 6.6v13.5"/>',
   cards: '<path class="bk" d="M9.2 3.6 18.4 5a2.2 2.2 0 0 1 1.8 2.5l-1.6 10.7"/><rect class="df" x="3.8" y="6.2" width="11.6" height="15" rx="2.4" transform="rotate(-4 9.6 13.7)"/><path class="kn" d="M7.4 11.6h4.8M7.6 14.8h3.4"/>',

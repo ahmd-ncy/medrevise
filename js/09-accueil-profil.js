@@ -160,6 +160,8 @@ const profGo = (sec) => {
 };
 const FIL = ["PASS", "LAS 1", "LAS 2", "LAS 3", "DFGSM 2", "DFGSM 3", "Autre"];
 const PSEC = [
+  // l'administration en tête de liste pour l'admin, avec le nombre de choses à faire
+  ["admin", "Administration", "shield", () => "Membres, codes et accès", () => SY.role == "admin"],
   ["moi", "Mon profil", "user", () => [S.name && S.name + (S.lname ? " " + S.lname : ""), S.fil].filter(Boolean).join(" · ") || "Prénom, photo, filière"],
   ["compte", "Compte et synchronisation", "cloud", () => (SY.user ? SYL[SY.st] + (SY.role == "admin" ? " · invitations" : "") : "Non connecté")],
   ["progres", "Ma progression", "chart", () => {
@@ -171,7 +173,6 @@ const PSEC = [
   ["app", "Apparence", "spark", () => "Couleurs, mode sombre, effets"],
   ["don", "Données et sauvegarde", "file", () => "Exporter, restaurer, réinitialiser"],
   ["aide", "Aide", "book", () => "Visite guidée et explications"],
-  ["admin", "Administration", "shield", () => "Membres, profils, invitations et accès", () => SY.role == "admin"],
 ];
 // Photo de profil : recadrée au centre en carré de 256 px.
 function setPhoto(inp) {
@@ -519,6 +520,7 @@ function prof() {
         )
         .join("") +
       "</div>";
+  if (sec[0] == "admin") return body;
   return (
     '<button class="b" onclick="go(\'prof\')">← Profil</button><h2 class="ti" style="margin-top:12px">' +
     icn(sec[2]) +

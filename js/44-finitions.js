@@ -90,15 +90,13 @@ function fxDay() {
     3600,
   );
 }
-function fxBadgeList() {
-  if (typeof prBadges != "function") return [];
-  const d = document.createElement("div");
-  d.innerHTML = prBadges();
-  return [...d.querySelectorAll(".pgb.ok")].map((e) => ({ n: e.querySelector("b").textContent, d: e.getAttribute("title") || "", k: e.style.getPropertyValue("--k"), ic: (e.querySelector(".pgbm span") || {}).innerHTML || "" }));
-}
 function fxBadge(b) {
-  if ((typeof MIX != "undefined" && MIX) || $("soir") || R.run) return toast("Badge débloqué · " + esc(b.n));
-  fxOverlay("fxbdg", '<div class="fxmed" style="--k:' + b.k + '"><span>' + b.ic + '</span><i class="fxshine"></i></div><small>Badge débloqué</small><b class="fxbig">' + esc(b.n) + "</b><p>" + esc(b.d) + "</p>", 4200);
+  if ((typeof MIX != "undefined" && MIX) || $("soir") || R.run || R.done) {
+    // pendant une séance : la médaille attend la fin
+    (FX.bq = FX.bq || []).unshift(b);
+    return;
+  }
+  fxOverlay("fxbdg", '<div class="fxbdm">' + bdgMedal(b.c, "fx") + '<i class="fxshine"></i></div><small>Badge débloqué</small><b class="fxbig">' + esc(b.n) + "</b><p>" + esc(b.d) + "</p>", 4200);
 }
 function fxLevel(v) {
   // pendant une séance ou sur un bilan, pas de fenêtre qui interrompt : une simple notification
@@ -174,16 +172,30 @@ function fxCheck() {
     if (!fxCalm()) return setTimeout(fxDay, 300);
   }
   try {
-    const got = fxBadgeList(),
-      seen = S.bdg;
-    S.bdg = got.map((b) => b.n);
-    if (seen) {
-      const nw = got.filter((b) => !seen.includes(b.n));
-      if (nw.length) {
+    if (FX.bq && FX.bq.length && !R.done && !$("soir") && !document.querySelector(".fxov")) return setTimeout(() => fxBadge(FX.bq.shift()), 400);
+    if (typeof bdgEarned == "function") {
+      const got = bdgEarned(),
+        ids = got.map((b) => b.id),
+        seen = S.bdg,
+        // première fois ou ancien format (noms affichés) : tout ce qui est déjà atteint est marqué vu, sans célébration
+        fresh = S.bdgv !== 2 || !Array.isArray(seen);
+      if (S.bdgv !== 2 || JSON.stringify(ids) != JSON.stringify(seen)) {
+        S.bdgd = S.bdgd || {};
+        ids.forEach((id) => {
+          if (!(id in S.bdgd)) S.bdgd[id] = fresh ? "" : day();
+        });
+        // plusieurs paliers d'une même famille d'un coup : seul le plus haut est célébré
+        const nw0 = fresh ? [] : got.filter((b) => !seen.includes(b.id)),
+          nw = nw0.filter((b) => !nw0.some((o) => o.c.id == b.c.id && o.c.t > b.c.t));
+        S.bdg = ids;
+        S.bdgv = 2;
         save();
-        return setTimeout(() => fxBadge(nw[0]), 400);
+        if (nw.length) {
+          FX.bq = nw.slice(1);
+          return setTimeout(() => fxBadge(nw[0]), 400);
+        }
       }
-    } else save();
+    }
     if (typeof prLevel == "function") {
       const v = prLevel();
       if (S.lvlv && v.L > S.lvlv) setTimeout(() => fxLevel(v), 400);

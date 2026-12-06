@@ -93,43 +93,142 @@ function progPage() {
         "</div>"
       : "") +
     prRecords() +
-    '<div class="prgrid">' + prHeat() + "</div>" +
     prBadges() +
+    '<div class="prgrid">' + prHeat() + "</div>" +
     memo() +
     atlasStats()
   );
 }
-// badges : des médailles
-function prBadges() {
-  const st = stats(),
-    tm = Object.values(S.tm || {}).reduce((a, b) => a + b, 0),
-    bs = prBestStreak(),
-    started = Object.keys(S.jm || {}).length,
-    best = S.hist.length ? Math.max(...S.hist.map((h) => h.s)) : 0,
-    atl = ((S.atq || {}).hist || []).length,
-    B = [
-      ["flame", "#ff9f0a", "Une semaine", "7 jours d’affilée", bs, 7],
-      ["flame", "#ff375f", "Un mois", "30 jours d’affilée", bs, 30],
-      ["check", "#30d158", "Centurion", "100 QCM répondus", st.n, 100],
-      ["trophy", "#ffd60a", "Marathonien", "1 000 QCM répondus", st.n, 1000],
-      ["cards", "#ff9f0a", "Mémoire vive", "500 cartes révisées", S.fc || 0, 500],
-      ["target", "#0a84ff", "Presque parfait", "Une session à 16/20", best >= 16 ? 1 : 0, 1],
-      ["book", "#5e5ce6", "Lancé", "10 chapitres commencés", started, 10],
-      ["clock", "#30b0c7", "Dix heures", "10 h de travail", Math.floor(tm / 3600), 10],
-      ["atlas", "#64d2ff", "Anatomiste", "10 quiz dans l’atlas", atl, 10],
-    ],
-    got = B.filter((b) => b[4] >= b[5]).length;
+// ===== Badges : 9 familles à trois paliers (bronze, argent, or), même métal que les blasons de rang =====
+// Chaque badge a un identifiant stable (« qcm:2 » = QCM argent) : renommer un badge ne relance pas sa célébration.
+const BDG_MET = [
+    ["#f0c49a", "#a8632e", "Bronze"],
+    ["#eef1f5", "#8d97a5", "Argent"],
+    ["#ffe7a3", "#b8862e", "Or"],
+  ],
+  // [id, nom, icône, paliers, description d'un palier, unité courte]
+  BDG = [
+    ["flamme", "Régularité", "flame", [7, 30, 100], (n) => n + " jours d’affilée", (n) => n + " j"],
+    ["qcm", "QCM", "exam", [100, 1000, 5000], (n) => n.toLocaleString("fr-FR") + " QCM répondus", (n) => n.toLocaleString("fr-FR")],
+    ["cartes", "Mémoire", "cards", [500, 2500, 10000], (n) => n.toLocaleString("fr-FR") + " cartes révisées", (n) => n.toLocaleString("fr-FR")],
+    ["precision", "Précision", "target", [14, 16, 18], (n) => "Une série d’au moins 10 QCM à " + n + "/20", (n) => String(Math.round(n * 10) / 10).replace(".", ",") + "/20"],
+    ["programme", "Programme", "book", [10, 30, 60], (n) => n + " chapitres commencés", (n) => n + " chap."],
+    ["temps", "Endurance", "clock", [10, 50, 200], (n) => n + " h de travail", (n) => n + " h"],
+    ["jours", "Journées bouclées", "check", [10, 50, 150], (n) => n + " journées bouclées", (n) => String(n)],
+    ["diplomes", "Maîtrise", "trophy", [1, 10, 25], (n) => n + " diplôme" + (n > 1 ? "s" : "") + " de chapitre", (n) => String(n)],
+    ["atlas", "Anatomiste", "atlas", [10, 50, 200], (n) => n + " quiz dans l’atlas", (n) => String(n)],
+  ];
+// valeurs de l'utilisateur
+function bdgMine() {
+  const tm = Object.values(S.tm || {}).reduce((a, b) => a + b, 0),
+    v = {
+      flamme: typeof prBestStreak == "function" ? prBestStreak() : flame(),
+      qcm: stats().n,
+      cartes: S.fc || 0,
+      precision: Math.max(0, ...S.hist.filter((h) => (h.n || 0) >= 10).map((h) => +h.s || 0)),
+      programme: Object.keys(S.jm || {}).length,
+      temps: Math.floor(tm / 3600),
+      jours: S.days.length,
+      diplomes: Object.keys(S.dipl || {}).length,
+    };
+  if (typeof atlasOk != "function" || atlasOk()) v.atlas = ((S.atq || {}).hist || []).length;
+  return v;
+}
+// valeurs d'un membre, depuis les statistiques envoyées au serveur (vue administrateur)
+function bdgFromStats(st, atlas) {
+  const n = (x) => (Number.isFinite(+x) ? +x : 0);
+  return { flamme: n(st.flamme), qcm: n(st.qcm), cartes: n(st.cartes), programme: n(st.commences), temps: Math.floor(n(st.temps) / 60), jours: n(st.jours) };
+}
+// liste calculée : palier obtenu (0 à 3), palier suivant et progression
+function bdgCalc(v) {
+  return BDG.filter((b) => v[b[0]] !== undefined).map((b) => {
+    const x = v[b[0]],
+      t = b[3].filter((s) => x >= s).length,
+      nx = b[3][t];
+    return { id: b[0], n: b[1], ic: b[2], t, x, nx, p: nx ? Math.min(1, x / nx) : 1, b };
+  });
+}
+// médaille : disque métal du palier obtenu, ou silhouette sombre avec l'anneau du palier suivant
+function bdgMedal(c, cls) {
+  const m = BDG_MET[Math.max(0, c.t - 1)],
+    nm = BDG_MET[Math.min(2, c.t)];
   return (
-    '<div class="prc pgbd"><div class="pgbdh"><b>Badges</b><span><i style="width:' + Math.round((got / B.length) * 100) + '%"></i></span><small>' + got + " / " + B.length + "</small></div><div class=\"pgbg\">" +
-    B.map((b) => {
-      const ok = b[4] >= b[5],
-        p = Math.min(1, b[4] / b[5]);
-      return (
-        '<div class="pgb' + (ok ? " ok" : "") + '" style="--k:' + b[1] + ";--p:" + Math.round(p * 100) + '" title="' + esc(b[3]) + '"><span class="pgbm"><span>' + icn(b[0]) + "</span></span><b>" + esc(b[2]) + "</b><small>" + (ok ? "Obtenu" : Math.min(b[4], b[5]).toLocaleString("fr-FR") + " / " + b[5].toLocaleString("fr-FR")) + "</small><em>" + esc(b[3]) + "</em></div>"
-      );
-    }).join("") +
-    "</div></div>"
+    '<span class="bdm' + (c.t ? " ok" : "") + (cls ? " " + cls : "") + '" style="--m1:' + m[0] + ";--m2:" + m[1] + ";--n1:" + nm[1] + ";--p:" + Math.round(c.p * 100) + '"><span class="bdmi">' + icn(c.ic) + "</span>" +
+    (c.t ? '<span class="bdms">' + "<i></i>".repeat(c.t) + "</span>" : "") +
+    "</span>"
   );
+}
+// ce qu'il reste : « encore 940 », ou la note visée pour la précision
+const bdgLeft = (c) => (c.id == "precision" ? "viser " + c.b[5](c.nx) : "encore " + c.b[5](c.nx - c.x));
+const bdgNx = (c) => (c.nx ? c.n + " " + BDG_MET[c.t][2].toLowerCase() : null);
+// prochain badge : celui dont le palier suivant est le plus proche
+function bdgNextOf(L) {
+  return L.filter((c) => c.nx).sort((a, b) => b.p - a.p)[0] || null;
+}
+// pour la relance d'un membre (administration)
+function bdgNext(st, atlas) {
+  const c = bdgNextOf(bdgCalc(bdgFromStats(st, atlas)));
+  return c ? { n: bdgNx(c), left: c.b[5](c.nx - c.x) } : null;
+}
+// page Ma progression : toutes les familles
+function prBadges() {
+  const L = bdgCalc(bdgMine()),
+    got = L.reduce((a, c) => a + c.t, 0),
+    nx = bdgNextOf(L);
+  return (
+    '<div class="prc bdg" id="bdgs"><div class="bdgh"><b>Badges</b><small>' + got + " / " + L.length * 3 + "</small></div>" +
+    (nx ? '<button class="bdgnx" onclick="bdgOpen(\'' + nx.id + "')\">" + bdgMedal(Object.assign({}, nx, { t: 0 }), "sm") + "<span><small>Prochain</small><b>" + esc(bdgNx(nx)) + "</b></span><em>" + esc(bdgLeft(nx)) + "</em></button>" : "") +
+    '<div class="bdgg">' + L.map((c) => '<button class="bdgi" onclick="bdgOpen(\'' + c.id + "')\">" + bdgMedal(c) + "<b>" + esc(c.n) + "</b></button>").join("") + "</div></div>"
+  );
+}
+// Profil : bande compacte (derniers obtenus + prochain), mène à la page complète
+function bdgStripMine() {
+  const L = bdgCalc(bdgMine()),
+    dd = S.bdgd || {},
+    got = L.filter((c) => c.t).sort((a, b) => String(dd[b.id + ":" + b.t] || "").localeCompare(String(dd[a.id + ":" + a.t] || "")) || b.t - a.t).slice(0, 3),
+    nx = bdgNextOf(L);
+  if (!got.length && !nx) return "";
+  return (
+    '<button class="prc bdgs" onclick="R.ps=\'progres\';render();setTimeout(()=>$(\'bdgs\')?.scrollIntoView({block:\'start\'}),60)"><div class="bdgh"><b>Badges</b><small>' + L.reduce((a, c) => a + c.t, 0) + " / " + L.length * 3 + " " + icn("chev") + "</small></div>" +
+    '<div class="bdgsr">' + got.map((c) => bdgMedal(c, "sm")).join("") + (nx ? '<span class="bdgsn">' + bdgMedal(Object.assign({}, nx, { t: 0 }), "sm") + "<span><small>Prochain · " + esc(bdgLeft(nx)) + "</small><b>" + esc(bdgNx(nx)) + "</b></span></span>" : "") + "</div></button>"
+  );
+}
+// fiche d'un membre (administration)
+function bdgStrip(st, atlas) {
+  if (!st) return "";
+  const L = bdgCalc(bdgFromStats(st, atlas)),
+    got = L.filter((c) => c.t).sort((a, b) => b.t - a.t);
+  return (
+    '<div class="c adc bdga"><div class="adch"><b>Badges</b><small>' + L.reduce((a, c) => a + c.t, 0) + " paliers</small></div>" +
+    (got.length ? '<div class="bdgsr">' + got.map((c) => '<span class="bdga1">' + bdgMedal(c, "sm") + "<small>" + esc(c.n) + "</small></span>").join("") + "</div>" : '<p class="adgr" style="margin:0">Aucun badge pour l’instant.</p>') +
+    "</div>"
+  );
+}
+// détail d'un badge : les trois paliers
+function bdgOpen(id) {
+  const c = bdgCalc(bdgMine()).find((x) => x.id == id);
+  if (!c) return;
+  const dd = S.bdgd || {};
+  adSheet(esc(c.n), () =>
+    '<div class="bdgd">' + bdgMedal(c, "bdl") + "<p>" + (c.nx ? esc(c.b[5](c.x)) + " sur " + esc(c.b[5](c.nx)) + " pour le palier " + BDG_MET[c.t][2].toLowerCase() : "Tous les paliers obtenus") + "</p></div>" +
+    '<div class="bdgt">' +
+    c.b[3]
+      .map((s, i) => {
+        const ok = c.t > i,
+          d = dd[id + ":" + (i + 1)];
+        return '<div class="' + (ok ? "ok" : "") + '" style="--m1:' + BDG_MET[i][0] + ";--m2:" + BDG_MET[i][1] + '"><i></i><span><b>' + BDG_MET[i][2] + "</b><small>" + esc(c.b[4](s)) + "</small></span><em>" + (ok ? (d ? new Date(d + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : icn("check")) : Math.round(Math.min(1, c.x / s) * 100) + " %") + "</em></div>";
+      })
+      .join("") +
+    "</div>",
+  );
+}
+// paliers obtenus, en identifiants stables (pour la célébration)
+function bdgEarned() {
+  const out = [];
+  bdgCalc(bdgMine()).forEach((c) => {
+    for (let i = 1; i <= c.t; i++) out.push({ id: c.id + ":" + i, c: Object.assign({}, c, { t: i, p: 1 }), n: c.n + " " + BDG_MET[i - 1][2].toLowerCase(), d: c.b[4](c.b[3][i - 1]) });
+  });
+  return out;
 }
 // carte de niveau : anneau doré, rang suivant
 function prLevelCard() {
