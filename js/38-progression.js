@@ -86,7 +86,7 @@ function progPage() {
     atlasStats()
   );
 }
-// ===== Badges : 9 familles à trois paliers (bronze, argent, or), même métal que les blasons de rang =====
+// ===== Badges : 9 familles à quatre paliers (bronze, argent, or, platine), même métal que les blasons de rang =====
 // Chaque badge a un identifiant stable (« qcm:2 » = QCM argent) : renommer un badge ne relance pas sa célébration.
 const BDG_MET = [
     ["#f0c49a", "#a8632e", "Bronze"],
@@ -240,7 +240,7 @@ function bdgStrip(st, atlas) {
   const L = bdgCalc(bdgFromStats(st, atlas)),
     got = L.filter((c) => c.t).sort((a, b) => b.t - a.t);
   return (
-    '<div class="c adc bdga"><div class="adch"><b>Badges</b><small>' + L.reduce((a, c) => a + c.t, 0) + " paliers</small></div>" +
+    '<div class="c adc bdga"><div class="adch"><b>Badges</b><small>' + L.reduce((a, c) => a + c.t, 0) + " / " + L.length * 4 + " paliers obtenus</small></div>" +
     (got.length ? '<div class="bdgsr">' + got.map((c) => '<span class="bdga1">' + bdgMedal(c, "sm") + "<small>" + esc(c.n) + "</small></span>").join("") + "</div>" : '<p class="adgr" style="margin:0">Aucun badge pour l’instant.</p>') +
     "</div>"
   );

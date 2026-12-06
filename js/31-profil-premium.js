@@ -159,12 +159,12 @@ function profHome() {
     '<div class="prkpi">' +
     [
       [flame(), "jour" + (flame() > 1 ? "s" : "") + " d’affilée", "#ff8a00", "candle"],
-      [st.n, "QCM répondus", "#8a4be8", "counter"],
+      [st.n.toLocaleString("fr-FR"), "QCM répondus", "#8a4be8", "counter"],
       [String(st.moy).replace(".", ","), "moyenne /20", "#e0951a", "gauge"],
-      [S.fc || 0, "cartes révisées", "#ff6a3d", "drawer"],
+      [(S.fc || 0).toLocaleString("fr-FR"), "cartes révisées", "#ff6a3d", "drawer"],
       [fmtH(tm), "de travail", "#1f8fe0", "watch"],
     ]
-      .map((k) => '<div style="--k:' + k[2] + '">' + obSvg(k[3]) + "<b>" + k[0] + "</b><small>" + k[1] + "</small></div>")
+      .map((k) => '<div style="--k:' + k[2] + '">' + obSvg(k[3], k[0]) + "<b>" + k[0] + "</b><small>" + k[1] + "</small></div>")
       .join("") +
     "</div>" +
     prRecords() +

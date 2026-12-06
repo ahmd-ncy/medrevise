@@ -48,6 +48,12 @@ const OB = {
   // ticket d'invitation perforé
   invite: '<path d="M4 20h56v7a5 5 0 0 0 0 10v7H4v-7a5 5 0 0 0 0-10z" fill="#fff" transform="rotate(-10 32 32)"/><path d="M20 22v20" stroke="#d9d4c6" stroke-width="2" stroke-dasharray="2 3" transform="rotate(-10 32 32)"/><path d="M30 28h20M30 34h14" class="oas" stroke-width="3" stroke-linecap="round" transform="rotate(-10 32 32)"/>',
 };
-function obSvg(o) {
-  return '<span class="obo" aria-hidden="true"><svg viewBox="0 0 64 64">' + (OB[o] || "") + "</svg></span>";
+function obSvg(o, v) {
+  let g = OB[o] || "";
+  // le compteur affiche les quatre derniers chiffres de la vraie valeur
+  if (o == "counter" && v != null) {
+    const d = String(v).replace(/\D/g, "").slice(-4).padStart(4, "0");
+    g = g.replace(/<text x="(\d+)" y="37">\d<\/text>/g, (m0, x) => '<text x="' + x + '" y="37">' + d[[14, 26, 38, 50].indexOf(+x)] + "</text>");
+  }
+  return '<span class="obo" aria-hidden="true"><svg viewBox="0 0 64 64">' + g + "</svg></span>";
 }

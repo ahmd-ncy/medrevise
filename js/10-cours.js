@@ -69,9 +69,9 @@ function lst() {
               esc(m.nom) +
               "</h3><small>" +
               esc(m.prof || "") +
-              "</small></span><small>" +
+              "</small></span><small class=\"uemeta\">" +
               cc.length +
-              " chap. · " +
+              " chapitre" + (cc.length > 1 ? "s" : "") + "<br>" +
               nl +
               " livret" +
               (nl > 1 ? "s" : "") +

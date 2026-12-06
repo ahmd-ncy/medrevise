@@ -199,14 +199,20 @@ async function atlasDay() {
 // ---------- petits détails animés après chaque affichage : chiffres qui défilent, apparition en cascade ----------
 const mrCalm = () => S.anim === 0 || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 let mrLastTab = null;
+const mrSeen = new Set();
 function mrFx() {
   if (mrCalm()) return;
   const fresh = tab !== mrLastTab;
   mrLastTab = tab;
   if (!fresh) return;
+  // les entrées animées ne se jouent qu'à la première visite de chaque page dans la session
+  const seen = mrSeen.has(tab);
+  document.documentElement.classList.toggle("mrseen", seen);
+  if (seen) return;
+  mrSeen.add(tab);
   document.querySelectorAll(".hxn[data-n], .prkpi b, .libn b, .athn b").forEach((el) => {
     const txt = el.textContent,
-      m = txt.match(/^(\D*)(\d[\d\s ]*)(.*)$/);
+      m = txt.match(/^(\D*)(\d(?:[\d\s  ]*\d)?)(.*)$/);
     if (!m) return;
     const end = +m[2].replace(/\D/g, "");
     if (!end || end > 99999) return;
@@ -217,7 +223,7 @@ function mrFx() {
         e = 1 - Math.pow(1 - k, 3);
       el.textContent = m[1] + Math.round(end * e).toLocaleString("fr-FR") + m[3];
       if (k < 1 && el.isConnected) requestAnimationFrame(step);
-      else el.textContent = txt;
+      else el.textContent = m[1] + end.toLocaleString("fr-FR") + m[3];
     };
     requestAnimationFrame(step);
   });

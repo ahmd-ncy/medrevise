@@ -17,7 +17,7 @@ function coursHero() {
         ? '<button class="pbngo" onclick="($(\'lst\')||document.querySelector(\'#app details.ue\')).scrollIntoView({behavior:\'smooth\'})">' + icn("book") + " Ouvrir un livret</button>"
         : '<button class="pbngo" onclick="go(\'add\');R={add:\'dossier\'};render()">' + icn("plus") + " Ajouter mes cours</button>") +
     (typeof offBar == "function" ? offBar() : "") +
-    '</div><div class="pbns" aria-hidden="true"><i></i><i></i><div class="pbnc"' + (m ? ' style="--sc:' + m.couleur + '"' : "") + "><small>" + esc(m ? m.nom : "Mes cours") + "</small><b>" + nl + "</b><em>livret" + (nl > 1 ? "s" : "") + "</em></div></div></div>"
+    '</div><div class="pbns" aria-hidden="true"><i></i><i></i><div class="pbnc"' + (m ? ' style="--sc:' + m.couleur + '"' : "") + "><small>Mes cours</small><b>" + S.chap.length + "</b><em>chapitre" + (S.chap.length > 1 ? "s" : "") + "</em></div></div></div>"
   );
 }
 function gloHero(all, nCours, w) {
@@ -27,7 +27,7 @@ function gloHero(all, nCours, w) {
   return (
     '<div class="pbn pbg"><div class="pbnt"><span class="pbnk">Glossaire</span>' +
     "<h1>" + nCours.toLocaleString("fr-FR") + " terme" + (nCours > 1 ? "s" : "") + " à connaître</h1>" +
-    "<p>" + (favs ? favs + " favori" + (favs > 1 ? "s" : "") + " · " : "") + (hard ? hard + " difficile" + (hard > 1 ? "s" : "") + " · " : "") + "tirés de tes cours, de tes flashcards" + (typeof ATL == "object" && ATL.noms ? " et de tes atlas" : "") + "</p>" +
+    "<p>" + (favs ? favs + " favori" + (favs > 1 ? "s" : "") + " · " : "") + (hard ? hard + " difficile" + (hard > 1 ? "s" : "") + " · " : "") + "tirés de tes cours, de tes flashcards" + (typeof ATL == "object" && ATL.noms && atlasOk() ? " et de tes atlas" : "") + "</p>" +
     '<div class="pbnb"><button class="pbngo" onclick="gloQuiz()">' + icn("play") + ' Quiz des définitions</button><button class="pbn2" onclick="gloEdit()">' + icn("plus") + " Ajouter un terme</button></div>" +
     "</div>" +
     (w

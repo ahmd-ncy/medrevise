@@ -24,7 +24,7 @@ function concPage() {
       return k;
     })();
     return (
-      '<button class="cxe" style="--sc:' + col + '" onclick="concExam(\'' + f + "'," + n + "," + min + ')"' + (avail ? "" : " disabled") + '><span class="cxei">' + ic + "</span><small>Examen blanc</small><b>" + t + "</b><em>" + Math.min(n, avail) + " questions · " + min + " min" + (avail ? "" : " · aucun QCM") + "</em>" + (sub ? "<i>" + sub + "</i>" : "") + "</button>"
+      '<button class="cxe" style="--sc:' + col + '" onclick="concExam(\'' + f + "'," + n + "," + min + ')"' + (avail ? "" : " disabled") + '><span class="cxei">' + ic + "</span><b>" + t + "</b><em>" + Math.min(n, avail) + " questions · " + min + " min" + (avail ? "" : " · aucun QCM") + "</em>" + (sub ? "<i>" + sub + "</i>" : "") + "</button>"
     );
   };
   const heat = S.mat
@@ -48,7 +48,7 @@ function concPage() {
   return (
     '<div class="cxp"><div class="cxpt"><span class="cxk">Objectif concours</span>' +
     (ex
-      ? '<div class="cxn"><b>' + (jr || "J") + "</b><span>" + (jr ? "jour" + (jr > 1 ? "s" : "") + "<br>avant le concours" : "C’est le jour J !") + "</span></div><p>" + new Date(ex + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, (x) => x.toUpperCase()) + " · environ " + wk + " semaine" + (wk > 1 ? "s" : "") + "</p>"
+      ? '<div class="cxn"><b>' + (jr || "J") + "</b><span>" + (jr ? "jour" + (jr > 1 ? "s" : "") + "<br>avant le concours" : "C’est le jour J !") + "</span></div>"
       : '<h1>Ton concours</h1><p>Ajoute la date pour lancer le compte à rebours.</p><button class="b" onclick="profGo(\'reg\')">Régler la date</button>') +
     // la convocation : un billet à souche, le compte à rebours en gros
     '</div><div class="cxtk"><span class="cxtkh">Convocation</span><b>' + (ex ? (jr ? "J-" + jr : "J") : "?") + "</b><small>" + (ex ? new Date(ex + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "date à fixer") + '</small><span class="cxtkp"><i style="width:' + Math.round(pc * 100) + '%"></i></span><em>' + Math.round(pc * 100) + " % du programme commencé</em></div></div>" +

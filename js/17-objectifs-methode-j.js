@@ -505,7 +505,7 @@ function wkDay(d, i, cap, on, click) {
   return (
     '<button class="wd' + (on ? " on" : "") + (i == 0 ? " td" : "") + (d.min > cap ? " over" : "") + (n ? "" : " off") + '" onclick="' + click + '" aria-label="' + esc(dlab(d.d)) + " : " + d.rev.length + " rappels, " + d.neu.length + ' nouveaux chapitres"><small>' +
     (i ? dt.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "") : "Auj.") + " " + dt.getDate() +
-    "</small><b>" + (n || "—") + "</b><em>" + (n ? (n > 1 ? "chapitres" : "chapitre") : "libre") + '</em><span class="wg"><i style="width:' + pc + '%"></i></span><small class="wmn">' + (n ? fmtM(d.min) : "") + "</small></button>"
+    "</small><b>" + (n || "—") + "</b><em>" + (n ? "chap." : "libre") + '</em><span class="wg"><i style="width:' + pc + '%"></i></span><small class="wmn">' + (n ? fmtM(d.min) : "") + "</small></button>"
   );
 }
 function jWeek() {
@@ -585,7 +585,7 @@ function plan() {
   if (!S.chap.length) rythme = "Ajoute tes UE et tes chapitres pour construire ton planning.";
   else if (!q.length) rythme = "Tous tes chapitres sont commencés : il ne reste que les rappels.";
   else rythme = p.groups.map(gLine).join("<br>");
-  if (S.chap.length && !p.groups.some((g) => g.ex)) rythme += '<br><small class="m">Ajoute la date de ton concours : le rythme s’adapte seul.</small>';
+  if (S.chap.length && !S.exam && !p.groups.some((g) => g.ex)) rythme += '<br><small class="m">Ajoute la date de ton concours : le rythme s’adapte seul.</small>';
   const fin = !js0
     ? ""
     : js0.miss

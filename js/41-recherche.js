@@ -108,7 +108,7 @@ function srFind(q) {
       const s = srScore(e.t, q, e.d);
       if (s >= 0) R2.gl.push({ s, t: e.t, sub: srHi(e.d, q, 100), raw: true, col: "#30d158", go: "gloSheet('" + esc(e.n).replace(/'/g, "\\'") + "')" });
     }
-  if (typeof ATL == "object" && ATL.noms) {
+  if (typeof ATL == "object" && ATL.noms && atlasOk()) {
     const seen = new Set();
     for (const aid in ATL.noms) {
       const m = ATL.models.find((x) => x.id == aid);
@@ -134,7 +134,7 @@ function srPaint() {
     fb = $("srf");
   if (!box) return;
   const q = nz(SR.q);
-  fb.innerHTML = [["tout", "Tout"]].concat(SR_CAT.map((c) => [c[0], c[1]])).map((c) => '<button class="' + (SR.f == c[0] ? "on" : "") + '" onclick="SR.f=\'' + c[0] + "';SR.sel=0;srPaint()\">" + c[1] + "</button>").join("");
+  fb.innerHTML = [["tout", "Tout"]].concat(SR_CAT.filter((c) => c[0] != "3d" || atlasOk()).map((c) => [c[0], c[1]])).map((c) => '<button class="' + (SR.f == c[0] ? "on" : "") + '" onclick="SR.f=\'' + c[0] + "';SR.sel=0;srPaint()\">" + c[1] + "</button>").join("");
   if (q.length < 2) {
     // avant de taper : récents et programme du jour
     const rec = (S.lcs || []).map((id) => S.courses.find((x) => x.id == id)).filter(Boolean).slice(0, 4);

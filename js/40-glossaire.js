@@ -12,7 +12,7 @@ function gloOk(t) {
 }
 // construit (une fois par version du contenu) la liste des termes
 function gloBuild() {
-  const sig = S.courses.length + ":" + S.cards.length + ":" + S.chap.length + ":" + Object.keys(S.glo || {}).length + ":" + (localStorage.getItem("mr_atlas_fic") || "").length + ":" + (typeof ATL == "object" && ATL.noms ? 1 : 0);
+  const sig = (atlasOk() ? "a" : "") + S.courses.length + ":" + S.cards.length + ":" + S.chap.length + ":" + Object.keys(S.glo || {}).length + ":" + (localStorage.getItem("mr_atlas_fic") || "").length + ":" + (typeof ATL == "object" && ATL.noms ? 1 : 0);
   if (GLO && sig === GLO_SIG) return GLO;
   const map = new Map(),
     add = (term, def, src, rank) => {
@@ -56,8 +56,8 @@ function gloBuild() {
     if (m) add(m[1].replace(/^(le |la |les |l['’]|un |une )/i, ""), x.verso, { k: "carte", id: x.id, ch: x.ch }, 2);
     else if (r.split(" ").length <= 4 && !/\?$/.test(r)) add(r, x.verso, { k: "carte", id: x.id, ch: x.ch }, 2);
   }
-  // 3) fiches des atlas déjà ouverts
-  try {
+  // 3) fiches des atlas déjà ouverts (seulement avec l’accès à l’atlas)
+  if (atlasOk()) try {
     const F = JSON.parse(localStorage.getItem("mr_atlas_fic") || "{}");
     for (const aid in F)
       for (const k in F[aid]) {
@@ -66,7 +66,7 @@ function gloBuild() {
       }
   } catch (e) {}
   // 4) noms des structures 3D (sans définition)
-  if (typeof ATL == "object" && ATL.noms)
+  if (typeof ATL == "object" && ATL.noms && atlasOk())
     for (const aid in ATL.noms) for (const t of ATL.noms[aid]) if (t.length < 40) add(t.replace(/ (droite?|gauche)s?$/i, ""), "", { k: "3d", atl: aid }, 8);
   // 5) mes ajouts et corrections
   for (const k in S.glo || {}) {
@@ -139,7 +139,7 @@ function gloPage() {
   const chip = (k, t) => '<button class="' + (f == k ? "on" : "") + '" onclick="R.gf=\'' + k + "';R.gn=0;render()\">" + t + "</button>";
   return (
     (typeof gloHero == "function" ? gloHero(all, nCours, w) : "") +
-    '<div class="glf">' + chip("tout", "Tous") + chip("fav", "★ Favoris") + chip("dur", "Difficiles") + chip("abr", "Abréviations") + chip("3d", "Anatomie 3D") + S.mat.map((m) => chip("m:" + m.id, esc(m.nom))).join("") + "</div>" +
+    '<div class="glf">' + chip("tout", "Tous") + chip("fav", "★ Favoris") + chip("dur", "Difficiles") + chip("abr", "Abréviations") + (atlasOk() ? chip("3d", "Anatomie 3D") : "") + S.mat.map((m) => chip("m:" + m.id, esc(m.nom))).join("") + "</div>" +
     '<div class="glw">' +
     (shown.length
       ? '<div class="gll">' +

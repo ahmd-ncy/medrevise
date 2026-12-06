@@ -655,7 +655,7 @@ function fin() {
         miss.slice(0, 6).map((x) => '<div style="--sc:' + mof(x).couleur + '"><i></i><span>' + esc(q ? x.enonce : x.recto) + "</span></div>").join("") +
         (miss.length > 6 ? '<small class="m">et ' + (miss.length - 6) + " autre" + (miss.length - 6 > 1 ? "s" : "") + "</small>" : "") +
         "</div>"
-      : '<p class="rcpok">' + icn("check") + " Aucune erreur, rien à retravailler.</p>") +
+      : "") +
     '<div class="rcpb">' +
     (miss.length ? "<button class=\"big\" onclick=\"start('" + (q ? "qcm" : "cards") + "',MR_MISS)\">" + icn("play") + (q ? " Refaire mes erreurs" : " Revoir les cartes oubliées") + "</button>" : "") +
     (!q && typeof mixQcm == "function" && mixQcm().length ? "<button class=\"big\" onclick=\"qcmChain()\">" + icn("play") + " Enchaîner · " + mixQcm().length + " QCM</button>" : "") +

@@ -9,7 +9,7 @@ const adPhoto = (p) => (p && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p)
   adFirst = (m) => m.prenom || adName(m).split(" ")[0],
   adAv = (m, cls) => {
     const p = adPhoto(m.photo),
-      h = Math.abs(hash(String(m.user_id || m.email || ""))) % 360;
+      h = Math.round(Math.abs(hash(String(m.user_id || m.email || ""))) * 137.508) % 360; // angle d'or : deux noms voisins, deux couleurs éloignées
     return '<span class="adp ' + (cls || "") + '" style="--ah:' + h + '">' + (p ? '<img src="' + p + '" alt="">' : esc(adName(m)[0].toUpperCase())) + "</span>";
   },
   adAgo = (d) => {

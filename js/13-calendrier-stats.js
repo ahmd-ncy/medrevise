@@ -211,7 +211,7 @@ function memo() {
           '" width="9" height="' +
           (v ? Math.max(2, (v / mx) * 78) : 0).toFixed(1) +
           '" rx="2" fill="' +
-          (i ? "var(--ac)" : "var(--ko)") +
+          (i ? "var(--ac)" : "#ff453a") +
           '"><title>' +
           (i ? dShort(day(i)) : "Aujourd’hui") +
           " : " +
@@ -225,7 +225,7 @@ function memo() {
         (i) =>
           '<text x="' +
           (8.5 + i * 11.8).toFixed(1) +
-          '" y="102" font-size="9" text-anchor="middle" fill="var(--mut)">' +
+          '" y="102" font-size="9" text-anchor="' + (i == 29 ? "end" : "middle") + '" fill="var(--mut)">' +
           (i ? dShort(day(i)) : "Auj.") +
           "</text>",
       )

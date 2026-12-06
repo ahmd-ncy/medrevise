@@ -9,7 +9,7 @@ function homeV2() {
     all = d.o.length > 0 && nd === d.o.length,
     jr = S.exam ? Math.ceil((new Date(S.exam) - new Date(day())) / 864e5) : null,
     hr = new Date().getHours(),
-    hi = (hr >= 18 || hr < 5 ? "Bonsoir" : hr < 12 ? "Bonjour" : "Bon après-midi") + (S.name ? ", " + esc(S.name) : ""),
+    hi = (hr >= 18 || hr < 5 ? "Bonsoir" : hr < 12 ? "Bonjour" : "Bon après‑midi") + (S.name ? ", " + esc(S.name) : ""),
     empty = !S.chap.length && !S.qcm.length && !S.cards.length,
     ct = cardsToday(),
     qd = qcmDue().length,
@@ -89,7 +89,7 @@ function homeV2() {
     nE = S.err.length,
     ex = S.exam ? new Date(S.exam + "T12:00") : null;
   const tiles =
-    '<button class="hx hxc"' + st() + " onclick=\"go('cards');R.f='';R.due=true;render()\"" + (nC ? "" : " disabled") + '><span class="hxk">Flashcards</span><b class="hxn" data-n="' + nC + '">' + nC + "</b><small>" + (nC ? "carte" + (nC > 1 ? "s" : "") + " à revoir · ≈ " + Math.max(1, Math.round(nC * 0.25)) + " min" : "Tout est révisé") + '</small><span class="hxcs" aria-hidden="true"><i></i><i></i><i>' + icn("cards") + "</i></span></button>" +
+    '<button class="hx hxc"' + st() + " onclick=\"go('cards');R.f='';R.due=true;render()\"" + (nC ? "" : " disabled") + '><span class="hxk">Flashcards</span><b class="hxn" data-n="' + nC + '">' + nC + "</b><small>" + (nC ? "carte" + (nC > 1 ? "s" : "") + " à revoir · <span class=\"nw\">≈ " + Math.max(1, Math.round(nC * 0.25)) + " min</span>" : "Tout est révisé") + '</small><span class="hxcs" aria-hidden="true"><i></i><i></i><i>' + icn("cards") + "</i></span></button>" +
     '<button class="hx hxq"' + st() + ' onclick="qs(\'due\')"' + (qd ? "" : " disabled") + '><span class="hxk">QCM à revoir</span><b class="hxn" data-n="' + qd + '">' + qd + "</b><small>sur " + qT + " question" + (qT > 1 ? "s" : "") + '</small><span class="hxqg" aria-hidden="true">' +
     [...Array(12)].map((_, k) => "<i" + (k < Math.min(12, Math.ceil((qd / Math.max(1, qT)) * 12)) && qd ? ' class="on"' : "") + "></i>").join("") + "</span></button>" +
     '<button class="hx hxe"' + st() + ' onclick="errGo()"' + (nE ? "" : " disabled") + '><span class="hxsp" aria-hidden="true">' + "<i></i>".repeat(6) + '</span><span class="hxk">Carnet d’erreurs</span><b class="hxn" data-n="' + nE + '">' + nE + "</b><small>" + (nE ? "erreur" + (nE > 1 ? "s" : "") + " à corriger" : "Carnet vide, bravo") + "</small></button>" +
