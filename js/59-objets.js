@@ -47,6 +47,8 @@ const OB = {
   postit: '<path d="M10 12h44v34l-12 12H10z" fill="#fff59d" transform="rotate(-5 32 34)"/><path d="M42 58V48a2 2 0 0 1 2-2h10z" fill="#e8d96a" transform="rotate(-5 32 34)"/><path d="M17 26h28M17 33h28M17 40h18" stroke="rgba(0,0,0,.18)" stroke-width="2" transform="rotate(-5 32 34)"/><circle cx="32" cy="12" r="5" class="oa"/>',
   // ticket d'invitation perforé
   invite: '<path d="M4 20h56v7a5 5 0 0 0 0 10v7H4v-7a5 5 0 0 0 0-10z" fill="#fff" transform="rotate(-10 32 32)"/><path d="M20 22v20" stroke="#d9d4c6" stroke-width="2" stroke-dasharray="2 3" transform="rotate(-10 32 32)"/><path d="M30 28h20M30 34h14" class="oas" stroke-width="3" stroke-linecap="round" transform="rotate(-10 32 32)"/>',
+  // bulle de question
+  qbubble: '<path d="M10 10h44a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H30l-12 10v-10h-8a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" fill="#fff"/><path d="M26 23a6 6 0 1 1 9 5.200c-2 1.200-3 2.300-3 4.800" stroke-width="4" stroke-linecap="round" fill="none" class="oas"/><circle cx="32" cy="39" r="2.600" class="oa"/>',
 };
 function obSvg(o, v) {
   let g = OB[o] || "";

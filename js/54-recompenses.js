@@ -197,7 +197,7 @@ if (typeof progPage == "function") {
   progPage = function () {
     let h = _pp2.apply(this, arguments);
     h = '<button class="b wkbtn" onclick="wkOpen()">' + icn("play") + " Ma semaine en images</button>" + h;
-    return h.replace('<div class="prgrid">', dipShelf() + rkGallery() + '<div class="prgrid">');
+    return h.replace("<!--dip-->", dipShelf() + rkGallery());
   };
 }
 if (typeof render == "function") {

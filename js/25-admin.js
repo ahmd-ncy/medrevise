@@ -373,7 +373,7 @@ function adMember(uid) {
   return (
     '<div class="adm2">' +
     '<button class="adback" onclick="' + back[0] + '">' + icn("chev") + " " + back[1] + "</button>" +
-    '<div class="adid">' + adAv(m, "adbig") + '<div class="adidt"><h2>' + esc(adName(m)) + adMe(m) + "</h2><p>" + esc([m.filiere, m.fac].filter(Boolean).join(" · ") || m.email || "") + '</p><p class="adidm"><span class="adpill ' + s[0] + '">' + s[1] + "</span><span>" + adSeenTxt(m) + "</span></p></div></div>" +
+    '<div class="adid">' + (adMembers0().findIndex((x) => x.user_id == m.user_id) >= 0 ? '<span class="adno">N° ' + String(adMembers0().findIndex((x) => x.user_id == m.user_id) + 1).padStart(2, "0") + "</span>" : "") + adAv(m, "adbig") + '<div class="adidt"><h2>' + esc(adName(m)) + adMe(m) + "</h2><p>" + esc([m.filiere, m.fac].filter(Boolean).join(" · ") || m.email || "") + '</p><p class="adidm"><span class="adpill ' + s[0] + '">' + s[1] + "</span><span>" + adSeenTxt(m) + "</span></p></div></div>" +
     (m.bio ? '<p class="adbio">« ' + esc(m.bio) + " »</p>" : "") +
     (adm
       ? ""

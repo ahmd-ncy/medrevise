@@ -65,8 +65,9 @@ function progPage() {
     "</div>" +
     // courbe des notes
     '<h3 class="libh">Courbe de mes notes</h3><div class="c pgcv" id="chbox">' + chart() + "</div>" +
-    // maîtrise
-    '<div class="pg2">' + (typeof prMastery == "function" ? prMastery() : "") + '<div class="prc pgrad"><h3>Profil par UE</h3>' + ((radar().match(/<svg[\s\S]*?<\/svg>/) || [""])[0]) + '<p class="m" style="margin:6px 0 0;font-size:12.5px">Plus la forme s’étend vers une UE, mieux tu la réussis.</p></div></div>' +
+    // maîtrise : rosace, réussite par UE et profil réunis dans une seule carte à onglets
+    '<h3 class="libh">Maîtrise</h3><div class="pgmx" data-k="0"><div class="pgxs">' + ["Rosace", "Par UE", "Profil"].map((t, i) => '<button onclick="this.parentNode.parentNode.dataset.k=' + i + '">' + t + "</button>").join("") + "</div>" +
+    '<div class="pg2">' + (typeof prMastery == "function" ? prMastery() : "") + '<div class="prc pgrad"><h3>Profil par UE</h3>' + ((radar().match(/<svg[\s\S]*?<\/svg>/) || [""])[0]) + '<p class="m" style="margin:6px 0 0;font-size:12.5px">Plus la forme s’étend vers une UE, mieux tu la réussis.</p></div></div></div>' +
     (weak.length
       ? '<h3 class="libh">À retravailler en priorité</h3><div class="pgxk">' +
         weak
@@ -79,9 +80,9 @@ function progPage() {
           .join("") +
         "</div>"
       : "") +
-    prRecords() +
+    // Records et mosaïque restent sur le Profil : pas de doublon ici
     prBadges() +
-    '<div class="prgrid">' + prHeat() + "</div>" +
+    "<!--dip-->" +
     memo() +
     atlasStats()
   );

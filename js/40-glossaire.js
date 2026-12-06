@@ -54,7 +54,8 @@ function gloBuild() {
     const r = gloClean(x.recto),
       m = r.match(/^(?:qu['’]est[- ]ce (?:que|qu['’])\s*|d[ée]finition (?:de |du |des |d['’])?|d[ée]finis(?:sez)? |que signifie |que veut dire )(.+?)\s*\??$/i);
     if (m) add(m[1].replace(/^(le |la |les |l['’]|un |une )/i, ""), x.verso, { k: "carte", id: x.id, ch: x.ch }, 2);
-    else if (r.split(" ").length <= 4 && !/\?$/.test(r)) add(r, x.verso, { k: "carte", id: x.id, ch: x.ch }, 2);
+    // recto court sans question : souvent un terme, parfois une phrase (texte à trous) → rang plus faible
+    else if (r.split(" ").length <= 4 && !/\?$/.test(r)) add(r, x.verso, { k: "carte", id: x.id, ch: x.ch }, 5);
   }
   // 3) fiches des atlas déjà ouverts (seulement avec l’accès à l’atlas)
   if (atlasOk()) try {
@@ -103,7 +104,10 @@ function gloFav(n, ev) {
   render();
 }
 function gloDay(L) {
-  const c = L.filter((e) => e.d && gloKind(e) != "3d");
+  // mot du jour : un vrai terme (défini dans un livret ou par une carte « Qu'est-ce que… »), court, sans verbe conjugué en tête
+  const all = L.filter((e) => e.d && gloKind(e) != "3d"),
+    good = all.filter((e) => e.r <= 2 && e.t.split(/\s+/).length <= 3 && !/^(stabilis|permet|assur|particip|contien|est |sont |a |ont )/i.test(e.t)),
+    c = good.length ? good : all;
   if (!c.length) return null;
   let h = 0;
   for (const ch of day()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;

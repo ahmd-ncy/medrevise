@@ -306,9 +306,9 @@ function card() {
   return (
     sbar() +
     '<div class="flip fl2' + (R.v ? " on" : "") + '" style="--sc:' + m.couleur + '" role="button" tabindex="0" aria-label="Retourner la carte" onclick="flip()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();flip()}"><div class="fi">' +
-    '<div class="fc fcq"><div class="xfh"><span class="xft">' + icn("cards") + " Question</span><span class=\"xfs\">" + ICO(m) + " " + ue + "</span></div>" +
+    '<div class="fc fcq">' + obSvg("qbubble") + '<div class="xfh"><span class="xft">' + icn("cards") + " Question</span><span class=\"xfs\">" + ICO(m) + " " + ue + "</span></div>" +
     '<div class="xfb"><div class="fq">' + mt(c.recto) + "</div>" + im(c.img) + "</div>" +
-    '<div class="xff"><small>' + chp + '</small><span class="xfh2">' + icn("flip") + " Touche pour voir la réponse</span></div></div>" +
+    '<div class="xff"><small>' + chp + "</small></div></div>" +
     '<div class="fc back fca"><div class="xfh"><span class="xft">' + icn("bulb") + " Réponse</span><span class=\"xfs\">" + ICO(m) + " " + ue + "</span></div>" +
     '<div class="xfb"><p class="xfr">' + mt(c.recto) + '</p><div class="fq">' + mt(c.verso) + "</div></div>" +
     '<div class="xff"><small>' + chp + '</small><span class="xfh2">Comment c’était ?</span></div></div>' +
