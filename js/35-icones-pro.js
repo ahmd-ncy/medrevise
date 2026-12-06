@@ -18,6 +18,7 @@ Object.assign(IC, {
   play: '<path class="df" d="M7.5 5.4v13.2a1.1 1.1 0 0 0 1.7.94l10.5-6.6a1.1 1.1 0 0 0 0-1.88L9.2 4.46a1.1 1.1 0 0 0-1.7.94z"/>',
   check: '<circle class="df" cx="12" cy="12" r="9"/><path class="kn" d="m8 12.3 2.7 2.7 5.4-5.6"/>',
   clock: '<circle class="df" cx="12" cy="12" r="9"/><path class="kn" d="M12 7.2V12l3.2 2"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.4"/>',
   alert: '<path class="df" d="M10.3 4.3 2.9 17.4a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path class="kn" d="M12 9.4v4.2"/><circle class="dot" cx="12" cy="16.9" r="1.05"/>',
   edit: '<path class="df" d="M15.3 4.7a2.2 2.2 0 0 1 3.1 0l.9.9a2.2 2.2 0 0 1 0 3.1L9.1 18.9l-4.6 1.1 1.1-4.6z"/><path class="kn" d="m13.6 6.4 4 4"/>',
   pen: '<path d="M11 4.5H6.6a2.1 2.1 0 0 0-2.1 2.1v10.8a2.1 2.1 0 0 0 2.1 2.1h10.8a2.1 2.1 0 0 0 2.1-2.1V13"/><path class="df" d="M17.4 3.6a1.9 1.9 0 0 1 2.7 2.7l-7.5 7.5-3.3.8.8-3.3z"/>',

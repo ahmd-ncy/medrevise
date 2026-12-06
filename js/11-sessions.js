@@ -524,24 +524,13 @@ function bilan() {
   const tot = R.ans.reduce((x, a) => x + (a.dt || 0), 0),
     sl = R.ans.slice().sort((a, b) => (b.dt || 0) - (a.dt || 0))[0];
   return (
-    '<h3>Bilan par chapitre</h3><div style="text-align:left">' +
+    '<div class="bchs"><h3>Bilan par chapitre</h3>' +
     Object.keys(by)
       .map((c) => {
         const o = by[c],
-          p = o.p / o.n;
-        return (
-          "<div>" +
-          esc(mof({ ch: c }).nom + " › " + CH(c).titre) +
-          " <small>" +
-          pf(+o.p.toFixed(2)) +
-          " / " +
-          o.n +
-          '</small><div class="bar" style="--sc:' +
-          (p >= 0.75 ? "var(--ok)" : p >= 0.5 ? "var(--wn)" : "var(--ko)") +
-          '"><i style="width:' +
-          p * 100 +
-          '%"></i></div></div>'
-        );
+          p = o.p / o.n,
+          m = mof({ ch: c });
+        return '<div class="bch" style="--sc:' + m.couleur + ";--p:" + Math.round(p * 100) + '%"><span><b>' + esc(CH(c).titre) + "</b><small>" + esc(m.nom) + "</small></span><em>" + pf(+o.p.toFixed(2)) + " / " + o.n + "</em><i></i></div>";
       })
       .join("") +
     '<p style="margin:.6em 0 0"><small>Temps moyen par question : ' +
@@ -605,6 +594,23 @@ function vfn() {
   render();
   scrollTo(0, 0);
 }
+// bilan QCM : une copie rendue, note au stylo rouge entourée, la séance rejouée en pastilles
+function rcpCopie(s, n, ex) {
+  const pl = (k, a, b) => k + " " + (k > 1 ? b : a),
+    A = R.ans || [],
+    ju = A.filter((x) => x.g).length,
+    pa = A.filter((x) => !x.g && (x.pt || 0) > 0).length,
+    fa = n - ju - pa,
+    ap = s >= 16 ? "Très bien" : s >= 13 ? "Bien" : s >= 10 ? "Assez bien" : s >= 7 ? "Peut mieux faire" : "À reprendre",
+    k = (R.mode == "exam" ? "Examen blanc" : R.mode == "vf" ? "Vrai ou faux" : "Entraînement") + " · " + (R.defi ? "Défi du jour" : lab(R.f || ""));
+  return (
+    '<div class="rcpc"><div class="rcpct"><span class="rcpk">' + esc(k) + '</span><b class="rcpap">' + ap + "</b>" +
+    "<p>" + [ju && pl(ju, "juste", "justes"), pa && pl(pa, "partiel", "partiels"), fa && pl(fa, "faux", "faux")].filter(Boolean).join(" · ") + "</p>" +
+    '<p class="rcppt">' + pf(+R.s.toFixed(2)) + " point" + (R.s > 1 ? "s" : "") + " sur " + n + "</p></div>" +
+    '<div class="rcpnt"><svg viewBox="0 0 120 90" aria-hidden="true"><path class="rcpcir" pathLength="1" d="M18 50C14 26 40 10 66 12c26 2 44 18 40 38-4 22-30 32-56 28C26 75 10 62 16 44"/></svg><b>' + String(s).replace(".", ",") + "</b><small>/20</small></div>" +
+    '<div class="rcpdt" aria-label="Tes réponses dans l’ordre">' + A.map((x, i) => '<i class="' + (x.g ? "ok" : (x.pt || 0) > 0 ? "pa" : "ko") + '" style="--d:' + (0.5 + i * 0.04).toFixed(2) + 's"></i>').join("") + "</div></div>"
+  );
+}
 function fin() {
   clearInterval(IV);
   const q = R.k == "qcm",
@@ -628,19 +634,20 @@ function fin() {
   let h =
     '<div class="rcp' + (sc20 >= 15 ? " top" : "") + '" style="--rc:' + col + '">' +
     (sc20 >= 15 ? '<div class="rcpf" aria-hidden="true">' + "<i></i>".repeat(14) + "</div>" : "") +
-    '<div class="rcph"><svg class="rcpr" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C * (1 - Math.min(1, sc20 / 20)) + '" transform="rotate(-90 60 60)" class="rcpa" style="--c0:' + C + '"/></svg>' +
+    (q ? rcpCopie(s, n, ex) : '<div class="rcph"><svg class="rcpr" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C * (1 - Math.min(1, sc20 / 20)) + '" transform="rotate(-90 60 60)" class="rcpa" style="--c0:' + C + '"/></svg>' +
     '<div class="rcpn"><b>' + (q ? String(s).replace(".", ",") : R.s) + "</b><small>/" + (q ? 20 : n) + "</small></div>" +
     '<div class="rcpt"><span class="rcpk">' + (q ? (ex ? "Examen blanc" : R.mode == "vf" ? "Vrai ou faux" : "Entraînement") : "Flashcards") + " · " + esc(R.defi ? "Défi du jour" : lab(R.f || "")) + "</span><h2>" +
     (sc20 >= 15 ? "Excellent !" : sc20 >= 10 ? "Bien joué" : "Continue, ça vient") + "</h2><p>" +
-    (q ? pf(+R.s.toFixed(2)) + " point" + (R.s > 1 ? "s" : "") + " sur " + n : R.s + " carte" + (R.s > 1 ? "s" : "") + " sue" + (R.s > 1 ? "s" : "") + " sur " + n) + "</p></div></div>" +
+    (q ? pf(+R.s.toFixed(2)) + " point" + (R.s > 1 ? "s" : "") + " sur " + n : R.s + " carte" + (R.s > 1 ? "s" : "") + " sue" + (R.s > 1 ? "s" : "") + " sur " + n) + "</p></div></div>") +
     '<div class="rcpg">' +
     [
-      ["check", "#30d158", q ? R.ans.filter((x) => x.g).length + "/" + n : R.s + "/" + n, "réussi" + (q ? "s" : "es")],
+      q ? null : ["check", "#30d158", R.s + "/" + n, "réussies"],
       ["alert", "#ff453a", miss.length, "à retravailler"],
       ["clock", "#0a84ff", mm(dur), "de session"],
       ["flame", "#ff9f0a", flame() + " j", "de série"],
     ]
-      .map((k) => '<div style="--k:' + k[1] + '">' + icn(k[0]) + "<b>" + k[2] + "</b><small>" + k[3] + "</small></div>")
+      .filter(Boolean)
+      .map((k) => '<div style="--k:' + k[1] + '"><span class="rcpi">' + icn(k[0]) + "</span><b>" + k[2] + "</b><small>" + k[3] + "</small></div>")
       .join("") +
     "</div>" +
     (miss.length
@@ -677,25 +684,18 @@ function fin() {
   if (ex)
     h +=
       bilan() +
-      "<h3>Correction</h3>" +
+      '<h3 class="crvh">Correction</h3>' +
       R.ans
         .map(
           (a) =>
-            '<div class="c rv ' +
-            (a.g ? "g" : "") +
-            '"><b>' +
-            (a.g ? "✔ " : a.pt > 0 ? "◐ " : "✘ ") +
-            esc(a.q.enonce) +
-            "</b> <small>(" +
-            pf(a.pt ?? 0) +
-            " pt)</small><br><small>Bonnes réponses : " +
+            '<div class="crv ' + (a.g ? "ok" : (a.pt || 0) > 0 ? "pa" : "ko") + '"><i></i><div><b>' + esc(a.q.enonce) + "</b><small>Bonnes réponses : " +
             esc(
               a.q.props
                 .filter((p) => p.ok)
                 .map((p) => p.l + ". " + p.t)
                 .join(" · "),
             ) +
-            "</small></div>",
+            "</small></div><em>" + pf(a.pt ?? 0) + " pt</em></div>",
         )
         .join("");
   if (dd().cel === 1) {

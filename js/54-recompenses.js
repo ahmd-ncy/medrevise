@@ -82,7 +82,7 @@ function dipShelf() {
   const ds = Object.entries(S.dipl || {}).filter(([id]) => CH(id).id);
   return (
     '<div class="prc dipc"><div class="prh"><b>Mes diplômes</b><small class="m">' + (ds.length ? ds.length + " chapitre" + (ds.length > 1 ? "s" : "") + " maîtrisé" + (ds.length > 1 ? "s" : "") : "Maîtrise un chapitre (80 % en QCM et flashcards) pour obtenir ton premier diplôme.") + "</small></div>" +
-    (ds.length ? '<div class="dipg">' + ds.sort((a, b) => (a[1] < b[1] ? 1 : -1)).map(([id, d]) => '<button onclick="dipShow(\'' + id + "')\">" + dipParch(CH(id), d) + "</button>").join("") + "</div>" : "") +
+    (ds.length ? '<div class="dipg">' + ds.sort((a, b) => (a[1] < b[1] ? 1 : -1)).map(([id, d]) => '<button onclick="dipShow(\'' + id + "')\">" + dipParch(CH(id), d) + "</button>").join("") + "</div>" : '<div class="dipgh" aria-hidden="true"><i></i><span>Diplôme</span><em></em><i></i></div>') +
     "</div>"
   );
 }

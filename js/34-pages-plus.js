@@ -35,8 +35,9 @@ function coursShelf() {
   const today = D ? D.rev.concat(D.neu).filter((r) => !r.done).slice(0, 6) : [];
   return (
     (today.length
-      ? '<h3 class="libh">À travailler aujourd’hui <small>' + today.length + '</small></h3><div class="libtd">' +
+      ? '<h3 class="libh">À lire maintenant' + (today.length > 1 ? ' <button class="lnk libmore" onclick="go(&#39;plan&#39;)">et ' + (today.length - 1) + " autre" + (today.length > 2 ? "s" : "") + " au programme</button>" : "") + '</h3><div class="libtd">' +
         today
+          .slice(0, 1)
           .map((r) => {
             const c = r.c,
               m = M(c.mid),
@@ -99,6 +100,18 @@ function subjTiles(k) {
       "</div></div>";
   return h;
 }
+// banque vide : une copie blanche (QCM) ou des fiches vierges (cartes), et deux chemins
+function emptyBank(q) {
+  const art = q
+    ? '<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="22" y="10" width="62" height="80" rx="5" fill="#fbf8f0" transform="rotate(-5 53 50)"/><g transform="rotate(-5 53 50)" stroke-linecap="round"><path d="M32 12v76" stroke="rgba(255,59,48,.5)" stroke-width="1.4"/><path d="M36 28h40M36 40h40M36 52h40M36 64h40M36 76h26" stroke="rgba(10,132,255,.18)" stroke-width="1.4"/></g><g transform="rotate(38 82 54)"><rect x="76" y="14" width="10" height="64" rx="2.5" fill="#5e5ce6"/><rect x="76" y="14" width="10" height="9" rx="2.5" fill="#3634a3"/><path d="M76 78h10l-5 11z" fill="#f2d3a2"/><path d="M79.600 85.500h2.800L81 89z" fill="#333"/></g></svg>'
+    : '<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="24" y="22" width="66" height="46" rx="6" fill="#e9e4d6" transform="rotate(-9 57 45)"/><rect x="28" y="26" width="66" height="46" rx="6" fill="#f3efe3" transform="rotate(-3 61 49)"/><rect x="32" y="30" width="66" height="46" rx="6" fill="#fbf8f0"/><path d="M40 44h50M40 54h50M40 64h30" stroke="rgba(10,132,255,.18)" stroke-width="1.4" stroke-linecap="round"/><circle cx="96" cy="30" r="13" fill="#ff9f0a"/><path d="M96 24v12M90 30h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  return (
+    '<div class="ebk"><div class="ebka">' + art + "</div><b>" + (q ? "Ta copie est encore blanche" : "Ton paquet est vide") + "</b><p>" +
+    (q ? "Importe tes QCM ou écris le premier : ils arrivent ici, rangés par UE." : "Importe tes flashcards ou crée la première : la répétition espacée s’occupe du reste.") + "</p>" +
+    '<div class="ebkb"><button class="big" onclick="go(\'add\');R={add:\'json\'};render()">' + icn("file") + " Importer un fichier</button>" +
+    '<button class="b" onclick="go(\'add\');R={add:\'' + (q ? "qcm" : "card") + '\'};render()">' + (q ? "Écrire un QCM" : "Créer une carte") + "</button></div></div>"
+  );
+}
 function intro2(k) {
   const q = k == "qcm",
     c = R.f == "atl" && q && typeof atlasQcmCount == "function" ? atlasQcmCount() : pick(k).length,
@@ -127,6 +140,7 @@ function intro2(k) {
     rows += crow("clock", "Cartes", segc([["1", "À réviser"], ["0", "Toutes"]], R.due === false ? "0" : "1", "sd"),
       R.due === false ? "Toutes les cartes du sujet, nouvelles ou déjà vues." : "À revoir aujourd’hui + " + (S.ncd ?? 20) + " nouvelles par jour.");
   rows += crow("focus", "Mode focus", tgl(S.sfo !== 0, "sfoS"), "Pendant la session, les barres disparaissent : seulement la question.");
+  if (!(q ? S.qcm : S.cards || []).length) return '<h2 class="ti">' + (q ? "QCM" : "Flashcards") + "</h2>" + emptyBank(q);
   const note = ex ? "Pas de correction pendant l’épreuve : note /20 et correction à la fin." : vf ? "Chaque proposition est jugée seule. Ces sessions ne comptent pas dans ta courbe de notes." : "";
   return (
     '<h2 class="ti">' + (q ? "QCM" : "Flashcards") + "</h2>" + (R.done || "") +

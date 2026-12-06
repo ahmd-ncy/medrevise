@@ -169,7 +169,7 @@ function errs() {
     '<div class="r2" style="margin-bottom:6px"><button class="big" ' +
     (qe.length ? "" : "disabled ") +
     'onclick="errGo()">' + icn("play") + ' Corriger mes erreurs</button><button class="big bvei" onclick="go(\'veille\')">' + icn("clock") + ' Veille d’examen</button></div>' +
-    sec("s_car", "Carnet d’erreurs", qe.length, carnet, 1) +
+    sec("s_car", "Par UE", qe.length, carnet, 1) +
     sec(
       "s_cd",
       "Cartes difficiles",

@@ -648,7 +648,7 @@ function atlasAdminFiles() {
 }
 function atlasPage() {
   if (!atlasOk())
-    return '<div class="bn"><h2 class="ti">Atlas 3D</h2><p class="m">L’atlas 3D est ouvert sur invitation. Demande l’accès à l’administrateur.</p></div>';
+    return '<h2 class="ti">Atlas 3D</h2><div class="atno"><svg viewBox="0 0 120 110" aria-hidden="true"><path class="atlkh" pathLength="1" d="M60 98C30 78 14 60 14 40 14 24 26 13 40 13c9 0 16 5 20 12 4-7 11-12 20-12 14 0 26 11 26 27 0 20-16 38-46 58z"/><path class="atlkv" pathLength="1" d="M48 14c4 12 6 24 4 38M74 15c-3 10-2 20 3 30M60 25v20"/><g transform="translate(78 62)"><path d="M6 14v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#b8862e" stroke-width="3.2"/><rect x="2" y="13" width="24" height="19" rx="5" fill="url(#atlkg)"/><circle cx="14" cy="21.500" r="2.400" fill="#7a5a1e"/><path d="M14 22.500v4" stroke="#7a5a1e" stroke-width="2.200" stroke-linecap="round"/></g><defs><linearGradient id="atlkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#b8862e"/></linearGradient></defs></svg><b>L’atlas 3D est sur invitation</b><p>Cœur, poumons, thorax : des modèles à tourner dans tous les sens. Demande l’accès à l’administrateur.</p></div>';
   if (R.atl) return '<div class="bn atwait"><p class="m">Ouverture de l’atlas…</p></div>';
   if (!ATL.files) setTimeout(atlasFilesLoad, 0);
   setTimeout(() => typeof atlasOffPaint == "function" && atlasOffPaint(), 400);

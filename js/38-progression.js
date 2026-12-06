@@ -53,9 +53,9 @@ function progPage() {
     '<div class="pgh"><div class="pghr"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"/><circle cx="70" cy="70" r="58" fill="none" stroke="' + rc + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + C * (1 - rd.v / 100) + '" transform="rotate(-90 70 70)" class="rcpa" style="--c0:' + C + '"/></svg>' +
     '<div><b>' + rd.v + "</b><small>/100</small></div></div>" +
     '<div class="pght"><span class="pghk">Indice de préparation</span><h1>' + lbl + "</h1>" +
-    '<div class="pghm"><span><i style="width:' + Math.round(rd.cov * 100) + '%"></i></span><small>Programme commencé · ' + Math.round(rd.cov * 100) + " %</small></div>" +
-    '<div class="pghm"><span><i style="width:' + Math.round(rd.succ * 100) + '%"></i></span><small>Réussite en QCM · ' + Math.round(rd.succ * 100) + " %</small></div>" +
-    '<div class="pghm"><span><i style="width:' + Math.round(rd.reg * 100) + '%"></i></span><small>Régularité sur 14 jours · ' + Math.round(rd.reg * 100) + " %</small></div></div>" +
+    '<div class="pghm"><span><i style="width:' + Math.round(rd.cov * 100) + '%"></i></span><small>Programme commencé · ' + Math.round(rd.cov * 100) + " %</small></div>" +
+    '<div class="pghm"><span><i style="width:' + Math.round(rd.succ * 100) + '%"></i></span><small>Réussite en QCM · ' + Math.round(rd.succ * 100) + " %</small></div>" +
+    '<div class="pghm"><span><i style="width:' + Math.round(rd.reg * 100) + '%"></i></span><small>Régularité sur 14 jours · ' + Math.round(rd.reg * 100) + " %</small></div></div>" +
     '<div class="pghn"><small>Moyenne aux QCM</small><b>' + (moy === null ? "–" : pgNum(moy, 1)) + "<i>/20</i></b>" + (notes.length > 1 ? pgSpark(notes, 180, 56, "#fff") + "<small>" + notes.length + " dernières sessions</small>" : "<small>Fais une session pour voir ta courbe</small>") + "</div></div>" +
     // semaine
     '<h3 class="libh">Cette semaine</h3><div class="pgxg">' +
@@ -148,17 +148,70 @@ function bdgCalc(v) {
     return { id: b[0], n: b[1], ic: b[2], t, x, nx, p: nx ? Math.min(1, x / nx) : 1, b };
   });
 }
-// médaille : disque métal du palier obtenu, ou silhouette sombre avec l'anneau du palier suivant
+// médaille : emblème propre à la famille, frappé dans le métal ; forme selon le palier
+// (bronze rond, argent cranté, or en rosace avec ruban) ; verrouillée = empreinte en creux.
+// Autour, trois segments : un par palier, le segment en cours se remplit.
+const BDG_GLY = {
+  flamme: '<path class="g" d="M12 2c1 4 5.5 6 5.5 11.5a5.5 5.5 0 0 1-11 0c0-2.3 1.1-3.9 2.2-5 0 2.2 1 3.2 2.1 3.3C9.700 8.700 10.900 5.400 12 2z"/><path class="h" d="M12.300 12.200c.7 1.500 2.100 2.300 2.100 4a2.400 2.400 0 0 1-4.800 0c0-1.100.6-1.800 1.100-2.200.2 1 .7 1.300 1.100 1.300-.3-1.100.1-2.100.5-3.100z"/>',
+  qcm: '<path class="g" d="M5 2.500h10.500l3.500 3.500v15.500H5z"/><path class="hs" d="M8 13l2.700 2.700L16.300 10"/>',
+  cartes: '<path class="g" d="M11.300 4.200C9.800 2.900 7.200 3.200 6.300 5 4.400 5.100 3.200 6.900 3.800 8.600 2.300 9.600 2.300 12 3.700 13c-.5 1.900.9 3.600 2.900 3.500.6 1.700 2.600 2.600 4.700 1.700z"/><path class="g" d="M12.700 4.200c1.500-1.300 4.100-1 5 .8 1.900.1 3.100 1.900 2.500 3.600 1.500 1 1.500 3.400.1 4.400.5 1.900-.9 3.600-2.900 3.500-.6 1.700-2.600 2.600-4.700 1.700z"/><path class="hs" d="M8.500 7.500c1 .5 1.400 1.400 1.200 2.500M6 12c1.200-.4 2.400 0 3 1M15.500 7.500c-1 .5-1.400 1.400-1.200 2.500M18 12c-1.200-.4-2.400 0-3 1M12 4.500v13.500"/><path class="g" d="M10.500 18.800h3l-.4 2.700h-2.200z"/>',
+  precision: '<circle class="g" cx="11" cy="13" r="9"/><circle class="h" cx="11" cy="13" r="6"/><circle class="g" cx="11" cy="13" r="3"/><path class="hs" d="M11 13l8.500-8.500"/><path class="g" d="M17.500 2.500l4 4-2.500.5-2-2z"/>',
+  programme: '<path class="g" d="M2.500 6.500c3.200-1.700 6.300-1.700 9.500 0v13.500c-3.200-1.700-6.300-1.700-9.500 0zM21.500 6.500c-3.200-1.700-6.300-1.700-9.500 0v13.500c3.200-1.700 6.300-1.700 9.500 0z"/><path class="hs" d="M5 10c1.700-.6 3.300-.6 5 0M5 13c1.700-.6 3.300-.6 5 0M14 10c1.700-.6 3.300-.6 5 0"/>',
+  temps: '<path class="g" d="M5.500 2.500h13v2.200c0 3.200-3.100 5.300-4.700 7.300 1.600 2 4.700 4.100 4.700 7.300v2.200h-13v-2.200c0-3.200 3.100-5.300 4.700-7.300-1.600-2-4.700-4.100-4.700-7.300z"/><path class="h" d="M8.700 19.300c0-1.500 1.700-2.600 3.300-3.600 1.600 1 3.300 2.100 3.300 3.600zM9.800 7h4.400c-.5 1.100-1.300 1.700-2.200 2.400-.9-.7-1.700-1.300-2.200-2.400z"/>',
+  jours: '<rect class="g" x="3.500" y="5" width="17" height="16" rx="2.500"/><path class="hs" d="M8 3v4M16 3v4"/><path class="hs" d="M8.500 14l2.500 2.500 4.800-5"/>',
+  diplomes: '<path class="g" d="M12 3.500l10.500 5.200L12 14 1.500 8.700z"/><path class="g" d="M6 11.300v4.500c2.700 2.600 9.300 2.600 12 0v-4.500L12 14.300z"/><path class="hs" d="M20.500 9.300v6.500"/>',
+  atlas: '<path class="g" d="M12 2.500c-4.700 0-8.300 3.300-8.300 7.800 0 2.500 1.100 4.200 2.600 5.300V19h3.200v-2h1.200v2h2.600v-2h1.200v2h3.200v-3.400c1.500-1.100 2.600-2.800 2.600-5.300 0-4.500-3.600-7.800-8.300-7.800z"/><circle class="h" cx="8.900" cy="11" r="2.100"/><circle class="h" cx="15.100" cy="11" r="2.100"/>',
+};
+let BDG_UID = 0;
+// contour de la pièce selon le palier (centre 32,30)
+function bdgShape(t) {
+  const P = (k, r1, r2) => {
+    let d = "";
+    for (let i = 0; i < k * 2; i++) {
+      const r = i % 2 ? r2 : r1,
+        a = (Math.PI * i) / k - Math.PI / 2;
+      d += (i ? "L" : "M") + (32 + r * Math.cos(a)).toFixed(2) + " " + (30 + r * Math.sin(a)).toFixed(2);
+    }
+    return d + "Z";
+  };
+  return t == 3 ? P(12, 26.5, 23.5) : t == 2 ? P(30, 25.5, 24) : "M32 5a25 25 0 1 1 0 50a25 25 0 1 1 0-50Z";
+}
 function bdgMedal(c, cls) {
-  const m = BDG_MET[Math.max(0, c.t - 1)],
-    nm = BDG_MET[Math.min(2, c.t)];
+  const t = c.t,
+    m = BDG_MET[Math.max(0, t - 1)],
+    nm = BDG_MET[Math.min(2, t)],
+    id = "bdg" + ++BDG_UID,
+    gl = BDG_GLY[c.id] || "",
+    // trois segments autour : un par palier
+    seg = [0, 1, 2]
+      .map((i) => {
+        const a0 = -90 + i * 120 + 6,
+          a1 = a0 + 108,
+          f = t > i ? 1 : t == i ? c.p : 0,
+          arc = (x0, x1) => {
+            const r = 30.5,
+              P = (a) => (32 + r * Math.cos((a * Math.PI) / 180)).toFixed(2) + " " + (30 + r * Math.sin((a * Math.PI) / 180)).toFixed(2);
+            return "M" + P(x0) + "A" + r + " " + r + " 0 0 1 " + P(x1);
+          };
+        return '<path class="bdsg" d="' + arc(a0, a1) + '"/>' + (f > 0.01 ? '<path class="bdsf" style="stroke:' + (t > i ? BDG_MET[i][1] : nm[1]) + '" d="' + arc(a0, a0 + 108 * Math.min(1, f)) + '"/>' : "");
+      })
+      .join(""),
+    sh = bdgShape(Math.max(1, t)),
+    g = '<g transform="translate(15.200 13.200) scale(1.4)">' + gl + "</g>";
   return (
-    '<span class="bdm' + (c.t ? " ok" : "") + (cls ? " " + cls : "") + '" style="--m1:' + m[0] + ";--m2:" + m[1] + ";--n1:" + nm[1] + ";--p:" + Math.round(c.p * 100) + '"><span class="bdmi">' + icn(c.ic) + "</span>" +
-    (c.t ? '<span class="bdms">' + "<i></i>".repeat(c.t) + "</span>" : "") +
-    "</span>"
+    '<span class="bdm' + (t ? " ok" : "") + (t == 3 ? " or" : "") + (cls ? " " + cls : "") + '" style="--m1:' + m[0] + ";--m2:" + m[1] + ";--n1:" + nm[1] + '">' +
+    '<svg class="bdv" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="' + id + 'g" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="' + m[0] + '"/><stop offset="1" stop-color="' + m[1] + '"/></radialGradient><clipPath id="' + id + 'c"><path d="' + sh + '"/></clipPath></defs>' +
+    seg +
+    (t
+      ? (t == 3 ? '<path class="bdrb" d="M23 38l-10 31 7.500-4.500 5.500 6 7.500-27z"/><path class="bdrb r2" d="M41 38l10 31-7.500-4.500-5.500 6-7.500-27z"/>' : "") +
+        '<path d="' + sh + '" fill="url(#' + id + 'g)" class="bdpc"/>' +
+        '<circle cx="32" cy="30" r="19.500" class="bdrg"/>' +
+        '<g class="bdem" style="--e:' + m[1] + '"><g transform="translate(0 .8)" class="bdlo">' + g + "</g>" + g + "</g>" +
+        '<g clip-path="url(#' + id + 'c)"><rect class="bdsh" x="-40" y="-10" width="18" height="90" transform="rotate(20 32 30)"/></g>'
+      : '<path d="' + bdgShape(1) + '" class="bdho"/><path d="' + bdgShape(1) + '" class="bdho2"/><g class="bdem0">' + g + "</g>") +
+    "</svg></span>"
   );
 }
-// ce qu'il reste : « encore 940 », ou la note visée pour la précision
 const bdgLeft = (c) => (c.id == "precision" ? "viser " + c.b[5](c.nx) : "encore " + c.b[5](c.nx - c.x));
 const bdgNx = (c) => (c.nx ? c.n + " " + BDG_MET[c.t][2].toLowerCase() : null);
 // prochain badge : celui dont le palier suivant est le plus proche
@@ -216,7 +269,7 @@ function bdgOpen(id) {
       .map((s, i) => {
         const ok = c.t > i,
           d = dd[id + ":" + (i + 1)];
-        return '<div class="' + (ok ? "ok" : "") + '" style="--m1:' + BDG_MET[i][0] + ";--m2:" + BDG_MET[i][1] + '"><i></i><span><b>' + BDG_MET[i][2] + "</b><small>" + esc(c.b[4](s)) + "</small></span><em>" + (ok ? (d ? new Date(d + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : icn("check")) : Math.round(Math.min(1, c.x / s) * 100) + " %") + "</em></div>";
+        return '<div class="' + (ok ? "ok" : "") + '" style="--m1:' + BDG_MET[i][0] + ";--m2:" + BDG_MET[i][1] + '">' + bdgMedal(Object.assign({}, c, { t: ok ? i + 1 : 0, p: ok ? 1 : Math.min(1, c.x / s) }), "xs") + '<span><b>' + BDG_MET[i][2] + "</b><small>" + esc(c.b[4](s)) + "</small></span><em>" + (ok ? (d ? new Date(d + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : icn("check")) : Math.round(Math.min(1, c.x / s) * 100) + " %") + "</em></div>";
       })
       .join("") +
     "</div>",

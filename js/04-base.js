@@ -213,19 +213,24 @@ const BAR = {
 function ask(m, fn, ok) {
   const d = document.createElement("div");
   d.id = "md";
+  // titre = la question, phrase grise = la suite ; rouge seulement pour ce qui détruit ou interrompt
+  const lab = ok || "Quitter",
+    info = lab == "OK",
+    ko = /quitter|supprimer|retirer|suspendre|effacer|réinitialiser|remettre à zéro|déconnect/i.test(lab + " " + (ok ? "" : m)) && !info,
+    i = m.indexOf("? "),
+    t = i > 0 ? m.slice(0, i + 1) : info ? "" : m,
+    sub = i > 0 ? m.slice(i + 2) : info ? m : "";
   d.innerHTML =
-    '<div class="mb" role="dialog" aria-modal="true"><p>' +
-    esc(m) +
-    '</p><div class="r2"><button class="big" style="background:var(--mut)" id="mn">Annuler</button><button class="big ko2" id="my">' +
-    (ok || "Quitter") +
-    "</button></div></div>";
+    '<div class="mb mbx' + (ko ? " ko" : "") + '" role="dialog" aria-modal="true"><span class="mbi" aria-hidden="true">' + icn(info ? "info" : ko ? "alert" : "check") + "</span>" +
+    (t ? "<h3>" + esc(t) + "</h3>" : "") + (sub ? "<p>" + esc(sub) + "</p>" : "") +
+    '<div class="mbb">' + (info ? "" : '<button class="mbn" id="mn">' + (ok ? "Annuler" : "Continuer") + "</button>") + '<button class="mby" id="my">' + esc(lab) + "</button></div></div>";
   document.body.appendChild(d);
-  $("mn").onclick = () => d.remove();
+  if ($("mn")) $("mn").onclick = () => d.remove();
   $("my").onclick = () => {
     d.remove();
     fn();
   };
-  $("mn").focus();
+  ($("mn") || $("my")).focus();
 }
 // Réglages, rangés par thème, avec une explication sous chaque champ.
 function settings() {
