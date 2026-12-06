@@ -305,7 +305,7 @@ function card() {
     chp = esc(CH(c.ch).titre);
   return (
     sbar() +
-    '<div class="flip fl2' + (R.v ? " on" : "") + '" style="--sc:' + m.couleur + '" role="button" tabindex="0" aria-label="Retourner la carte" onclick="flip()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();flip()}"><div class="fi">' +
+    '<div class="flip fl2' + (R.v ? " on" : "") + (ueLight(m.couleur) ? " lt" : "") + '" style="--sc:' + m.couleur + '" role="button" tabindex="0" aria-label="Retourner la carte" onclick="flip()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();flip()}"><div class="fi">' +
     '<div class="fc fcq">' + obSvg("qbubble") + '<div class="xfh"><span class="xft">' + icn("cards") + " Question</span><span class=\"xfs\">" + ICO(m) + " " + ue + "</span></div>" +
     '<div class="xfb"><div class="fq">' + mt(c.recto) + "</div>" + im(c.img) + "</div>" +
     '<div class="xff"><small>' + chp + "</small></div></div>" +
@@ -699,7 +699,7 @@ function fin() {
         )
         .join("");
   if (dd().cel === 1) {
-    h += "<p>" + icn("flame") + " Journée bouclée : " + flame() + " jour(s) d’affilée</p>";
+    h += "<p>" + icn("flame") + " Journée bouclée : " + flame() + (flame() > 1 ? " jours" : " jour") + " d’affilée</p>";
     dd().cel = 2;
   }
   // séance enchaînée (Ce soir) : pas de bilan intermédiaire, l'étape suivante démarre aussitôt

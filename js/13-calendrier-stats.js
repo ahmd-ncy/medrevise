@@ -241,7 +241,9 @@ function insight() {
   const est = S.mat
     .map((m) => {
       const r = S.rc[m.id] || [],
-        e = r.length >= 5 ? av(r) * 20 : null;
+        ms = (S.ms || {})[m.id],
+        // les 40 dernières réponses ; à défaut, tout l'historique de l'UE (même barème)
+        e = r.length >= 5 ? av(r) * 20 : ms && ms.n >= 5 ? (ms.ok / ms.n) * 20 : null;
       return (
         '<div class="ln" style="cursor:default;padding-left:0"><span>' +
         ICOA(m) +
@@ -316,11 +318,11 @@ function insight() {
     sm(w0) +
     " réponses sur " +
     w0.filter((x) => x).length +
-    " jour(s) travaillé(s)" +
+    (w0.filter((x) => x).length > 1 ? " jours travaillés" : " jour travaillé") +
     (sm(w1) ? " (" + (sm(w0) >= sm(w1) ? "+" : "") + (sm(w0) - sm(w1)) + " vs semaine précédente)" : "") +
     "." +
     (hs.length
-      ? " Moyenne des sessions : " + pf(moyW(hs).toFixed(1)) + "/20."
+      ? " Moyenne de la semaine : " + pf(moyW(hs).toFixed(1)) + "/20."
       : "") +
     "</p>" +
     (rk.length > 1

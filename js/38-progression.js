@@ -45,6 +45,8 @@ function progPage() {
     .map((c) => ({ c, t: (S.cs || {})[c.id] }))
     .filter((x) => x.t && x.t.n >= 3)
     .map((x) => ({ ...x, p: x.t.ok / x.t.n }))
+    // seulement ce qui est vraiment fragile : sous 70 % et sans diplôme
+    .filter((x) => x.p < 0.7 && !(S.dipl || {})[x.c.id])
     .sort((a, b) => a.p - b.p)
     .slice(0, 5);
   const tm = Object.values(S.tm || {}).reduce((a, b) => a + b, 0);
@@ -66,7 +68,7 @@ function progPage() {
     // courbe des notes
     '<h3 class="libh">Courbe de mes notes</h3><div class="c pgcv" id="chbox">' + chart() + "</div>" +
     // maîtrise : rosace, réussite par UE et profil réunis dans une seule carte à onglets
-    '<h3 class="libh">Maîtrise</h3><div class="pgmx" data-k="0"><div class="pgxs">' + ["Rosace", "Par UE", "Profil"].map((t, i) => '<button onclick="this.parentNode.parentNode.dataset.k=' + i + '">' + t + "</button>").join("") + "</div>" +
+    '<h3 class="libh">Maîtrise</h3><div class="pgmx" data-k="0"><div class="pgxs">' + ["Maîtrise", "Réussite", "Profil"].map((t, i) => '<button onclick="this.parentNode.parentNode.dataset.k=' + i + '">' + t + "</button>").join("") + "</div>" +
     '<div class="pg2">' + (typeof prMastery == "function" ? prMastery() : "") + '<div class="prc pgrad"><h3>Profil par UE</h3>' + ((radar().match(/<svg[\s\S]*?<\/svg>/) || [""])[0]) + '<p class="m" style="margin:6px 0 0;font-size:12.5px">Plus la forme s’étend vers une UE, mieux tu la réussis.</p></div></div></div>' +
     (weak.length
       ? '<h3 class="libh">À retravailler en priorité</h3><div class="pgxk">' +
@@ -241,7 +243,7 @@ function bdgStrip(st, atlas) {
   const L = bdgCalc(bdgFromStats(st, atlas)),
     got = L.filter((c) => c.t).sort((a, b) => b.t - a.t);
   return (
-    '<div class="c adc bdga"><div class="adch"><b>Badges</b><small>' + L.reduce((a, c) => a + c.t, 0) + " / " + L.length * 4 + " paliers obtenus</small></div>" +
+    '<div class="c adc bdga"><div class="adch"><b>Badges</b><small>' + L.reduce((a, c) => a + c.t, 0) + " palier" + (L.reduce((a, c) => a + c.t, 0) > 1 ? "s" : "") + " obtenu" + (L.reduce((a, c) => a + c.t, 0) > 1 ? "s" : "") + "</small></div>" +
     (got.length ? '<div class="bdgsr">' + got.map((c) => '<span class="bdga1">' + bdgMedal(c, "sm") + "<small>" + esc(c.n) + "</small></span>").join("") + "</div>" : '<p class="adgr" style="margin:0">Aucun badge pour l’instant.</p>') +
     "</div>"
   );

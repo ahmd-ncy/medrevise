@@ -8482,3 +8482,17 @@ html body .fl2 .fcq .fq { text-shadow: 0 1px 2px rgba(0,0,0,.18); }
 :is(html[data-look], html) body .adid .adidm span:not(.adpill) { color: #6e6e73 !important; }
 .adno { position: absolute; top: 8px; right: 16px; font: italic 700 13px/1 Georgia, serif; color: #b08a5a; letter-spacing: .04em; }
 :is(html[data-look], html) body .adm2 .adbio { font-family: Georgia, serif; font-style: italic; }
+
+/* ===== Inspection finale ===== */
+.rcpc { grid-template-columns: minmax(0, 1fr) auto !important; }
+.rcpc > :first-child { min-width: 0; }
+@media (max-width: 520px) { .rcpap { font-size: clamp(19px, 6.4vw, 25px) !important; overflow-wrap: anywhere; } }
+.pgmx :is(.prms > h3, .pgrad > h3) { display: none; }
+html body .fl2.lt .fi > .fc.fcq :is(.fq, .xfs, .xff small, .xff, .xft, .xft .ic, .xfs .ic) { color: #1d1d1f !important; text-shadow: none !important; }
+html body .fl2.lt .fcq .xft { background: rgba(0,0,0,.1) !important; }
+.dipc .dipg { align-items: stretch; }
+.dipc .dipg > button > .dip { height: 100%; box-sizing: border-box; }
+.dipc .dipi em { padding: 0 26px; }
+.qexgo { white-space: nowrap; background: linear-gradient(150deg, #3d8bff, #0a6cf0) !important; box-shadow: 0 8px 18px -8px rgba(10,108,240,.8) !important; }
+:is(html[data-look], html) body .atno button.b.p, :is(html[data-look], html) body .atno button.b { background: #fff !important; color: #1a4fbf !important; border: 0 !important; }
+.momk3 b { white-space: nowrap; }

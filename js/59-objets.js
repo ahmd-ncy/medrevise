@@ -50,6 +50,13 @@ const OB = {
   // bulle de question
   qbubble: '<path d="M10 10h44a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H30l-12 10v-10h-8a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" fill="#fff"/><path d="M26 23a6 6 0 1 1 9 5.200c-2 1.200-3 2.300-3 4.800" stroke-width="4" stroke-linecap="round" fill="none" class="oas"/><circle cx="32" cy="39" r="2.600" class="oa"/>',
 };
+// couleur claire (jaune, citron…) : le texte posé dessus doit être sombre
+function ueLight(c) {
+  const h = String(c || "").replace("#", "");
+  if (h.length < 6) return false;
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55;
+}
 function obSvg(o, v) {
   let g = OB[o] || "";
   // le compteur affiche les quatre derniers chiffres de la vraie valeur
