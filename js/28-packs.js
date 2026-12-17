@@ -415,7 +415,8 @@ async function pkAccept(p, prog) {
     try {
       const { data, error } = await st.download(de + "/" + pkName(id));
       if (error || !data) throw error || new Error("vide");
-      await pdfPut(id, /^im:/.test(id) ? await data.text() : await data.arrayBuffer());
+      // gardé sur l'appareil seulement : le fichier reste lisible dans le dossier de l'expéditeur (voir 60-stockage.js), pas de copie dans le compte
+      await pdfOp("put", id, /^im:/.test(id) ? await data.text() : await data.arrayBuffer());
     } catch (e) {
       fail++;
       if (!/^im:/.test(id)) {

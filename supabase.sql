@@ -504,13 +504,31 @@ end $$;
 revoke all on function public.annuler_pack(uuid) from public, anon;
 grant execute on function public.annuler_pack(uuid) to authenticated;
 
--- PDF et images d'un pack en attente : lisibles par son destinataire, dans le dossier de l'expéditeur.
+-- PDF et images d'un pack en attente ou accepté : lisibles par son destinataire, dans le dossier de l'expéditeur.
+-- Le membre ne recopie plus les fichiers d'un pack dans son propre dossier : chaque PDF n'est stocké qu'une fois.
 drop policy if exists "fichiers pack lecture" on storage.objects;
 create policy "fichiers pack lecture" on storage.objects for select to authenticated
   using (bucket_id = 'fichiers' and public.est_membre() and exists (
     select 1 from public.packs p
-     where p.pour = auth.uid() and p.statut = 'attente'
+     where p.pour = auth.uid() and p.statut in ('attente', 'accepte')
        and (storage.foldername(name))[1] = p.de::text
+       and storage.filename(name) = any (p.fichiers)));
+
+-- Anciennes copies : l'expéditeur d'un pack accepté peut voir et supprimer, dans le dossier du membre,
+-- les fichiers de ce pack (Administration → Libérer de l'espace ; l'app vérifie que l'original est chez lui).
+drop policy if exists "fichiers pack copies lecture" on storage.objects;
+create policy "fichiers pack copies lecture" on storage.objects for select to authenticated
+  using (bucket_id = 'fichiers' and coalesce(public.mon_role(), '') = 'admin' and exists (
+    select 1 from public.packs p
+     where p.de = auth.uid() and p.statut = 'accepte'
+       and (storage.foldername(name))[1] = p.pour::text
+       and storage.filename(name) = any (p.fichiers)));
+drop policy if exists "fichiers pack copies suppression" on storage.objects;
+create policy "fichiers pack copies suppression" on storage.objects for delete to authenticated
+  using (bucket_id = 'fichiers' and coalesce(public.mon_role(), '') = 'admin' and exists (
+    select 1 from public.packs p
+     where p.de = auth.uid() and p.statut = 'accepte'
+       and (storage.foldername(name))[1] = p.pour::text
        and storage.filename(name) = any (p.fichiers)));
 
 -- ============ Atlas 3D (modèles anatomiques) ============
