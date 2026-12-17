@@ -332,9 +332,10 @@ async function pdfInit() {
       n +
       '</span><button class="b" onclick="pdfGo(1,1)" aria-label="Page suivante">→</button><button class="b" onclick="pz(-1)" aria-label="Zoom arrière">−</button><button class="b" onclick="pz(1)" aria-label="Zoom avant">+</button></div>';
     const w = $("pgw");
+    pzPinch($("pzw"));
     let x0 = null;
     w.ontouchstart = (e) => {
-      x0 = e.touches[0].clientX;
+      x0 = e.touches.length == 1 ? e.touches[0].clientX : null;
     };
     w.ontouchend = (e) => {
       if (x0 === null) return;

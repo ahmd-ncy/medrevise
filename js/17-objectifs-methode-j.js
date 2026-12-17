@@ -585,7 +585,7 @@ function plan() {
   if (!S.chap.length) rythme = "Ajoute tes UE et tes chapitres pour construire ton planning.";
   else if (!q.length) rythme = "Tous tes chapitres sont commencés : il ne reste que les rappels.";
   else rythme = p.groups.map(gLine).join("<br>");
-  if (S.chap.length && !S.exam && !p.groups.some((g) => g.ex)) rythme += '<br><small class="m">Ajoute la date de ton concours : le rythme s’adapte seul.</small>';
+  // (l'invitation à fixer la date du concours est déjà dans l'en-tête « Mon planning »)
   const fin = !js0
     ? ""
     : js0.miss

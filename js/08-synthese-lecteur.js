@@ -191,13 +191,45 @@ async function synExp(ch) {
 }
 // ---- lecteur : zoom, plein écran, notes ----
 let PZ = 1;
-function pz(d) {
-  PZ = Math.min(3, Math.max(1, PZ + d * 0.5));
+function pz(d, abs) {
+  PZ = Math.min(3, Math.max(1, abs ? Math.round(abs * 4) / 4 : PZ + d * 0.5));
   const w = $("pgw");
   if (!w) return;
   w.style.width = PZ * 100 + "%";
-  $("pzl").textContent = PZ * 100 + " %";
+  $("pzl").textContent = Math.round(PZ * 100) + " %";
   pdfGo((S.pp || {})[PD.id] || 1);
+}
+// zoom à deux doigts sur la page du PDF (téléphone, tablette) : l'aperçu suit les doigts, la page est redessinée nette au lâcher
+function pzPinch(box) {
+  let d0 = 0,
+    z0 = 1,
+    k = 1;
+  const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  box.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length == 2) (d0 = dist(e.touches)), (z0 = PZ), (k = 1);
+    },
+    { passive: true },
+  );
+  box.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!d0 || e.touches.length != 2) return;
+      e.preventDefault();
+      k = Math.min(3 / z0, Math.max(1 / z0, dist(e.touches) / d0));
+      const w = $("pgw");
+      if (w) (w.style.transformOrigin = "top left"), (w.style.transform = "scale(" + k.toFixed(3) + ")");
+    },
+    { passive: false },
+  );
+  box.addEventListener("touchend", (e) => {
+    if (!d0 || e.touches.length) return;
+    d0 = 0;
+    const w = $("pgw");
+    if (w) w.style.transform = "";
+    if (Math.abs(k - 1) > 0.05) pz(0, z0 * k);
+  });
 }
 function pfs(force) {
   const on = document.body.classList.toggle("pf", force);

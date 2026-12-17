@@ -1,6 +1,6 @@
 # MedRevise
 
-Application de révision pour la médecine (PASS/LAS) : livrets de cours et PDF, QCM au barème de Nancy, flashcards avec répétition espacée (FSRS), schémas à trous, méthode des J avec planning, statistiques.
+Application de révision pour la médecine (PASS/LAS) : livrets de cours et PDF, QCM notés comme au concours, flashcards avec répétition espacée (FSRS), schémas à trous, méthode des J avec planning, statistiques.
 
 Elle s'installe sur l'écran d'accueil de l'iPhone et sur le bureau de l'ordinateur, fonctionne hors connexion, et synchronise les données (PDF compris) avec un compte Supabase.
 

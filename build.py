@@ -78,13 +78,13 @@ def page(css, scripts):
 <meta name="referrer" content="no-referrer">
 <title>MedRevise</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="MedRevise : révise la médecine, méthodiquement. Cours, QCM au barème de Nancy, flashcards, atlas 3D et planning.">
+<meta name="description" content="MedRevise : révise la médecine, méthodiquement. Cours, QCM notés comme au concours, flashcards, atlas 3D et planning.">
 <meta name="theme-color" content="#0b1430">
 <link rel="canonical" href="https://medrevise.fr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MedRevise">
 <meta property="og:title" content="MedRevise · Révisions de médecine">
-<meta property="og:description" content="Cours, QCM au barème de Nancy, flashcards, atlas 3D et planning jusqu’au concours.">
+<meta property="og:description" content="Cours, QCM notés comme au concours, flashcards, atlas 3D et planning jusqu’au concours.">
 <meta property="og:url" content="https://medrevise.fr/">
 <meta property="og:image" content="https://medrevise.fr/icons/icon-512.png">
 <meta property="og:locale" content="fr_FR">

@@ -471,7 +471,7 @@ function prof() {
       '<label class="f">Filière</label><select onchange="S.fil=this.value;save()"><option value="">Non précisée</option>' +
       FIL.map((x) => '<option' + (S.fil === x ? " selected" : "") + ">" + x + "</option>").join("") +
       "</select>" +
-      f("Faculté", "fac", "Nancy") +
+      f("Faculté", "fac", "Ta faculté") +
       f("Mon objectif", "bio", "Ex. : passer en médecine du premier coup", 120) +
       (SY.user && SY.role && SY.role != "admin"
         ? '<small class="hl">Ton prénom, ta photo, ta bannière, ta filière et un résumé de ta progression (nombre de QCM, moyenne, flamme) sont visibles par l’administrateur de l’app. Tes cours, tes notes et tes réponses ne le sont pas.</small>'

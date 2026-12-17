@@ -166,7 +166,10 @@ function course() {
       : "<span>PDF : " + esc(c.pdf ? c.pdf.name : "") + "</span>") +
     '<span class="fsz"><button class="b" onclick="foTog()" aria-label="Mode concentration">' +
     icn("focus") +
-    '</button><button class="b" onclick="fz(-1)" aria-label="Réduire le texte">A−</button><button class="b" onclick="fz(1)" aria-label="Agrandir le texte">A+</button></span></div>' +
+    '</button>' +
+    // A− / A+ ne servent qu'au texte d'un livret, pas à un PDF (qui a son propre zoom)
+    (c.texte ? '<button class="b" onclick="fz(-1)" aria-label="Réduire le texte">A−</button><button class="b" onclick="fz(1)" aria-label="Agrandir le texte">A+</button>' : "") +
+    "</span></div>" +
     '<div class="r" style="margin:0 0 12px"><button class="b aib" onpointerdown="SEL=String(getSelection())" onclick="aiSel(\'' +
     c.id +
     '\')">Expliquer avec l’IA</button><button class="b aib" onpointerdown="SEL=String(getSelection())" onclick="aiCards(\'' +

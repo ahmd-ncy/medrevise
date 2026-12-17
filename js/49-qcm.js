@@ -71,7 +71,18 @@ function qzBar() {
   const b = document.querySelector("#app .qzbar");
   document.body.classList.toggle("qzon", !!b);
   if (b) document.body.appendChild(b);
+  qzPad();
+  requestAnimationFrame(qzPad); // une fois le mode focus appliqué (la barre change alors de hauteur)
 }
+// réserve sous la question exactement la place prise par la barre (et la barre d'onglets),
+// pour que la dernière proposition ne passe jamais dessous, quel que soit le téléphone
+function qzPad() {
+  const b = document.querySelector("body > .qzbar");
+  if (!b) return document.documentElement.style.removeProperty("--qzpad");
+  const top = b.getBoundingClientRect().top;
+  document.documentElement.style.setProperty("--qzpad", Math.max(100, Math.ceil(innerHeight - top + 20)) + "px");
+}
+addEventListener("resize", () => document.body.classList.contains("qzon") && qzPad(), { passive: true });
 function qzAfter() {
   qzBar();
   if (tab != "qcm" || !R.run || !R.v) return;

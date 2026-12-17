@@ -58,26 +58,38 @@ function pageHero(t) {
       p = ex ? Math.min(1, Math.max(0, (new Date(day()) - new Date(d0)) / 864e5 / span)) : 0,
       started = S.chap.filter((c) => S.jm[c.id]).length,
       D = S.chap.length ? jPlan(1).days[0] : null;
+    const cal =
+        '<div class="pchcal' + (ex ? "" : " no") + '" aria-hidden="true"><span>' +
+        (ex ? new Date(ex + "T12:00").toLocaleDateString("fr-FR", { month: "short" }).replace(".", "") : "concours") +
+        "</span><b>" + (ex ? new Date(ex + "T12:00").getDate() : "?") + "</b></div>",
+      L = ["J0"].concat(JS().map((x) => "J" + x)),
+      N = L.map(() => 0);
+    Object.values(S.jm || {}).forEach((x) => N[Math.min(L.length - 1, x.k || 0)]++);
     return (
-      '<div class="pcd">' +
-      // page d'éphéméride : le jour du concours, ou un « ? » tant que la date manque
-      '<div class="pcdcal' + (ex ? "" : " no") + '" aria-hidden="true"><i class="pcdcr"></i><span>' + (ex ? new Date(ex + "T12:00").toLocaleDateString("fr-FR", { month: "short" }).replace(".", "") : "concours") + "</span><b>" + (ex ? new Date(ex + "T12:00").getDate() : "?") + "</b></div>" +
-      '<div class="pcdt"><span class="pcdk">Méthode des J ' + helpBtn("j") + "</span>" +
+      '<section class="pch" aria-label="Mon planning">' +
+      // 1) le concours : page d'éphéméride + compte à rebours (ou invitation à fixer la date)
+      '<div class="pchtop">' + cal +
+      '<div class="pchti">' +
       (ex
-        ? '<div class="pcdn"><b>' + (jr ? jr : "J") + "</b><span>" + (jr ? "jour" + (jr > 1 ? "s" : "") + "<br>avant le concours" : "C’est le jour J,<br>courage !") + "</span></div>" +
-          "<p>" + new Date(ex + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + "</p>" +
-          '<div class="pcdb"><i style="width:' + Math.round(p * 100) + '%"></i></div><small>' + Math.round(p * 100) + " % du chemin parcouru · " + started + "/" + S.chap.length + " chapitres commencés</small>" + '<button class="pcdgo" onclick="go(\'conc\')">' + icn("exam") + " Préparer le concours</button>"
-        : '<h1>Ton planning</h1><p>Ajoute la date de ton concours pour voir le compte à rebours.</p><button class="b" onclick="profGo(\'reg\')">Régler la date</button>') +
-      // la méthode en un coup d'œil : les rappels J0 → J30
-      (() => {
-        const L = ["J0"].concat(JS().map((x) => "J" + x)),
-          N = L.map(() => 0);
-        Object.values(S.jm || {}).forEach((x) => N[Math.min(L.length - 1, x.k || 0)]++);
-        return '<div class="pcdj" aria-label="Où en sont tes chapitres dans la méthode des J">' + L.map((j, i) => "<i" + (N[i] ? ' class="on"' : "") + "><b>" + j + "</b><small>" + (N[i] ? N[i] + " chap." : "") + "</small></i>").join("") + "</div>";
-      })() +
-      "</div>" +
-      (D ? '<div class="pcdd"><small>Aujourd’hui</small><b>' + D.neu.length + "</b><span>nouveau" + (D.neu.length > 1 ? "x" : "") + "</span><b>" + D.rev.length + "</b><span>rappel" + (D.rev.length > 1 ? "s" : "") + "</span></div>" : "") +
-      "</div>"
+        ? '<span class="pchk">Mon planning</span><h1><b>' + (jr || "J") + "</b> " + (jr ? "jour" + (jr > 1 ? "s" : "") + " avant le concours" : "C’est le jour J") + "</h1>" +
+          "<p>" + new Date(ex + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + "</p>"
+        : '<h1>Mon planning</h1><p>Fixe la date du concours : le rythme s’adapte tout seul.</p>') +
+      "</div></div>" +
+      (ex
+        ? '<div class="pchbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(p * 100) + '"><i style="width:' + Math.round(p * 100) + '%"></i></div>' +
+          '<p class="pchs">' + Math.round(p * 100) + " % du chemin · " + started + "/" + S.chap.length + " chapitres commencés</p>"
+        : '<button class="pchgo" onclick="profGo(\'reg\')">' + icn("cal") + " Fixer la date du concours</button>") +
+      // 2) la méthode des J : où en sont les chapitres
+      '<div class="pchj"><span class="pchk">Méthode des J ' + helpBtn("j") + "</span>" +
+      '<ol aria-label="Chapitres à chaque étape de la méthode des J">' +
+      L.map((j, i) => "<li" + (N[i] ? ' class="on"' : "") + "><b>" + j + "</b><small>" + (N[i] ? N[i] + " chap." : "–") + "</small></li>").join("") +
+      "</ol></div>" +
+      // 3) aujourd'hui
+      (D
+        ? '<div class="pchd"><span>Aujourd’hui</span><b>' + D.neu.length + "</b> nouveau" + (D.neu.length > 1 ? "x" : "") + "<b>" + D.rev.length + "</b> rappel" + (D.rev.length > 1 ? "s" : "") +
+          (ex ? '<button class="pchc" onclick="go(\'conc\')">' + icn("exam") + " Préparer le concours</button>" : "") + "</div>"
+        : "") +
+      "</section>"
     );
   }
   return null;

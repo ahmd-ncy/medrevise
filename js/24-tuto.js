@@ -18,7 +18,7 @@ const TSTEPS = [
     tab: "cards",
     sel: '.tabs [data-t="rev"]',
     t: "Réviser",
-    x: "Flashcards à répétition espacée, QCM au barème de Nancy et carnet d’erreurs.",
+    x: "Flashcards à répétition espacée, QCM notés comme au concours et carnet d’erreurs.",
   },
   {
     tab: "plan",

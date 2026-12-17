@@ -59,7 +59,7 @@ function intro(k) {
       ) +
       (S.bm === false
         ? "<small>Tout ou rien : 1 point seulement sans aucune faute.</small>"
-        : "<small>Nancy (à vérifier) : " +
+        : "<small>Barème : " +
           (S.bt || [1, 0.5, 0.2]).map(pf).join(" · ") +
           " · 0. Une proposition fausse ou oubliée = une faute. Modifiable dans le profil.</small>") +
       '<div class="lb">Niveau de confiance</div>' +

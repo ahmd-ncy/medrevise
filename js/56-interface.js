@@ -134,16 +134,28 @@ let uiPull = null;
 addEventListener(
   "touchstart",
   (e) => {
-    if (scrollY > 2 || e.touches.length != 1 || $("md") || document.querySelector(".fxov,.wkov,.srov,.bcr")) return (uiPull = null);
-    uiPull = { y0: e.touches[0].clientY, d: 0 };
+    if (scrollY > 0 || e.touches.length != 1 || $("md") || document.querySelector(".fxov,.wkov,.srov,.bcr")) return (uiPull = null);
+    uiPull = { y0: e.touches[0].clientY, x0: e.touches[0].clientX, d: 0, ok: 0 };
   },
   { passive: true },
 );
+// Un vrai « tirer pour synchroniser » : la page reste tout en haut pendant tout le geste,
+// le doigt part vers le bas dès le début et le geste est franchement vertical.
+// Un défilement ordinaire (même qui revient en haut) ne déclenche jamais de synchronisation.
 addEventListener(
   "touchmove",
   (e) => {
     if (!uiPull) return;
-    const d = Math.max(0, e.touches[0].clientY - uiPull.y0);
+    const t = e.touches[0],
+      dy = t.clientY - uiPull.y0,
+      dx = Math.abs(t.clientX - uiPull.x0);
+    if (scrollY > 0 || (!uiPull.ok && (dy < -4 || dx > 24))) {
+      if (uiPull.d) ptrCancel();
+      uiPull = null;
+      return;
+    }
+    if (dy > 12) uiPull.ok = 1;
+    const d = uiPull.ok ? Math.max(0, dy - 12) : 0;
     uiPull.d = d;
     if (tab == "prof") {
       const bg = document.querySelector(".pcov > .pcbg");
@@ -178,10 +190,16 @@ function ptrEl() {
   }
   return p;
 }
+const PTR_D = 120; // distance à tirer, en pixels, avant de pouvoir lâcher pour synchroniser
+function ptrCancel() {
+  const p = $("ptr");
+  if (p && !p.classList.contains("busy")) p.remove();
+}
 function ptrShow(d) {
   if (!SY || !SY.user) return;
+  if (d < 24) return ptrCancel();
   const p = ptrEl(),
-    k = Math.min(1, d / 90);
+    k = Math.min(1, d / PTR_D);
   p.style.opacity = k;
   p.style.transform = "translate(-50%," + Math.min(70, d * 0.5) + "px)";
   p.classList.toggle("ready", k >= 1);
@@ -190,7 +208,7 @@ function ptrShow(d) {
 async function ptrEnd(d) {
   const p = $("ptr");
   if (!p) return;
-  if (d >= 90 && SY && SY.user && typeof syncNow == "function") {
+  if (d >= PTR_D && scrollY <= 0 && SY && SY.user && typeof syncNow == "function") {
     p.classList.add("busy");
     p.querySelector("span").textContent = "Synchronisation…";
     try {

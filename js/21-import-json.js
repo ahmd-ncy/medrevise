@@ -3,7 +3,7 @@
 // { "format":"medrevise", "version":1, "ue":"…", "chapitre":"…",
 //   "qcm":[{"enonce":"…","propositions":[{"texte":"…","correcte":true},…],"explication":"…","page":12,"annale":"…"}],
 //   "flashcards":[{"recto":"…","verso":"…","page":3},{"trous":"Le … {{mot}} …","page":4}] }
-const JPROMPT = `Tu vas transformer un cours de médecine (PASS/LAS, faculté de Nancy) en questions de révision pour mon application MedRevise. Le cours est joint à ce message.
+const JPROMPT = `Tu vas transformer un cours de médecine (PASS/LAS) en questions de révision pour mon application MedRevise. Le cours est joint à ce message.
 
 RÈGLES
 1. Utilise uniquement le contenu du cours joint. N'ajoute aucune connaissance extérieure. Si une notion est ambiguë dans le cours, ne fais pas de question dessus.

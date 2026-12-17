@@ -4,7 +4,7 @@ const VV = { fine: matchMedia("(hover: hover) and (pointer: fine)").matches };
 const vvCalm = () => S.anim === 0 || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---- piles de cartes des bannières qui s'inclinent ----
-const VV_TILT = ".fdk, .pbn, .enb, .qex, .lib, .ath, .pcd";
+const VV_TILT = ".fdk, .pbn, .enb, .qex, .lib, .ath, .pcd, .pch";
 addEventListener(
   "pointermove",
   (e) => {

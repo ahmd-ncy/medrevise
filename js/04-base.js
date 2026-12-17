@@ -284,7 +284,7 @@ function settings() {
         (S.bt || [1, 0.5, 0.2])[1] +
         '" onchange="S.bt=[1,+this.value,(S.bt||[1,.5,.2])[2]];save()"><input type="number" step="0.1" min="0" max="1" value="' +
         (S.bt || [1, 0.5, 0.2])[2] +
-        '" onchange="S.bt=[1,(S.bt||[1,.5,.2])[1],+this.value];save()"></div><small class="hl">0 faute = 1 point, 3 fautes ou plus = 0. Une proposition fausse cochée ou une juste oubliée compte comme une faute. Barème de Nancy : 0,5 et 0,2.</small>' +
+        '" onchange="S.bt=[1,(S.bt||[1,.5,.2])[1],+this.value];save()"></div><small class="hl">0 faute = 1 point, 3 fautes ou plus = 0. Une proposition fausse cochée ou une juste oubliée compte comme une faute. Barème par défaut : 0,5 et 0,2.</small>' +
         num("Seuil d’alerte par UE (/20)", S.seuil ?? 7, "S.seuil=+this.value", "Une UE dont ta note estimée passe sous ce seuil est signalée dans ton calendrier et tes notes.", ' min="0" max="20"'),
     ) +
     grp(
